@@ -25,7 +25,7 @@ The drawing is a schematic for revision. It isn't a design, fabrication or treat
 
 ## What we've tested
 
-The same 43 team-audit examples matched 28 expected outcomes on the original version, 35 on the bilingual candidate, and 36 after the rule re-audit. The latest run recognized 19 of the 22 correct answers in that set. On 12 additional English examples, the patched build matched 9 outcomes and recognized 3 of the 6 correct answers. Neither run produced a false confirmation across the 27 non-target cases. These are fixed synthetic checks that informed development, not an independent measure of model accuracy or student learning.
+The same 43 team-audit examples matched 28 expected outcomes on the original version, 35 on the bilingual candidate, and 36 after the rule re-audit. The latest run recognized 19 of the 22 correct answers in that set. On 12 additional English examples, the patched build matched 9 outcomes and recognized 3 of the 6 correct answers. Neither run produced a false confirmation across the 27 non-target cases. These are fixed synthetic checks that informed development, not an independent measure of model accuracy or student learning. In a separate reviewer-authored 30-answer set, the build accepted 6 of 12 correct answers and did not confirm any of the 18 incomplete or wrong answers. Point A accepted 1 of 4 correct answers. The reviewer supplied the labels; these results are not a student study or a guarantee against false confirmations.
 
 The original notes cite lectures from the University of Baghdad and Mustansiriyah University. The optional MiniLMv2 checkpoint is pinned independently of this code; see [RUN.md](RUN.md).
 
