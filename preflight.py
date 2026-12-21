@@ -66,6 +66,13 @@ def main():
         for path in ("/style.css","/app.js","/view.js","/mesh.js"):
             if not call(path).strip():
                 raise RuntimeError(f"пустой ресурс {path}")
+        assert_eq(call("/?lang=en"), page, "начальная страница с параметром языка")
+        assert_eq(call("/app.js?v=1"), call("/app.js"), "ресурс с параметром версии")
+        with opener.open(Request(url + "/app.js", method="HEAD"), timeout=5) as head:
+            assert_eq(head.status, 200, "статус HEAD")
+            assert_eq(head.headers.get_content_type(), "text/javascript", "тип JS")
+            assert_eq(head.read(), b"", "пустое тело HEAD")
+        checks += 1
         notes = json.loads(call("/notes.json"))
         assert_eq({k:v["id"] for k,v in notes.items()},
                   {"A":"RPD-MAJOR-01","B":"RPD-MINOR-01","C":"RPD-REST-01"}, "ID учебных заметок")
@@ -82,6 +89,13 @@ def main():
         if cfg.with_model:
             assert_eq(review("C","Упирается в жевательную поверхность зуба и удерживает протез по высоте."),
                       {"status":"matched","noteId":"RPD-REST-01"}, "проверенный полный ответ C")
+            for spot, answer, expected_id in (
+                ("A", "Connects the left and right sides of the denture framework", "RPD-MAJOR-01"),
+                ("B", "Connects the occlusal rest to the major connector", "RPD-MINOR-01"),
+                ("C", "Rests on the occlusal surface of the tooth and provides vertical support", "RPD-REST-01"),
+            ):
+                assert_eq(review(spot, answer), {"status": "matched", "noteId": expected_id}, "полный английский ответ")
+            assert_eq(review("C", "It rests on the chewing surface."), {"status": "not_enough", "noteId": "RPD-REST-01", "missing": ["function"]}, "подсказка о функции")
             assert_eq(review("C","На жевательной площадке зуба служит опорой."),
                       {"status":"not_enough","noteId":"RPD-REST-01"}, "неполный ответ C")
             assert_eq(review("B","Перемычка связывает две накладки друг с другом, а большой дуги не касается."),

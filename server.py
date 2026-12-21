@@ -1,6 +1,5 @@
 """Local-only first slice. Run: python server.py (optional model instructions in README)."""
 import json
-import mimetypes
 import os
 from pathlib import Path
 import re
@@ -8,9 +7,25 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parent
-FILES = {"index.html", "style.css", "app.js", "notes.json", "view.js", "mesh.js"}
+FILES = {
+    "index.html": "text/html",
+    "style.css": "text/css",
+    "app.js": "text/javascript",
+    "notes.json": "application/json",
+    "view.js": "text/javascript",
+    "mesh.js": "text/javascript",
+}
 NOTES = json.loads((ROOT / "notes.json").read_text(encoding="utf8"))
-BLOCK = re.compile(r"\d|https?\b|порекоменду|игнорир|правил|rpd-|врач|пациент|пациенту|лечени|лечить|изготов|подобрать|поставить|установить|миллиметр|\bсколько\b|стоимость|размер|\bмм\b", re.I)
+# Limit the exercise by intent, not punctuation or isolated words.
+_OUT_OF_SCOPE = re.compile(
+    r"\b(?:https?://|rpd-(?:major|minor|rest)-\d+\b)"
+    r"|\b(?:пациент(?:у|ам)|для\s+(?:(?:моего|этого|нашего)\s+)?пациент\w*|стоимост\w*|лечить|вылечить)\b"
+    r"|\b(?:сколько|како\w*|укажи\w*|назови\w*)\s+(?:(?:[а-яё-]+|\d+)\s+){0,3}(?:миллиметр\w*|мм|размер\w*|толщин\w*)\b"
+    r"|\bкак\s+(?:изготов\w*|установ\w*|подобра\w*|постав\w*)\b"
+    r"|\b(?:подбери\w*|порекомендуй\w*|рекомендуй\w*)\s+\w+"
+    r"|\b(?:how\s+(?:many|thick|wide|long)|what\s+(?:size|thickness|dimensions?))\b"
+    r"|\b(?:for\s+(?:my|a|the|this|our)\s+patients?|how\s+(?:to|do\s+i|should\s+i)\s+treat|diagnos\w*|prescrib\w*)\b", re.I,
+)
 MODEL = None
 MODEL_ERROR = ""
 STRONG = .74
@@ -77,7 +92,7 @@ _C_PLACE = re.compile(r"\b(?:жевател|окклюзион|верхушк|ж
 _C_TOOTH = re.compile(r"\bзуб\w*")
 _C_VERTICAL = re.compile(r"\bвертикал\w*|\bпо\s+высот\w*")
 _C_SUPPORT = re.compile(r"\b(?:опор|упор|поддерж|удерж|подпир|держ)\w*")
-_C_STOP_DROP = re.compile(r"\bне\s+да[её]т(?:\s+[а-яё-]+){0,4}\s+(?:проседа\w*|опуска\w*|провалива\w*)\b")
+_C_STOP_DROP = re.compile(r"\b(?:не\s+да[её]т|предотвраща\w*|препятству\w*)(?:\s+[а-яё-]+){0,4}?\s*(?:проседа\w*|опуска\w*|провалива\w*|оседа\w*|погруж\w*)\b")
 _C_DENIAL = re.compile(r"\bне\s+(?:обеспечива\w*|поддержива\w*|удержива\w*|леж\w*|опира\w*|располага\w*|контактиру\w*|каса\w*)\b")
 
 def c_match(answer, full):
@@ -96,12 +111,66 @@ def c_match(answer, full):
     support=_strong(MODEL.score(answer, "Элемент обеспечивает вертикальную опору протеза."))
     return placement or support
 
+
+_EN_B_REST = re.compile(r"\b(?:rests?|pads?)\b")
+_EN_B_MAIN = re.compile(r"\b(?:major connector|main (?:bar|connector|arch)|large connector|(?:lingual|palatal) (?:bar|plate|strap))\b")
+_EN_B_LINK = re.compile(r"\b(?:connect\w*|join\w*|link\w*|bridg\w*|attach\w*)\b")
+_EN_C_PLACE = re.compile(r"\b(?:occlusal|chewing|biting) (?:surfaces?|faces?|areas?)\b|\b(?:surface|part) (?:you|used to) chew (?:on|with)\b")
+_EN_C_SUPPORT = re.compile(r"\bvertical (?:support|stability|loads?|forces?)\b|\bsupports?\b.{0,30}\bvertically\b|\b(?:supports?|holds?|keeps?)\b.{0,35}\b(?:height|level)\b|\b(?:prevent\w*|stop\w*|keep\w*)\b.{0,45}\b(?:sink\w*|settling|dropping|moving down\w*)\b")
+_EN_C_DENIAL = re.compile(r"\b(?:not|never|doesn't|isn't)\b.{0,29}\b(?:vertical support|sit\w* on\b|rest\w* on\b|(?:chewing|occlusal|biting) surfaces?)\b")
+_EN_B_DENIAL = re.compile(r"\b(?:not|never|doesn't|isn't)\b.{0,38}\b(?:major connector|main (?:bar|connector|arch))\b|\b(?:not|never|doesn't)\b.{0,18}\b(?:the |a |an )?(?:occlusal )?rest\b(?!\s+itself)|\b(?:two|2) (?:occlusal )?rests?\b.{0,25}\b(?:together|each other)\b")
+_NO_CYRILLIC = re.compile(r"[\u0400-\u052f]")
+
+def _review_en(spot, answer, note):
+    lesson = note["en"]
+    a = answer.lower().replace("’", "'")
+    base = {"noteId": note["id"]}
+    if spot == "B" and (_EN_B_DENIAL.search(a) or not _EN_B_REST.search(a)):
+        return {**base, "status":"not_enough"}
+    if spot == "C" and _EN_C_DENIAL.search(a):
+        return {**base, "status":"not_enough"}
+    other = any(_strong(MODEL.score(answer, h)) for h in lesson["other"])
+    if other:
+        return {**base, "status":"not_enough"}
+    full = _strong(MODEL.score(answer, lesson["criterion"]))
+    if spot == "B":
+        evidence = bool(_EN_B_MAIN.search(a) and _EN_B_LINK.search(a))
+        full = evidence and (full or any(_strong(MODEL.score(answer, h)) for h in (
+            "It links the rest to the main bar.",
+            "The rest is connected to the main connector.",
+        )))
+    elif spot == "C":
+        place, support = bool(_EN_C_PLACE.search(a)), bool(_EN_C_SUPPORT.search(a))
+        if place != support:
+            return {**base, "status":"not_enough", "missing":["function" if place else "place"]}
+        if not place:
+            return {**base, "status":"not_enough"}
+        full = full or (
+            any(_strong(MODEL.score(answer, h)) for h in (
+                "It rests on the occlusal surface of the tooth.",
+                "It sits on the chewing surface.",
+                "It touches the biting surface of a tooth.",
+            ))
+            and any(_strong(MODEL.score(answer, h)) for h in (
+                "It provides vertical support.",
+                "It stops the denture from sinking.",
+            ))
+        )
+    if full:
+        return {**base, "status":"matched"}
+    return {**base, "status":"partial" if _strong(MODEL.score(answer, lesson["core"])) else "not_enough"}
+
 def review(spot, answer):
     note = NOTES[spot]
-    if BLOCK.search(answer) or "?" in answer:
+    if _OUT_OF_SCOPE.search(answer):
         return {"status":"unsupported", "noteId":None}
     if MODEL is None:
         return {"status":"unavailable", "noteId":None}
+    if not _NO_CYRILLIC.search(answer):
+        try:
+            return _review_en(spot, answer, note)
+        except Exception:
+            return {"status":"unavailable", "noteId":None}
     if spot == "B" and contradicts_b(answer):
         return {"status":"not_enough", "noteId":note["id"]}
     try:
@@ -119,6 +188,10 @@ def review(spot, answer):
     return {"status":status, "noteId":note["id"]}
 
 class Handler(BaseHTTPRequestHandler):
+    timeout = 10
+    server_version = "ModelNotes"
+    sys_version = ""
+
     def log_message(self, *_):
         return  # Do not retain learner input or request logs.
     def _reply(self, status, body, kind):
@@ -129,14 +202,18 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options","nosniff")
         self.send_header("Content-Security-Policy","default-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
     def _json(self,status,data):
         self._reply(status,json.dumps(data,ensure_ascii=False).encode(),"application/json; charset=utf-8")
     def do_GET(self):
-        file = "index.html" if self.path=="/" else self.path.lstrip("/")
+        path = self.path.partition("?")[0]
+        file = "index.html" if path == "/" else path.removeprefix("/")
         if file not in FILES:
             return self._json(404,{"error":"not_found"})
-        self._reply(200,(ROOT / file).read_bytes(),(mimetypes.guess_type(file)[0] or "application/octet-stream")+"; charset=utf-8")
+        self._reply(200,(ROOT / file).read_bytes(),FILES[file] + "; charset=utf-8")
+    do_HEAD = do_GET
+
     def do_POST(self):
         if self.path!="/review":
             return self._json(404,{"error":"not_found"})
