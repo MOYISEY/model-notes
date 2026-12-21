@@ -1,6 +1,7 @@
 const $=id=>document.getElementById(id);
 const initial={A:'RPD-MAJOR-01',B:'RPD-MINOR-01',C:'RPD-REST-01'};
 const answers={};
+const reviews={};
 let active='A', request=0, notes;
 let examined=false;
 const modelText={
@@ -16,6 +17,7 @@ function closeNote(){
   $('manual').textContent='Открыть учебную заметку без проверки';
 }
 function setSpot(key){
+  if(key===active)return;
   answers[active]=$('answer').value;
   active=key;++request;
   $('drawing').dataset.active=key;
@@ -23,7 +25,11 @@ function setSpot(key){
   document.querySelectorAll('[data-spot]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.spot===key)));
   $('answer').value=answers[key]??'';
   $('feedback').replaceChildren(); $('submit').disabled=false;
+  const review=reviews[key];
   examined=false; $('manual').dataset.preview='false'; closeNote();
+  if(review && review.answer===$('answer').value.trim() && notes?.[key]){
+    examined=true; showResult(review.status,notes[key]);
+  }
 }
 document.querySelectorAll('[data-spot]').forEach(b=>b.addEventListener('click',()=>setSpot(b.dataset.spot)));
 $('drawing').dataset.active=active;
@@ -38,6 +44,14 @@ function showResult(status,note){
     const h=document.createElement('p');h.textContent=note.hint;$('feedback').append(h,sourceLink(note,'Источник подсказки ↗'));
   }
 }
+$('answer').addEventListener('input',()=>{
+  const previous=reviews[active], pending=$('submit').disabled;
+  if(!pending && (!previous || previous.answer===$('answer').value.trim()))return;
+  // A previous response must never be displayed for a changed answer.
+  delete reviews[active]; ++request;
+  $('submit').disabled=false;
+  $('feedback').textContent='Ответ изменился. Проверь его ещё раз.';
+});
 async function readNotes(){
   return notes??=(await fetch('./notes.json').then(r=>{if(!r.ok)throw Error();return r.json();}));
 }
@@ -48,11 +62,15 @@ $('review').addEventListener('submit',async e=>{
   $('submit').disabled=true; $('feedback').textContent='Проверяю смысл ответа…';
   try{
     const note=(await readNotes())[spot];
+    if(id!==request)return;
     const result=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({spot,answer}),signal:AbortSignal.timeout(5000)})
       .then(r=>{if(!r.ok)throw Error();return r.json();});
     if(id!==request)return;
     const valid=Object.hasOwn(modelText,result.status) && (['unavailable','unsupported'].includes(result.status)?result.noteId===null:result.noteId===initial[spot]);
-    showResult(valid?result.status:'unavailable',note);
+    const status=valid?result.status:'unavailable';
+    if(status==='unavailable') delete reviews[spot];
+    else reviews[spot]={answer,status};
+    showResult(status,note);
   }catch{if(id===request) showResult('unavailable');}
   finally{if(id===request)$('submit').disabled=false;}
 });
