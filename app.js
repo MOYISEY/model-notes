@@ -2,34 +2,120 @@ const $=id=>document.getElementById(id);
 const initial={A:'RPD-MAJOR-01',B:'RPD-MINOR-01',C:'RPD-REST-01'};
 const answers={};
 const reviews={};
-let active='A', request=0, notes;
-let examined=false;
-const modelText={
-  matched:'По смыслу похоже: ты назвал основную роль детали.',
-  partial:'Ты уловил часть смысла. Попробуй ответить точнее.',
-  not_enough:'Пока не могу проверить ответ. Уточни, что делает деталь, или сравни с заметкой.',
-  unsupported:'Проверка касается только функции выделенного элемента.',
-  unavailable:'Проверка ИИ сейчас недоступна. Можно открыть проверенную учебную заметку.',
+const studied = new Set();
+const order = ['A', 'B', 'C'];
+let active='A', request=0, notes, notesRequest;
+let examined=false, feedback=null, language='ru';
+const strings={
+  ru:{
+    title:'Разбери каркас', label:'MODEL NOTES / ЛИСТ 01',
+    intro:'Три детали бюгельного каркаса. Выбери точку на схеме и объясни своими словами, что делает выделенный элемент.',
+    language:'Язык упражнения', diagram:'Учебная схема', point:'Точка', legend:'01 / УЧЕБНАЯ СХЕМА · Не в масштабе',
+    prompt:'Что делает выделенный элемент?', promptC:'Где находится выделенный элемент и что он делает?',
+    answer:'Твой ответ', placeholder:'Опиши, что делает эта деталь.', help:'Одна короткая фраза. Не вводи личные данные.', submit:'Проверить ответ',
+    disclaimer:'Учебное упражнение по терминологии. Не руководство по лечению или изготовлению протезов.',
+    open:'Открыть учебную заметку без проверки', preview:'Показать ответ в режиме чтения', close:'Скрыть учебную заметку',
+    reading:'Режим чтения откроет название и ответ без проверки.', noteError:'Не удалось загрузить заметки.',
+    checking:'Проверяю смысл ответа…', changed:'Ответ изменился. Проверь его ещё раз.',
+    sourceFact:'Источник заметки ↗', sourceHint:'Источник подсказки ↗', noteInRu:'Пока эта заметка доступна только на русском.',
+    missing:{place:'Добавь, где находится выделенная деталь.', function:'Добавь, что делает выделенная деталь.'},
+    result:{
+      matched:'По смыслу похоже: ты назвал основную роль детали.',
+      partial:'Ты уловил часть смысла. Попробуй ответить точнее.',
+      not_enough:'Пока не могу проверить ответ. Уточни, что делает деталь, или сравни с заметкой.',
+      unsupported:'Проверка касается только функции выделенного элемента.',
+      unavailable:'Проверка ИИ сейчас недоступна. Можно открыть проверенную учебную заметку.',
+    },
+  },
+  en:{
+    title:'Read the framework', label:'MODEL NOTES / SHEET 01',
+    intro:'Three parts of a removable partial denture framework. Pick a point and explain what the highlighted part does in your own words.',
+    language:'Exercise language', diagram:'Study diagram', point:'Point', legend:'01 / STUDY DIAGRAM · Not to scale',
+    prompt:'What does the highlighted part do?', promptC:'Where does the highlighted part sit, and what does it do?',
+    answer:'Your answer', placeholder:'Describe what this part does.', help:'One short sentence. Leave out personal information.', submit:'Check answer',
+    disclaimer:'A terminology exercise, not a guide to treatment or denture fabrication.',
+    open:'Open the study note without checking', preview:'Show the answer in reading mode', close:'Hide study note',
+    reading:'Reading mode shows the part’s name and answer without checking yours.', noteError:'The study notes could not be loaded.',
+    checking:'Checking the meaning of your answer…', changed:'Your answer changed. Check it again.',
+    sourceFact:'Source for this note ↗', sourceHint:'Source for this hint ↗', noteInRu:'This note is currently available in Russian only.',
+    missing:{place:'Add where the highlighted part sits.', function:'Add what the highlighted part does.'},
+    result:{
+      matched:'That matches the key function of this part.',
+      partial:'You have part of it. Try being more specific.',
+      not_enough:'There isn’t enough detail to check your answer yet. Try adding a detail or read the study note.',
+      unsupported:'The checker only covers the highlighted part.',
+      unavailable:'Answer checking is unavailable. You can still open the study note.',
+    },
+  },
 };
+const copy=()=>strings[language];
+function renderProgress(){
+  $('progress').hidden=false;
+  const n=studied.size;
+  $('study-count').textContent=language==='en'
+    ? (n===3?'All 3 points reviewed':n+' / 3 points reviewed')
+    : (n===3?'Все 3 точки разобраны':'Разобрано: '+n+' из 3');
+  const next=order.slice(order.indexOf(active)+1).concat(order).find(k=>k!==active&&!studied.has(k));
+  $('next-point').hidden=!studied.has(active)||!next;
+  $('next-point').dataset.target=next??'';
+  $('next-point').textContent=language==='en'?'Next point →':'Следующая точка →';
+  document.querySelectorAll('[data-spot]').forEach(b=>b.classList.toggle('studied',studied.has(b.dataset.spot)));
+}
+$('next-point').addEventListener('click',()=>{
+  const key=$('next-point').dataset.target;
+  if(!key)return;
+  setSpot(key);
+  document.querySelector('[data-spot="'+key+'"]').focus();
+});
+function renderPrompt(){
+  $('step').textContent=copy().point.toUpperCase()+' '+active+' / 3';
+  $('prompt').textContent=copy()[active==='C'?'promptC':'prompt'];
+  document.querySelectorAll('[data-spot]').forEach(b=>{
+    b.setAttribute('aria-label',copy().point+' '+b.dataset.spot);
+    b.setAttribute('aria-pressed',String(b.dataset.spot===active));
+  });
+}
+function setLanguage(lang,updateUrl=false){
+  if(!Object.hasOwn(strings,lang))return;
+  language=lang;
+  document.documentElement.lang=lang;
+  document.title=copy().title+' • Model Notes';
+  document.querySelectorAll('[data-copy]').forEach(el=>el.textContent=copy()[el.dataset.copy]);
+  document.querySelector('.plate').setAttribute('aria-label',copy().diagram);
+  $('locale').setAttribute('aria-label',copy().language);
+  $('answer').placeholder=copy().placeholder;
+  document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===lang)));
+  renderPrompt(); renderFeedback(); renderNote(); renderManual(); renderProgress();
+  if(updateUrl){
+    const url=new URL(location.href);
+    if(lang==='en')url.hash='en';
+    else if(url.hash==='#en')url.hash='';
+    history.replaceState(null,'',url);
+  }
+  document.dispatchEvent(new Event('study-language-change'));
+}
+function renderManual(){
+  const isOpen=!$('note').hidden;
+  $('manual').setAttribute('aria-expanded',String(isOpen));
+  $('manual').textContent=copy()[isOpen?'close':$('manual').dataset.preview==='true'?'preview':'open'];
+}
 function closeNote(){
-  $('note').hidden=true;
-  $('manual').setAttribute('aria-expanded','false');
-  $('manual').textContent='Открыть учебную заметку без проверки';
+  $('note').hidden=true; $('manual').dataset.preview='false'; renderManual();
 }
 function setSpot(key){
   if(key===active)return;
   answers[active]=$('answer').value;
   active=key;++request;
   $('drawing').dataset.active=key;
-  $('step').textContent='ТОЧКА '+key+' / 3';
-  document.querySelectorAll('[data-spot]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.spot===key)));
+  renderPrompt();
   $('answer').value=answers[key]??'';
-  $('feedback').replaceChildren(); $('submit').disabled=false;
+  $('submit').disabled=false;
   const review=reviews[key];
-  examined=false; $('manual').dataset.preview='false'; closeNote();
-  if(review && review.answer===$('answer').value.trim() && notes?.[key]){
-    examined=true; showResult(review.status,notes[key]);
+  examined=false; closeNote(); feedback=null;
+  if(review && review.answer===$('answer').value.trim()){
+    examined=true; feedback=review;
   }
+  renderFeedback(); renderProgress();
 }
 document.querySelectorAll('[data-spot]').forEach(b=>b.addEventListener('click',()=>setSpot(b.dataset.spot)));
 $('drawing').dataset.active=active;
@@ -37,52 +123,81 @@ function sourceLink(note,text){
   const a=document.createElement('a');a.href=note.source;a.target='_blank';a.rel='noopener noreferrer';a.textContent=text;
   return a;
 }
-function showResult(status,note){
-  $('feedback').replaceChildren();
-  const p=document.createElement('p');p.textContent=modelText[status];$('feedback').append(p);
-  if(status==='matched'||status==='partial'||status==='not_enough'){
-    const h=document.createElement('p');h.textContent=note.hint;$('feedback').append(h,sourceLink(note,'Источник подсказки ↗'));
-  }
+function localized(note){
+  if(language==='en' && note?.en)return {data:note.en,lang:'en'};
+  return {data:note,lang:'ru'};
+}
+function renderFeedback(){
+  const box=$('feedback'); box.replaceChildren();
+  if(!feedback)return;
+  if(feedback.message){box.textContent=copy()[feedback.message];return;}
+  const {status,missing}=feedback;
+  const p=document.createElement('p');p.textContent=copy().result[status];box.append(p);
+  if(!['matched','partial','not_enough'].includes(status))return;
+  const note=notes?.[active]; if(!note)return;
+  const {data,lang}=localized(note);
+  const explanation=document.createElement('p');
+  explanation.lang=lang;
+  explanation.textContent=missing ? copy().missing[missing] : data[status==='matched'?'fact':'hint'];
+  if(missing)explanation.lang=language;
+  box.append(explanation,sourceLink(note,copy()[status==='matched'?'sourceFact':'sourceHint']));
+}
+function renderNote(){
+  const note=notes?.[active];
+  if($('note').hidden || !note)return;
+  const {data,lang}=localized(note);
+  $('note-title').textContent=data.name; $('note-title').lang=lang;
+  $('note-fact').textContent=data.fact; $('note-fact').lang=lang;
+  $('note-src').href=note.source; $('note-src').textContent=data.sourceName+' ↗'; $('note-src').lang=lang;
+  $('note-language').textContent=language==='en'&&lang==='ru'?copy().noteInRu:'';
+  $('note-language').hidden=!$('note-language').textContent;
 }
 $('answer').addEventListener('input',()=>{
   const previous=reviews[active], pending=$('submit').disabled;
-  if(!pending && (!previous || previous.answer===$('answer').value.trim()))return;
+  const reviewed=previous??(feedback?.status ? feedback : null);
+  if(!pending && (!reviewed || reviewed.answer===$('answer').value.trim()))return;
   // A previous response must never be displayed for a changed answer.
   delete reviews[active]; ++request;
   $('submit').disabled=false;
-  $('feedback').textContent='Ответ изменился. Проверь его ещё раз.';
+  feedback={message:'changed'}; renderFeedback();
 });
 async function readNotes(){
-  return notes??=(await fetch('./notes.json').then(r=>{if(!r.ok)throw Error();return r.json();}));
+  if(notes)return notes;
+  notesRequest??=fetch('./notes.json').then(r=>{if(!r.ok)throw Error();return r.json();})
+    .then(data=>notes=data).finally(()=>{notesRequest=null;});
+  return notesRequest;
 }
 $('review').addEventListener('submit',async e=>{
   e.preventDefault(); const answer=$('answer').value.trim();
   if(!answer){$('answer').focus();return;}
   const id=++request, spot=active; examined=true;
-  $('submit').disabled=true; $('feedback').textContent='Проверяю смысл ответа…';
+  $('submit').disabled=true; feedback={message:'checking'}; renderFeedback();
   try{
-    const note=(await readNotes())[spot];
+    await readNotes();
     if(id!==request)return;
     const result=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({spot,answer}),signal:AbortSignal.timeout(5000)})
       .then(r=>{if(!r.ok)throw Error();return r.json();});
     if(id!==request)return;
-    const valid=Object.hasOwn(modelText,result.status) && (['unavailable','unsupported'].includes(result.status)?result.noteId===null:result.noteId===initial[spot]);
+    const valid=Object.hasOwn(copy().result,result?.status) && (['unavailable','unsupported'].includes(result.status)?result.noteId===null:result.noteId===initial[spot]);
     const status=valid?result.status:'unavailable';
-    if(status==='unavailable') delete reviews[spot];
-    else reviews[spot]={answer,status};
-    showResult(status,note);
-  }catch{if(id===request) showResult('unavailable');}
+    const missing=spot==='C' && ['partial','not_enough'].includes(status) &&
+      Array.isArray(result.missing) && result.missing.length===1 && Object.hasOwn(copy().missing,result.missing[0]) ? result.missing[0] : null;
+    feedback={answer,status,missing};
+    if(status==='unavailable')delete reviews[spot];
+    else reviews[spot]=feedback;
+    if(status==='matched')studied.add(spot);
+    renderFeedback(); renderProgress();
+  }catch{if(id===request){delete reviews[spot];feedback={answer,status:'unavailable'};renderFeedback();}}
   finally{if(id===request)$('submit').disabled=false;}
 });
 $('manual').addEventListener('click',async ()=>{
   if(!$('note').hidden){closeNote();return;}
-  if(!examined && $('manual').dataset.preview!=='true'){
-    $('manual').dataset.preview='true';$('manual').textContent='Показать ответ в режиме чтения';
-    $('feedback').textContent='Режим чтения откроет название и ответ без проверки.';return;
-  }
-  const spot=active; const n=await readNotes().catch(()=>null); if(spot!==active)return;
-  if(!n){$('feedback').textContent='Не удалось загрузить заметки.';return;}
-  const note=n[spot]; $('note-title').textContent=note.name;$('note-fact').textContent=note.fact;
-  $('note-src').textContent=note.sourceName+' ↗';$('note-src').href=note.source;
-  $('note').hidden=false;$('manual').setAttribute('aria-expanded','true');$('manual').textContent='Скрыть учебную заметку';
+  const spot=active, id=request;
+  const n=await readNotes().catch(()=>null); if(spot!==active||id!==request)return;
+  if(!n?.[spot]){feedback={message:'noteError'};renderFeedback();return;}
+  $('note').hidden=false; studied.add(spot); renderNote(); renderManual(); renderProgress();
 });
+document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.language,true)));
+$('locale').hidden=false;
+setLanguage(location.hash==='#en'?'en':'ru');
+window.addEventListener('hashchange',()=>setLanguage(location.hash==='#en'?'en':'ru'));

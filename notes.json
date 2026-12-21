@@ -10,7 +10,18 @@
     "other": [
       "Соединяет детали только на одной стороне."
     ],
-    "criterion": "Элемент соединяет правую и левую стороны каркаса."
+    "criterion": "Элемент соединяет правую и левую стороны каркаса.",
+    "en": {
+      "name": "Major connector",
+      "sourceName": "University of Baghdad, lecture 5, p. 1",
+      "fact": "It joins the parts of the denture framework on opposite sides of the dental arch.",
+      "hint": "Follow the long bar. Which sides of the framework does it join?",
+      "criterion": "This part connects the left and right sides of the denture framework.",
+      "core": "It connects parts of the denture framework.",
+      "other": [
+        "It only connects parts on one side."
+      ]
+    }
   },
   "B": {
     "id": "RPD-MINOR-01",
@@ -21,7 +32,16 @@
     "hint": "Проследи короткую перемычку: куда ведёт каждый её конец?",
     "core": "Элемент соединяет детали каркаса.",
     "other": [],
-    "criterion": "Перемычка соединяет накладку и большую дугу."
+    "criterion": "Перемычка соединяет накладку и большую дугу.",
+    "en": {
+      "name": "Minor connector",
+      "sourceName": "Mustansiriyah University, lecture 6, p. 2",
+      "fact": "In this drawing, it joins the occlusal rest to the major connector.",
+      "hint": "Follow the short link and name what it joins at each end.",
+      "criterion": "This part connects the occlusal rest to the major connector.",
+      "core": "It connects parts of the denture framework.",
+      "other": []
+    }
   },
   "C": {
     "id": "RPD-REST-01",
@@ -32,6 +52,15 @@
     "hint": "Обрати внимание, на какую поверхность опирается отмеченная деталь.",
     "core": "Обеспечивает вертикальную опору протеза.",
     "other": [],
-    "criterion": "Обеспечивает вертикальную опору на жевательной поверхности зуба."
+    "criterion": "Обеспечивает вертикальную опору на жевательной поверхности зуба.",
+    "en": {
+      "name": "Occlusal rest",
+      "sourceName": "Mustansiriyah University, lecture 6, p. 2",
+      "fact": "It sits on the chewing surface of a tooth and provides vertical support for the denture.",
+      "hint": "What part of the tooth does it touch, and how does that support the denture?",
+      "criterion": "The rest sits on the chewing surface of a tooth and gives the denture vertical support.",
+      "core": "It provides vertical support for the denture.",
+      "other": []
+    }
   }
 }

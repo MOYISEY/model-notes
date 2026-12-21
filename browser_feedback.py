@@ -1,6 +1,7 @@
 """Browser regression: UI fixture responses only; does not measure model behavior."""
 from playwright.sync_api import sync_playwright, expect
 import json
+import re
 import sys
 
 base, chromium_path=sys.argv[1:]
@@ -37,7 +38,7 @@ for width in (390,1024):
         def release(r,status):
             r.fulfill(status=200,content_type="application/json",body=json.dumps({"status":status,"noteId":"RPD-REST-01"}))
         def help_link():
-            return page.get_by_role("link",name="Источник подсказки")
+            return page.get_by_role("link",name=re.compile(r"^Источник (?:подсказки|заметки)"))
         expect(text).to_have_attribute("placeholder","Опиши, что делает эта деталь.")
         point("C").focus();page.keyboard.press("Enter")
         text.fill(full)

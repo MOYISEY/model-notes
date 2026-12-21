@@ -9,6 +9,8 @@ with sync_playwright() as pw:
     errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(url)
     assert page.evaluate("document.documentElement.scrollWidth") == 390
+    page.keyboard.press("Tab");expect(page.get_by_role("button",name="Русский")).to_be_focused()
+    page.keyboard.press("Tab");expect(page.get_by_role("button",name="English")).to_be_focused()
     page.keyboard.press("Tab");expect(page.get_by_role("button",name="Точка A")).to_be_focused()
     page.keyboard.press("Tab");page.keyboard.press("Enter")
     expect(page.get_by_role("button",name="Точка B")).to_have_attribute("aria-pressed","true")
@@ -20,7 +22,7 @@ with sync_playwright() as pw:
     if result["status"]=="unavailable":
         expect(page.locator("#feedback")).to_contain_text("недоступна")
     else:
-        expect(page.locator("#feedback")).to_contain_text("подсказки")
+        expect(page.locator("#feedback")).to_contain_text("заметки" if result["status"] == "matched" else "подсказки")
         assert result["noteId"]=="RPD-MINOR-01"
     page.get_by_role("button",name="Открыть учебную заметку").click()
     expect(page.get_by_role("heading",name="Малый соединитель")).to_be_visible()

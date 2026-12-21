@@ -1,74 +1,45 @@
-# «Разбери каркас» · Model Notes v2c
+# Run Model Notes locally
 
-Один локальный учебный прототип для проверки и доработки. Подходит для локального Claude Code и любого терминала с Python 3.10+. Без аккаунта и новых пакетов можно открыть схему, повернуть её и читать заметки. Без весов приложение показывает «Проверка ИИ сейчас недоступна» вместо выдуманной проверки. Это учебная подсказка, не оценка и не клиническая рекомендация.
+Open a terminal in the folder containing `server.py`. Python 3.10+ is enough to view the drawing, rotate it and open teaching notes. Model checking is optional.
 
-## 1. Распакуй и запусти
-
-**Linux / облачный терминал** в папке с `server.py`:
-
+**macOS / Linux**
 ```sh
 python3 -B preflight.py
-python3 -B -m unittest -v tests.py
 python3 -B server.py
 ```
 
-**Windows / PowerShell** в той же папке:
-
+**Windows (PowerShell)**
 ```powershell
 py -3 -B preflight.py
-py -3 -B -m unittest -v tests.py
 py -3 -B server.py
 ```
 
-Первая команда ожидаемо даёт **11 локальных проверок, режим без модели**, вторая **5 тестов**. Последняя держит сервер открытым. В браузере того же компьютера открой **http://127.0.0.1:8765/**. Если порт занят, добавь `8766` после `server.py` и открой соответствующий адрес. Остановить: Ctrl+C.
+Open http://127.0.0.1:8765/ on the same machine. Choose English or use http://127.0.0.1:8765/#en. Press Ctrl+C to stop. To use a different port, pass its number to `server.py` and open the corresponding address. The server listens only on loopback; it is not for public hosting.
 
-В отдельной облачной среде адрес 127.0.0.1 указывает на эту среду, а не на ноутбук. Если браузерный предпросмотр недоступен, всё равно можно выполнить `preflight.py` прямо в терминале. Веб-версию Claude не проверяли. Для работы с этим закрытым репозиторием используй уже разрешённый доступ команды; публичную видимость не меняй.
+## Enable the local model
 
-## 2. Необязательно: реальная модель на CPU
+Use CPython **3.11 or newer** with a matching [ONNX Runtime 1.32.0 wheel](https://pypi.org/project/onnxruntime/1.32.0/#files). The pinned version provides wheels for supported Windows and Linux x86-64/ARM64, and Apple Silicon on macOS 14+. If your machine has no matching wheel, use reading mode or run the model on a supported machine. The first download needs internet and roughly 425 MiB for the model itself. Checking answers then runs on your CPU without an account or API key; opening source lectures still needs internet. The downloader checks the byte count and SHA-256 of each pinned file before replacing it. Verified files are reused. If a transfer stops after three attempts, correct the connection and run the same command again; the failed attempt does not become a usable model file.
 
-Для первой установки нужны интернет и около **425 МиБ** на артефакты модели плюс окружение Python. Аккаунт, ключи и облачный API не нужны. Загрузка запускается явно; архив не содержит весов. После установки проверка выполняется локально. Если эти же веса уже есть, вместо повторного скачивания укажи путь к папке с `model.onnx`, `tokenizer.json`, `config.json` через переменную `MODEL_DIR`.
-
-**Linux:**
-
+**macOS / Linux**
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -B fetch_model.py
 .venv/bin/python -B preflight.py --with-model
-.venv/bin/python -B live_eval.py
 .venv/bin/python -B server.py
 ```
 
-**Windows / PowerShell:**
-
+**Windows (PowerShell; replace 3.11 with a supported installed version as needed)**
 ```powershell
-py -3 -m venv .venv
+py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -B fetch_model.py
 .\.venv\Scripts\python.exe -B preflight.py --with-model
-.\.venv\Scripts\python.exe -B live_eval.py
 .\.venv\Scripts\python.exe -B server.py
 ```
 
-Ожидается **13 локальных проверок** с моделью и **9/9 известных примеров** в `live_eval.py`. При старте сервера ищи «Локальная модель загружена». Если зависимость не устанавливается, сначала проверь быстрый режим выше; он не требует её. Эти проверки не измеряют точность на реальных учащихся.
+When the model loads, the terminal prints «Локальная модель загружена.» Use `MODEL_DIR` to point to an existing folder containing the same pinned `model.onnx`, `config.json` and `tokenizer.json` instead of downloading again. Run `audit_replay.py` with that same Python to replay two fixed synthetic sets. Reading mode, preflight and synthetic examples do not measure student learning.
 
-## 3. Что смотреть в браузере
+The optional [multilingual MiniLMv2 checkpoint](https://huggingface.co/MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli/tree/0a71e92a985b6e1ad1828cf67ce9c459639c1dca) is pinned to revision `0a71e92a985b6e1ad1828cf67ce9c459639c1dca` (MIT); the weights aren't stored in this repository. See the checkpoint's credits and the [base model license](https://github.com/microsoft/unilm/blob/master/LICENSE).
 
-1. Выбери C, введи учебную фразу, нажми «Открыть 3D-вид»: вращение мышью, касанием или стрелками, возвращение к виду сверху не стирает ответ.
-2. С моделью: «Упирается в жевательную поверхность зуба и удерживает протез по высоте.» → «По смыслу похоже». «На жевательной площадке зуба служит опорой.» → «Пока не могу проверить ответ» и ссылка на заметку.
-3. Без модели: честное сообщение о недоступной проверке; учебная заметка открывается отдельно. `model-notes-pilot.md` разделяет проверку удобства и проверку смысла ответов. В браузерных тестах можно передать путь к Chromium: `python -B browser_smoke.py http://127.0.0.1:8765/ /path/to/chromium` и так же `browser_3d.py` при уже установленном Playwright. Playwright не нужен для запуска проекта.
-
-Для доработки заведи отдельную копию. Не меняй тестовые ожидания задним числом, не вводи данные учащихся или пациентов. Сервер слушает только loopback и не предназначен для публичного хостинга.
-
-## Что изменилось в этой копии
-
-При возврате к точке готовая подсказка остаётся рядом с тем же ответом. Вкладка не отправляет его на повторную проверку. Если ответ отредактирован, прежняя подсказка больше не применяется, даже если результат предыдущего запроса пришёл позже. Никаких записей на диск или между вкладками; перезагрузка очищает ответы и подсказки.
-
-Для разработчика: в окружении с Playwright и проверяемым Chromium запусти `python -B browser_feedback.py http://127.0.0.1:8765/ /path/to/chromium`. Этот тест намеренно моделирует задержку HTTP-ответа; саму модель проверяют отдельно через `preflight.py --with-model` и `live_eval.py`.
-
-## Источники и графика
-
-- [Университет Багдада, лекция 5, стр. 1](https://codental.uobaghdad.edu.iq/wp-content/uploads/sites/14/2021/01/Lecture-5-Component-parts-of-a-RPD.pdf#page=1)
-- [Университет Аль-Мустансирия, лекция 6, стр. 1–2](https://uomustansiriyah.edu.iq/media/lectures/3/3_2021_11_30%2112_03_02_AM.pdf#page=2)
-- [Moritz Laurer · multilingual MiniLMv2](https://huggingface.co/MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli), MIT, ревизия `0a71e92a985b6e1ad1828cf67ce9c459639c1dca`. Базовая модель: [Microsoft multilingual MiniLMv2](https://github.com/microsoft/unilm/tree/master/minilm), [MIT](https://github.com/microsoft/unilm/blob/master/LICENSE). ONNX Runtime и Tokenizers имеют собственные лицензии; их код и модель не включены. Модель распознаёт смысл, подсказки написаны заранее со ссылками.
-- SVG и 3D-схема нарисованы для упражнения. Фотографии и рисунки из лекций не скопированы; схема условная, не для изготовления протезов.
+To exercise the downloader without a network connection, run `python -B -m unittest -v tests test_fetch_model`.

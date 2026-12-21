@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Разбери каркас • Model Notes</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
-<body><main><header><small>MODEL NOTES / ЛИСТ 01</small><h1>Разбери каркас</h1><p>Три детали бюгельного каркаса. Выбери точку на схеме и объясни своими словами, что делает выделенный элемент.</p></header>
+<body><main><header><div class="sheet-head"><small data-copy="label">MODEL NOTES / ЛИСТ 01</small><div id="locale" role="group" aria-label="Язык упражнения" hidden><button type="button" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div></div><h1 data-copy="title">Разбери каркас</h1><p data-copy="intro">Три детали бюгельного каркаса. Выбери точку на схеме и объясни своими словами, что делает выделенный элемент.</p></header>
 <div class="layout"><section class="plate" aria-label="Учебная схема">
 <div class="drawing" id="drawing">
 <canvas width="360" height="250" id="mesh" hidden tabindex="0" aria-label="Объёмная схема. Используй клавиши со стрелками для вращения." aria-describedby="view-help"></canvas>
@@ -23,7 +23,7 @@
 </svg>
 <button type="button" class="spot a" data-spot="A" aria-label="Точка A" aria-pressed="true">A</button><button type="button" class="spot b" data-spot="B" aria-label="Точка B" aria-pressed="false">B</button><button type="button" class="spot c" data-spot="C" aria-label="Точка C" aria-pressed="false">C</button>
 </div>
-<p class="legend">01 / УЧЕБНАЯ СХЕМА · Не в масштабе</p>
+<p class="legend" data-copy="legend">01 / УЧЕБНАЯ СХЕМА · Не в масштабе</p>
 <div class="view-panel">
 <button id="view-toggle" class="plain" type="button" aria-expanded="false" aria-controls="mesh view-controls">Открыть 3D-вид</button>
 <div id="view-controls" hidden>
@@ -35,8 +35,9 @@
 </div>
 </section><section class="card" aria-labelledby="prompt">
 <p class="eyebrow" id="step">ТОЧКА A / 3</p><h2 id="prompt">Что делает выделенный элемент?</h2>
-<form id="review"><label for="answer">Твой ответ</label><textarea id="answer" required maxlength="220" rows="3" placeholder="Опиши, что делает эта деталь."></textarea><p class="help">Одна короткая фраза. Не вводи личные данные.</p><button id="submit" type="submit">Проверить ответ</button></form>
+<form id="review"><label for="answer" data-copy="answer">Твой ответ</label><textarea id="answer" required maxlength="220" rows="3" placeholder="Опиши, что делает эта деталь."></textarea><p class="help" data-copy="help">Одна короткая фраза. Не вводи личные данные.</p><button id="submit" type="submit" data-copy="submit">Проверить ответ</button></form>
 <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
 <button id="manual" class="plain" type="button" aria-expanded="false" aria-controls="note">Открыть учебную заметку без проверки</button>
-<div id="note" hidden><h3 id="note-title"></h3><p id="note-fact"></p><a id="note-src" target="_blank" rel="noopener noreferrer">Источник ↗</a></div>
-</section></div><footer>Учебное упражнение по терминологии. Не руководство по лечению или изготовлению протезов.</footer></main><script type="module" src="view.js"></script></body></html>
+<div id="note" hidden><p id="note-language" hidden></p><h3 id="note-title"></h3><p id="note-fact"></p><a id="note-src" target="_blank" rel="noopener noreferrer">Источник ↗</a></div>
+<div id="progress" hidden><p id="study-count" aria-live="polite"></p><button id="next-point" type="button" class="plain" hidden></button></div>
+</section></div><footer data-copy="disclaimer">Учебное упражнение по терминологии. Не руководство по лечению или изготовлению протезов.</footer></main><script type="module" src="view.js"></script></body></html>
