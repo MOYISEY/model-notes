@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Разбери каркас • Model Notes</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+<body><main><header><small>MODEL NOTES / ЛИСТ 01</small><h1>Разбери каркас</h1><p>Три детали бюгельного каркаса. Выбери точку на схеме и объясни своими словами, что делает выделенный элемент.</p></header>
+<div class="layout"><section class="plate" aria-label="Учебная схема">
+<div class="drawing" id="drawing">
+<canvas width="360" height="250" id="mesh" hidden tabindex="0" aria-label="Объёмная схема. Используй клавиши со стрелками для вращения." aria-describedby="view-help"></canvas>
+<svg viewBox="0 0 360 250" aria-hidden="true">
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#c5d8cf" stroke-width=".65"/></pattern></defs>
+<rect width="360" height="250" fill="url(#grid)"/>
+<path d="M69 209 C63 80 112 49 180 49 C248 49 297 80 291 209" stroke="#708981" stroke-dasharray="3 7" fill="none"/>
+<g fill="#e2ece5" stroke="#89a59a" stroke-width="2">
+<rect x="50" y="141" width="38" height="49" rx="13" transform="rotate(14 69 166)"/><rect x="68" y="94" width="34" height="45" rx="12" transform="rotate(32 85 118)"/><rect x="101" y="65" width="34" height="40" rx="11" transform="rotate(53 118 85)"/><rect x="137" y="52" width="29" height="36" rx="10" transform="rotate(72 151 70)"/>
+<rect x="194" y="52" width="29" height="36" rx="10" transform="rotate(-72 209 70)"/><rect x="225" y="65" width="34" height="40" rx="11" transform="rotate(-53 242 85)"/><rect x="258" y="94" width="34" height="45" rx="12" transform="rotate(-32 275 118)"/><rect x="272" y="141" width="38" height="49" rx="13" transform="rotate(-14 291 166)"/>
+</g>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M101 178Q111 107 180 111Q249 107 259 178" stroke="#284d43" stroke-width="17" transform="translate(0 4)"/>
+<path class="part" data-part="A" d="M101 178Q111 107 180 111Q249 107 259 178" stroke-width="17"/>
+<path d="M106 150L84 158 M254 150L278 158" stroke="#284d43" stroke-width="9" transform="translate(0 3)"/>
+<path class="part" data-part="B" d="M106 150L84 158 M254 150L278 158" stroke-width="9"/>
+<path d="M78 157L67 163M283 157L294 163" stroke="#284d43" stroke-width="13" transform="translate(0 3)"/>
+<path class="part" data-part="C" d="M78 157L67 163M283 157L294 163" stroke-width="13"/>
+<g stroke="#314f46" stroke-dasharray="2 3" stroke-width="1.4"><path d="M180 111V164"/><path d="M252 189L269 153"/><path d="M308 122L290 159"/></g></g>
+</svg>
+<button type="button" class="spot a" data-spot="A" aria-label="Точка A" aria-pressed="true">A</button><button type="button" class="spot b" data-spot="B" aria-label="Точка B" aria-pressed="false">B</button><button type="button" class="spot c" data-spot="C" aria-label="Точка C" aria-pressed="false">C</button>
+</div>
+<p class="legend">01 / УЧЕБНАЯ СХЕМА · Не в масштабе</p>
+<div class="view-panel">
+<button id="view-toggle" class="plain" type="button" aria-expanded="false" aria-controls="mesh view-controls">Открыть 3D-вид</button>
+<div id="view-controls" hidden>
+<p id="view-help">Потяни за схему или воспользуйся стрелками.</p>
+<div class="view-arrows" aria-label="Поворот схемы"><button type="button" data-rotate="left" aria-label="Повернуть влево">←</button><button type="button" data-rotate="right" aria-label="Повернуть вправо">→</button><button type="button" data-rotate="up" aria-label="Наклонить вверх">↑</button><button type="button" data-rotate="down" aria-label="Наклонить вниз">↓</button></div>
+</div>
+<p id="view-status" role="status" class="visually-hidden"></p>
+<noscript>Для вращения схемы включи JavaScript.</noscript>
+</div>
+</section><section class="card" aria-labelledby="prompt">
+<p class="eyebrow" id="step">ТОЧКА A / 3</p><h2 id="prompt">Что делает выделенный элемент?</h2>
+<form id="review"><label for="answer">Твой ответ</label><textarea id="answer" required maxlength="220" rows="3" placeholder="Например: этот элемент соединяет…"></textarea><p class="help">Одна короткая фраза. Не вводи личные данные.</p><button id="submit" type="submit">Проверить ответ</button></form>
+<div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+<button id="manual" class="plain" type="button" aria-expanded="false" aria-controls="note">Открыть учебную заметку без проверки</button>
+<div id="note" hidden><h3 id="note-title"></h3><p id="note-fact"></p><a id="note-src" target="_blank" rel="noopener noreferrer">Источник ↗</a></div>
+</section></div><footer>Учебное упражнение по терминологии. Не руководство по лечению или изготовлению протезов.</footer></main><script type="module" src="view.js"></script></body></html>
