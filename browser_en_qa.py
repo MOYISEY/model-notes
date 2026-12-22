@@ -106,5 +106,12 @@ with sync_playwright() as p:
  page.goto(url)
  expect(page.locator('#locale')).to_be_hidden()
  expect(page.get_by_role('heading',name='Разбери каркас')).to_be_visible()
- print('Direct English URL, localized Canvas fallback and no-JS Russian diagram PASS')
+ expect(page.locator('.static-notice')).to_be_visible()
+ expect(page.locator('#answer')).to_be_hidden()
+ expect(page.locator('#submit')).to_be_hidden()
+ expect(page.locator('#manual')).to_be_hidden()
+ expect(page.locator('#view-toggle')).to_be_hidden()
+ for point in ('A','B','C'):
+  expect(page.locator(f'[data-spot={point}]')).to_be_disabled()
+ print('Direct English URL, localized Canvas fallback and no-JS static diagram without inert controls PASS')
  b.close()

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "DEV-01",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Детали левой половины протеза связаны этой дугой с правой половиной."
+  },
+  {
+    "id": "DEV-02",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Сводит обе половины протеза в единый каркас."
+  },
+  {
+    "id": "DEV-03",
+    "spot": "A",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Это самая длинная часть каркаса."
+  },
+  {
+    "id": "DEV-04",
+    "spot": "A",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Дуга объединяет лишь соседние детали справа."
+  },
+  {
+    "id": "DEV-05",
+    "spot": "A",
+    "lang": "ru",
+    "label": "contradictory",
+    "answer": "Соединяет левую и правую части каркаса. Между ними связи на самом деле нет."
+  },
+  {
+    "id": "DEV-06",
+    "spot": "A",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Соединяет правую и левую стороны челюсти, а не каркаса."
+  },
+  {
+    "id": "DEV-07",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It unites the components from both sides into one framework."
+  },
+  {
+    "id": "DEV-08",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It holds together parts positioned on opposite sides of the arch."
+  },
+  {
+    "id": "DEV-09",
+    "spot": "A",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It is a curved metal component."
+  },
+  {
+    "id": "DEV-10",
+    "spot": "A",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It only joins components next to each other on the right."
+  },
+  {
+    "id": "DEV-11",
+    "spot": "A",
+    "lang": "en",
+    "label": "contradictory",
+    "answer": "It connects the left and right sides of the framework, but it does not join those sides."
+  },
+  {
+    "id": "DEV-12",
+    "spot": "A",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It joins the left and right sides of the jaw, not the framework."
+  },
+  {
+    "id": "DEV-13",
+    "spot": "B",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Короткий элемент между окклюзионной опорой на зубе и основной дугой."
+  },
+  {
+    "id": "DEV-14",
+    "spot": "B",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Она не связывает две накладки между собой. Она соединяет накладку с главной дугой."
+  },
+  {
+    "id": "DEV-15",
+    "spot": "B",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Идёт от большой дуги к одной детали."
+  },
+  {
+    "id": "DEV-16",
+    "spot": "B",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Соединяет левую и правую стороны протеза."
+  },
+  {
+    "id": "DEV-17",
+    "spot": "B",
+    "lang": "ru",
+    "label": "contradictory",
+    "answer": "Она соединяет накладку с большой дугой, однако связи с накладкой нет."
+  },
+  {
+    "id": "DEV-18",
+    "spot": "B",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Перемычка соединяет накладку с базисом; большой соединитель расположен отдельно."
+  },
+  {
+    "id": "DEV-19",
+    "spot": "B",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The short metal link attaches each occlusal rest to the main bar."
+  },
+  {
+    "id": "DEV-20",
+    "spot": "B",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It is not the rest itself; its job is to connect that rest to the major connector."
+  },
+  {
+    "id": "DEV-21",
+    "spot": "B",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It runs from the main bar."
+  },
+  {
+    "id": "DEV-22",
+    "spot": "B",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It joins the main bar to an artificial tooth."
+  },
+  {
+    "id": "DEV-23",
+    "spot": "B",
+    "lang": "en",
+    "label": "contradictory",
+    "answer": "It connects the rest to the major connector, but it is not attached to the rest."
+  },
+  {
+    "id": "DEV-24",
+    "spot": "B",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It unites the main bar and the clasp arm; the rest is nearby."
+  },
+  {
+    "id": "DEV-25",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "На жевательной площадке опорного зуба накладка препятствует погружению протеза."
+  },
+  {
+    "id": "DEV-26",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Лежит на жевательной поверхности, на ней держится протез по вертикали."
+  },
+  {
+    "id": "DEV-27",
+    "spot": "C",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Опирается на зуб."
+  },
+  {
+    "id": "DEV-28",
+    "spot": "C",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "На жевательной поверхности зуба держит протез от бокового смещения."
+  },
+  {
+    "id": "DEV-29",
+    "spot": "C",
+    "lang": "ru",
+    "label": "contradictory",
+    "answer": "Расположена на жевательной поверхности зуба, обеспечивает вертикальную опору, но вертикальной опоры от неё нет."
+  },
+  {
+    "id": "DEV-30",
+    "spot": "C",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Лежит на жевательной поверхности языка и обеспечивает вертикальную опору."
+  },
+  {
+    "id": "DEV-31",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The tooth's biting surface bears the rest, which stops the denture moving down."
+  },
+  {
+    "id": "DEV-32",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It sits on the occlusal area of a supporting tooth and holds the denture at the right height."
+  },
+  {
+    "id": "DEV-33",
+    "spot": "C",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It sits on top of the tooth."
+  },
+  {
+    "id": "DEV-34",
+    "spot": "C",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "On the occlusal surface it provides horizontal stability only."
+  },
+  {
+    "id": "DEV-35",
+    "spot": "C",
+    "lang": "en",
+    "label": "contradictory",
+    "answer": "It sits on the tooth's occlusal surface and gives vertical support, but the rest provides no vertical support."
+  },
+  {
+    "id": "DEV-36",
+    "spot": "C",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It rests on the chewing surface of the tongue and provides vertical support for the denture."
+  }
+]

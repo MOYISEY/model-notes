@@ -1,108 +1,238 @@
-// Original small mesh rendered with Canvas 2D; no WebGL or network assets.
-export function rotateDiagram(canvas, drawing) {
-  const ctx=canvas.getContext('2d');
-  if(!ctx)throw new Error('canvas unavailable');
-  const W=360,H=250;
-  const mesh=[];
-  const rgb={tooth:[179,203,190],inactive:[108,148,128],active:[188,79,38]};
-  const subtract=(a,b)=>a.map((v,i)=>v-b[i]);
-  const norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l);};
-  const cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u];
-  function polygon(vertices,kind){mesh.push({vertices,kind});}
-  // Beveled eight-sided outline with short side faces.
-  function tooth(x,y,w,h,angle){
-    const corners=[[-.3,-.5],[.3,-.5],[.5,-.3],[.5,.3],[.3,.5],[-.3,.5],[-.5,.3],[-.5,-.3]];
-    const a=angle*Math.PI/180;
-    const pos=(corner,z,s)=>{const [u,v]=corner;return [x+(u*w*Math.cos(a)-v*h*Math.sin(a))*s,y+(u*w*Math.sin(a)+v*h*Math.cos(a))*s,z];};
-    const bottom=corners.map(c=>pos(c,-16,.87)), edge=corners.map(c=>pos(c,-1,1)), top=corners.map(c=>pos(c,5,.83));
-    for(let i=0;i<8;i++){
-      const j=(i+1)%8;
-      polygon([bottom[i],bottom[j],edge[j],edge[i]],'tooth');
-      polygon([edge[i],edge[j],top[j],top[i]],'tooth');
+import {loadFramework, renderer} from './framework.js';
+
+const limit = (x, min, max) => Math.min(max, Math.max(min, x));
+const ease = t => t*t*(3-2*t);
+const mix = (a,b,t) => a+(b-a)*t;
+const maxLift = 4; // Along glTF +Y, in the same illustrative units as the model.
+const initialCamera = () => ({
+  yaw:.05, tilt:.49, zoom:.938, dx:0, dy:0, target:[0, 1.47, .25],
+  turn:-.02, pitch:.91, widen:-.078
+});
+const arrows = {left:[-.22,0], right:[.22,0], up:[0,-.15], down:[0,.15]};
+
+function interpolate(from, to, t) {
+  // Turn through the short arc even if the user has orbited several times.
+  const angle = to.yaw-from.yaw;
+  const pose = {
+    yaw:from.yaw + Math.atan2(Math.sin(angle),Math.cos(angle))*t,
+    zoom:from.zoom * (to.zoom/from.zoom)**t,
+    target:from.target.map((v,i) => mix(v,to.target[i],t))
+  };
+  for (const key of ['tilt','dx','dy','turn','pitch','widen']) pose[key]=mix(from[key],to[key],t);
+  return pose;
+}
+
+export async function rotateDiagram(canvas, drawing, onChange) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw Error('Canvas unavailable');
+  const {meshes, anchors} = await loadFramework();
+  const surface = renderer(canvas, ctx, meshes);
+  let active = drawing.dataset.active, camera = initialCamera();
+  let support = '5', mode = 'full', numbered = false;
+  let close = false, left = false, pending = 0;
+  let height = 0, travel = null, raising = null;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const fingers = new Map();
+  let tap = null;
+
+  // Keep the tooth and its rest in frame during separation. The same
+  // transform drives shading and picking. The original GLB never moves.
+  function framing() {
+    const lift = maxLift*height;
+    const [x,y,z] = camera.target;
+    return {...camera, lift, mode, numbered, target:[x,y+lift*.5,z],
+      yaw:camera.yaw+camera.turn*height,
+      tilt:limit(camera.tilt+camera.pitch*height,-Math.PI/2,Math.PI/2),
+      zoom:camera.zoom/(1+height*camera.widen)};
+  }
+  function paint() {
+    if (pending) cancelAnimationFrame(pending);
+    pending = 0;
+    if (canvas.hidden) return;
+    const now = performance.now();
+    if (travel) {
+      const t = reduceMotion.matches ? 1 : Math.min(1,(now-travel.start)/540);
+      camera = t===1 ? travel.to : interpolate(travel.from,travel.to,ease(t));
+      if (t===1) travel = null;
     }
-    polygon(top,'tooth');polygon([...bottom].reverse(),'tooth');
-  }
-  for(const toothArgs of [[69,166,38,49,14],[85,118,34,45,32],[118,85,34,40,53],[151,70,29,36,72],[209,70,29,36,-72],[242,85,34,40,-53],[275,118,34,45,-32],[291,166,38,49,-14]])tooth(...toothArgs);
-  // Rings with shared joints, not disconnected bars.
-  function roundedBeam(points,kind,radius,depth){
-    const rings=points.map(([x,y,z],i)=>{
-      const [u,v]=points[Math.max(0,i-1)], [s,t]=points[Math.min(points.length-1,i+1)];
-      const [dx,dy]=norm([t-v,u-s]);
-      return Array.from({length:8},(_,j)=>{
-        const phase=j*Math.PI/4;
-        return [x+dx*radius*Math.cos(phase),y+dy*radius*Math.cos(phase),z+depth*Math.sin(phase)];
-      });
-    });
-    for(let i=1;i<rings.length;i++)for(let j=0;j<8;j++){
-      const k=(j+1)%8;
-      polygon([rings[i-1][j],rings[i][j],rings[i][k],rings[i-1][k]],kind);
+    if (raising) {
+      const t = reduceMotion.matches ? 1 : Math.min(1,(now-raising.start)/raising.duration);
+      height = t===1 ? raising.to : mix(raising.from,raising.to,ease(t));
+      if (t===1) raising = null;
     }
-    polygon(rings[0],kind); polygon([...rings.at(-1)].reverse(),kind);
+    surface.paint(framing(), active);
+    onChange(close, height, raising ? raising.to === 1 : height > 0);
+    if (travel || raising) {
+      canvas.setAttribute('aria-busy','true');
+      schedule();
+    } else canvas.removeAttribute('aria-busy');
   }
-  // Main beam follows the linked SVG’s arch.
-  function curve(a,b,c,n){
-    return Array.from({length:n+1},(_,i)=>{const t=i/n,s=1-t;return a.map((v,j)=>v*s*s+2*b[j]*s*t+c[j]*t*t);});
+  function schedule() {
+    if (!pending) pending = requestAnimationFrame(paint);
   }
-  roundedBeam([...curve([101,178,10],[111,107,14],[180,111,14],9),...curve([180,111,14],[249,107,14],[259,178,10],9).slice(1)],'A',8.5,4.1);
-  roundedBeam([[109,148,12],[82,157,11]],'B',4.5,3.2);
-  roundedBeam([[251,148,12],[278,157,11]],'B',4.5,3.2);
-  roundedBeam([[80,157,11],[66,163,10]],'C',6.5,3.4);
-  roundedBeam([[280,157,11],[294,163,10]],'C',6.5,3.4);
-  let yaw=-.26,pitch=.52,active='A';
-  function project([x,y,z]){
-    x-=180;y-=135;
-    const a=x*Math.cos(yaw)+z*Math.sin(yaw), b=z*Math.cos(yaw)-x*Math.sin(yaw);
-    const c=y*Math.cos(pitch)-b*Math.sin(pitch), d=y*Math.sin(pitch)+b*Math.cos(pitch);
-    return [180+a,124+c,d];
-  }
-  const anchors={A:[180,111,18], B:[269,152,14], C:[293,163,13]};
-  const labels={A:[180,164],B:[242,206],C:[319,91]};
-  const light=norm([-.35,-.6,.8]);
-  function paint(){
-    ctx.clearRect(0,0,W,H);
-    const faces=mesh.map(f=>{
-      const v=f.vertices.map(project);
-      return {v,kind:f.kind.trim(),d:v.reduce((sum,p)=>sum+p[2],0)/v.length};
-    });
-    faces.sort((a,b)=>a.d-b.d);
-    for(const {v,kind} of faces){
-      const n=norm(cross(subtract(v[1],v[0]),subtract(v[2],v[0])));
-      const facing=Math.abs(n.reduce((sum,d,i)=>sum+d*light[i],0));
-      const f=.73+facing*.33;
-      const color=rgb[kind==='tooth'?'tooth':kind===active?'active':'inactive'].map(x=>Math.min(255,Math.round(x*f)));
-      ctx.beginPath();ctx.moveTo(v[0][0],v[0][1]);v.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();
-      ctx.fillStyle='rgb('+color.join(',')+')';ctx.fill();
-      ctx.strokeStyle='rgba(28,57,47,.14)';ctx.lineWidth=.55;ctx.stroke();
-    }
-    for(const [k,p] of Object.entries(anchors)){
-      const [x,y]=project(p), [u,v]=labels[k];
-      drawing.style.setProperty('--spot-'+k.toLowerCase()+'-x',(u/W*100)+'%');
-      drawing.style.setProperty('--spot-'+k.toLowerCase()+'-y',(v/H*100)+'%');
-      ctx.setLineDash([2,3]);ctx.strokeStyle=k===active?'#7a4528':'#314f46';ctx.lineWidth=1.4;
-      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();ctx.setLineDash([]);
-      ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle=k===active?'#913c22':'#314f46';ctx.fill();
-    }
-  }
-  function rotate(dx,dy){
-    yaw+=dx;pitch=Math.max(-1.12,Math.min(1.12,pitch+dy));
+  function reset() {
+    travel = raising = null;
+    height = 0;
+    close = false;
+    left = false;
+    support = '5';
+    camera = initialCamera();
     paint();
   }
-  let drag=null;
-  canvas.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0)return;
-    drag=[e.pointerId,e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);
+  function fly(detail) {
+    close = detail;
+    const to = initialCamera();
+    if (detail) {
+      const side = left ? -1 : 1;
+      to.target = active === 'A' ? anchors.A : anchors[active+'_'+support+(left ? '_left' : '_right')];
+      to.zoom = {A:1.57, B:2.44, C:3.55}[active];
+      to.yaw = {A:0, B:-.54, C:-.44}[active]*side;
+      to.tilt = {A:.65, B:.76, C:.83}[active];
+      if (active === 'A') to.target = [to.target[0],to.target[1],to.target[2]+.98];
+      to.turn = active === 'A' ? .04 : side*.32-to.yaw;
+      to.pitch = 1.38-to.tilt;
+      to.widen = to.zoom/(active === 'A' ? 1.48 : 1.7)-1;
+    }
+    travel = {from:camera, to, start:performance.now()};
+    paint();
+  }
+  function toggleLift() {
+    const to = raising ? 1-raising.to : Number(height === 0);
+    raising = {from:height, to, start:performance.now(), duration:Math.max(220,1100*Math.abs(to-height))};
+    // A manual macro zoom could leave both pieces outside the viewport.
+    // Reframe during the lift. The slider still allows free inspection.
+    if (to && !travel && camera.zoom/(1+camera.widen) > (close ? 1.9 : 1.24)) {
+      fly(close);
+      return;
+    }
+    paint();
+  }
+  function setLift(value) {
+    raising = null;
+    height = limit(value,0,1);
+    schedule();
+  }
+  function rotate(x, y, continuous = false) {
+    travel = null;
+    camera.yaw += x;
+    const pitch = camera.pitch*height;
+    camera.tilt = limit(framing().tilt + y, -Math.PI/2, Math.PI/2)-pitch;
+    if (continuous) schedule();
+    else paint();
+  }
+  function move(direction) {
+    rotate(...arrows[direction]);
+  }
+  function units() {
+    return 1 / (framing().zoom * Math.min(canvas.clientWidth/14.75, canvas.clientHeight/12.9));
+  }
+  function pan(x, y) {
+    const max = 6 * Math.max(0, 1 - 1/framing().zoom);
+    camera.dx = limit(camera.dx + x, -max, max);
+    camera.dy = limit(camera.dy + y, -max, max);
+    schedule();
+  }
+  function zoomBy(factor, x, y) {
+    const old = units();
+    travel = null;
+    camera.zoom = limit(camera.zoom * factor, .78, 6);
+    if (close && framing().zoom <= 1 && factor < 1) {
+      fly(false);
+      return;
+    }
+    const change = units()-old;
+    const rect = canvas.getBoundingClientRect();
+    pan(x === undefined ? 0 : (x-rect.left-rect.width/2)*change,
+        y === undefined ? 0 : (y-rect.top-rect.height/2)*change);
+  }
+  function zoom(action) {
+    if (action === 'reset') reset();
+    else zoomBy(action === 'in' ? 1.27 : 1/1.27);
+  }
+  function choose(e) {
+    const mesh = surface.hit(e.clientX, e.clientY, e.pointerType === 'touch' ? 7 : 2);
+    if (!mesh) return;
+    left = mesh.left;
+    if (mesh.support) support = mesh.support;
+    drawing.querySelector('[data-spot="'+mesh.kind+'"]').click();
+    if (close && active === mesh.kind) fly(true);
+  }
+  canvas.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || fingers.size >= 2) return;
+    canvas.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId, e);
+    tap = fingers.size === 1 ? e : null;
   });
-  canvas.addEventListener('pointermove',e=>{
-    if(!drag||e.pointerId!==drag[0])return;
-    const [,x,y]=drag;drag=[e.pointerId,e.clientX,e.clientY];
-    rotate((e.clientX-x)*.015,(e.clientY-y)*.012);
+  canvas.addEventListener('pointermove', e => {
+    const p = fingers.get(e.pointerId);
+    if (!p) return;
+    if (tap && Math.hypot(e.clientX-tap.clientX,e.clientY-tap.clientY) < 4) return;
+    tap = null;
+    fingers.set(e.pointerId, e);
+    const x = e.clientX-p.clientX, y = e.clientY-p.clientY;
+    if (fingers.size === 2) {
+      const other = [...fingers.values()].find(v => v !== e);
+      const distance = v => Math.hypot(v.clientX-other.clientX,v.clientY-other.clientY);
+      if (distance(p) > 2) zoomBy(distance(e)/distance(p),
+        (other.clientX+p.clientX)/2, (other.clientY+p.clientY)/2);
+      pan(x*units()/2, y*units()/2);
+    } else if (e.shiftKey) {
+      travel = null;
+      pan(x*units(), y*units());
+    } else {
+      rotate(-x*.012, y*.011, true);
+    }
   });
-  const stop=e=>{if(e.pointerId===drag?.[0])drag=null;};
-  for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,stop);
-  canvas.addEventListener('keydown',e=>{
-    const move={ArrowLeft:[-.22,0],ArrowRight:[.22,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];
-    if(!move)return;
-    e.preventDefault();rotate(...move);
+  function finish(e) {
+    if (!fingers.delete(e.pointerId)) return;
+    if (e.type === 'pointerup' && tap) choose(e);
+    if (!fingers.size && pending) paint();
+    tap = null;
+  }
+  for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+    canvas.addEventListener(event, finish);
+  }
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const delta = e.deltaY*(e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? canvas.clientHeight : 1);
+    zoomBy(Math.exp(-limit(delta,-240,240)*.0022), e.clientX, e.clientY);
+  }, {passive:false});
+  canvas.addEventListener('keydown', e => {
+    const direction = e.key.startsWith('Arrow') && e.key.slice(5).toLowerCase();
+    if (direction && arrows[direction]) move(direction);
+    else if (e.key === '+' || e.key === '=') zoom('in');
+    else if (e.key === '-') zoom('out');
+    else if (e.key === '0' || e.key === 'Home') reset();
+    else return;
+    e.preventDefault();
   });
-  return {paint, rotate, active(key){active=key;paint();}};
+  new ResizeObserver(schedule).observe(canvas);
+  return {
+    move, zoom, toggleLift, setLift,
+    setLayers(selected, showNumbers) {
+      if (selected === 'teeth' && mode !== selected) {
+        height = 0;
+        raising = null;
+      }
+      mode = selected;
+      numbered = showNumbers;
+      paint();
+    },
+    focusPart() { fly(!close); },
+    pause() {
+      if (travel) camera = travel.to;
+      travel = raising = null;
+      if (pending) cancelAnimationFrame(pending);
+      pending = 0;
+      fingers.clear();
+      tap = null;
+      canvas.removeAttribute('aria-busy');
+    },
+    active(key) {
+      const changed = active !== key;
+      active = key;
+      if (changed && (close || camera.zoom > 1.5)) fly(close);
+      else paint();
+    }
+  };
 }
