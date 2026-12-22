@@ -51,7 +51,7 @@
 </g>
 </svg>
 
-<button type="button" class="spot a" data-spot="A" aria-label="Точка A" aria-pressed="true">A</button><button type="button" class="spot b" data-spot="B" aria-label="Точка B" aria-pressed="false">B</button><button type="button" class="spot c" data-spot="C" aria-label="Точка C" aria-pressed="false">C</button>
+<button type="button" class="spot a" data-spot="A" disabled aria-label="Точка A" aria-pressed="true">A</button><button type="button" class="spot b" data-spot="B" disabled aria-label="Точка B" aria-pressed="false">B</button><button type="button" class="spot c" data-spot="C" disabled aria-label="Точка C" aria-pressed="false">C</button>
 <button type="button" id="focus-part" hidden>К детали</button>
 </div>
 <svg class="atlas-lines" viewBox="0 0 600 250" preserveAspectRatio="none" aria-hidden="true">
@@ -71,14 +71,18 @@
 <input id="lift-height" type="range" min="0" max="100" step="1" value="0" aria-valuetext="0%" aria-label="Высота подъёма каркаса" aria-controls="mesh">
 <span id="lift-value" aria-hidden="true">0%</span>
 </div>
-<div class="view-mode">
+<div class="view-mode" hidden>
 <div id="view-switch" class="view-switch"><span id="view-current" aria-hidden="true">Схема</span><button id="view-toggle" class="plain" type="button" aria-expanded="false" aria-controls="mesh focus-part assembly view-controls case-layers">Открыть 3D-вид</button></div>
 </div>
 </section><section class="card" aria-labelledby="prompt">
+<noscript><div class="static-notice">
+<p>Схема доступна без JavaScript. Чтобы выбрать деталь, открыть заметку, проверить ответ или повернуть модель, включи JavaScript.</p>
+<p lang="en">The diagram is available without JavaScript. Enable JavaScript to select parts, read study notes, check answers, or open 3D.</p>
+</div></noscript>
 <p class="eyebrow" id="step">Точка A из 3</p><h2 id="prompt">Что делает выделенный элемент?</h2>
-<form id="review"><label for="answer" data-copy="answer">Твой ответ</label><textarea id="answer" required maxlength="220" rows="3" placeholder="Опиши, что делает эта деталь."></textarea><p class="help" data-copy="help">Одна короткая фраза. Не вводи личные данные.</p><button id="submit" type="submit" data-copy="submit">Проверить ответ</button></form>
+<form id="review" hidden><label for="answer" data-copy="answer">Твой ответ</label><textarea id="answer" required maxlength="220" rows="3" placeholder="Опиши, что делает эта деталь."></textarea><p class="help" data-copy="help">Одна короткая фраза без личных данных. ИИ может ошибиться — сверяй ответ с заметкой.</p><button id="submit" type="submit" data-copy="submit">Проверить ответ</button></form>
 <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
-<button id="manual" class="plain" type="button" aria-expanded="false" aria-controls="note">Открыть учебную заметку без проверки</button>
+<button id="manual" class="plain" hidden type="button" aria-expanded="false" aria-controls="note">Открыть учебную заметку без проверки</button>
 <div id="note" hidden><p id="note-language" hidden></p><h3 id="note-title"></h3><p id="note-fact"></p><a id="note-src" target="_blank" rel="noopener noreferrer">Источник</a></div>
 <div id="progress" hidden><p id="study-count" aria-live="polite"></p><button id="next-point" type="button" class="plain" hidden></button></div>
 </section><section class="model-instructions" aria-label="Справка по модели"><div class="model-caption"><p id="fdi-orientation" data-copy="orientation">Исходный вид: слева левая сторона пациента (3), справа правая (4). Номера FDI.</p>
@@ -93,6 +97,6 @@
 <p id="view-help"></p>
 </div>
 <p id="view-status" role="status" class="visually-hidden"></p>
-<noscript>Для вращения схемы включи JavaScript.</noscript>
+
 </div>
 </section></div><footer data-copy="disclaimer">Учебное упражнение по терминологии. Не руководство по лечению или изготовлению протезов.</footer></main><script type="module" src="view.js"></script></body></html>

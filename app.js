@@ -13,7 +13,7 @@ const strings={
     intro:'Три детали бюгельного каркаса. Выбери точку на схеме и объясни своими словами, что делает выделенный элемент.',
     language:'Язык упражнения', diagram:'Учебная схема', modelHelp:'Управление моделью', point:'Точка', legend:'Схема упрощена, не в масштабе.', orientation:'Исходный вид: слева левая сторона пациента (3), справа правая (4). Номера FDI.', atlas:'Подписи схемы', unnamed:'не названо',
     prompt:'Что делает выделенный элемент?', promptC:'Где находится выделенный элемент и что он делает?',
-    answer:'Твой ответ', placeholder:'Опиши, что делает эта деталь.', help:'Одна короткая фраза. Не вводи личные данные.', submit:'Проверить ответ',
+    answer:'Твой ответ', placeholder:'Опиши, что делает эта деталь.', help:'Одна короткая фраза без личных данных. ИИ может ошибиться — сверяй ответ с заметкой.', submit:'Проверить ответ',
     disclaimer:'Учебное упражнение по терминологии. Не руководство по лечению или изготовлению протезов.',
     open:'Открыть учебную заметку без проверки', preview:'Показать ответ в режиме чтения', close:'Скрыть учебную заметку',
     reading:'Режим чтения откроет название и ответ без проверки.', noteError:'Не удалось загрузить заметки.',
@@ -21,9 +21,9 @@ const strings={
     sourceFact:'Источник заметки', sourceHint:'Источник подсказки', noteInRu:'Пока эта заметка доступна только на русском.',
     missing:{place:'Добавь, где находится выделенная деталь.', function:'Добавь, что делает выделенная деталь.'},
     result:{
-      matched:'По смыслу похоже: ты назвал основную роль детали.',
-      partial:'Ты уловил часть смысла. Попробуй ответить точнее.',
-      not_enough:'Пока не могу проверить ответ. Уточни, что делает деталь, или сравни с заметкой.',
+      matched:'По смыслу похоже: распознана основная роль детали. Сверь ответ с заметкой.',
+      partial:'Распознана часть смысла. Попробуй уточнить ответ.',
+      not_enough:'Пока не могу проверить ответ. Попробуй сформулировать иначе или сравни с заметкой.',
       unsupported:'Проверка касается только функции выделенного элемента.',
       unavailable:'Проверка ИИ сейчас недоступна. Можно открыть проверенную учебную заметку.',
     },
@@ -33,7 +33,7 @@ const strings={
     intro:'Three parts of a removable partial denture framework. Pick a point and explain what the highlighted part does in your own words.',
     language:'Exercise language', diagram:'Study diagram', modelHelp:'Model controls', point:'Point', legend:'Simplified diagram, not to scale.', orientation:'Initial view: patient’s left (3) is on the left, and patient’s right (4) is on the right. FDI numbering.', atlas:'Diagram labels', unnamed:'not named',
     prompt:'What does the highlighted part do?', promptC:'Where does the highlighted part sit, and what does it do?',
-    answer:'Your answer', placeholder:'Describe what this part does.', help:'One short sentence. Leave out personal information.', submit:'Check answer',
+    answer:'Your answer', placeholder:'Describe what this part does.', help:'One short sentence, no personal details. The checker can be wrong; compare with the note.', submit:'Check answer',
     disclaimer:'A terminology exercise, not a guide to treatment or denture fabrication.',
     open:'Open the study note without checking', preview:'Show the answer in reading mode', close:'Hide study note',
     reading:'Reading mode shows the part’s name and answer without checking yours.', noteError:'The study notes could not be loaded.',
@@ -41,9 +41,9 @@ const strings={
     sourceFact:'Source for this note', sourceHint:'Source for this hint', noteInRu:'This note is currently available in Russian only.',
     missing:{place:'Add where the highlighted part sits.', function:'Add what the highlighted part does.'},
     result:{
-      matched:'That matches the key function of this part.',
-      partial:'You have part of it. Try being more specific.',
-      not_enough:'There isn’t enough detail to check your answer yet. Try adding a detail or read the study note.',
+      matched:'Key idea recognized. Compare your answer with the note below.',
+      partial:'Part of the meaning was recognized. Try being more specific.',
+      not_enough:'The checker could not confirm the meaning yet. Try another wording or compare with the study note.',
       unsupported:'The checker only covers the highlighted part.',
       unavailable:'Answer checking is unavailable. You can still open the study note.',
     },
@@ -155,7 +155,7 @@ function renderFeedback(){
   const {status,missing}=feedback;
   const p=document.createElement('p');
   p.textContent=copy().result[status];
-  if(status==='matched'){ p.className='match-status'; p.prepend(document.createTextNode(language==='en'?'Matched. ':'Засчитано. ')); }
+  if(status==='matched') p.className='match-status';
   box.append(p);
   if(!['matched','partial','not_enough'].includes(status))return;
   const note=notes?.[active]; if(!note)return;
@@ -225,3 +225,6 @@ document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('clic
 $('locale').hidden=false;
 setLanguage(location.hash==='#en'?'en':'ru');
 window.addEventListener('hashchange',()=>setLanguage(location.hash==='#en'?'en':'ru'));
+// Keep the static diagram usable without offering controls that cannot respond.
+document.querySelectorAll('[data-spot]').forEach(b=>{ b.disabled=false; });
+$('review').hidden=$('manual').hidden=false;

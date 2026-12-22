@@ -169,3 +169,6 @@ controls.addEventListener('click', e => {
   if (open && rotate) view.move(rotate);
   if (open && zoom) view.zoom(zoom);
 });
+
+// The switch is actionable only after the viewer has installed its handlers.
+toggle.closest('.view-mode').hidden = false;

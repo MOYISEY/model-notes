@@ -1,6 +1,6 @@
 :root{
   --bg:#f1f3f2;--ink:#1a2226;--ink-2:#5a666d;--ink-3:#5f6b72;--rule:#d3d9db;
-  --artic:#2346d8;--field:#89969e;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --artic:#2346d8;--field:#748189;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
@@ -185,3 +185,8 @@ h1{letter-spacing:-.04em;font-weight:600}
 @media(max-width:700px){
  .layout:has(.with-depth) .view-mode{padding-top:0;margin-top:6px}
 }
+
+/* Static 2D is an illustration, not a stalled interactive exercise. */
+.spot:disabled{opacity:1;cursor:default}
+.static-notice{margin:0 0 14px;border-left:2px solid var(--artic);padding-left:12px;font-size:15px;line-height:1.5}
+.static-notice p+p{margin-top:8px}

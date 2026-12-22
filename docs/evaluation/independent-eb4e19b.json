@@ -1,0 +1,581 @@
+[
+  {
+    "id": "ind-A-ru-01",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Это общая дуга, которая объединяет детали каркаса справа и слева.",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 155
+  },
+  {
+    "id": "ind-A-ru-02",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Через неё две противоположные стороны зубной дуги соединяются в один каркас.",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 100
+  },
+  {
+    "id": "ind-A-ru-03",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Она связывает части протеза по обеим сторонам зубного ряда.",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 100
+  },
+  {
+    "id": "ind-A-ru-04",
+    "spot": "A",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Она нужна, чтобы прикрепить окклюзионную накладку к основной дуге.",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 70
+  },
+  {
+    "id": "ind-A-ru-05",
+    "spot": "A",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Соединение проходит только между двумя соседними зубами на одной стороне.",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 60
+  },
+  {
+    "id": "ind-A-ru-06",
+    "spot": "A",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Это соединяющий элемент каркаса.",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 44
+  },
+  {
+    "id": "ind-A-ru-07",
+    "spot": "A",
+    "lang": "ru",
+    "label": "contradictory",
+    "answer": "Она объединяет правую и левую части каркаса, но между сторонами соединения нет.",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 83
+  },
+  {
+    "id": "ind-A-ru-08",
+    "spot": "A",
+    "lang": "ru",
+    "label": "unsupported",
+    "answer": "По форме этой детали можно определить, когда протез изготовили.",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 110
+  },
+  {
+    "id": "ind-A-en-01",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It ties the right and left parts of the framework together.",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 59
+  },
+  {
+    "id": "ind-A-en-02",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The parts on opposite sides of the dental arch form one framework through this connector.",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "partial"
+    },
+    "ms": 58
+  },
+  {
+    "id": "ind-A-en-03",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It spans the arch and joins the framework components on either side.",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 83
+  },
+  {
+    "id": "ind-A-en-04",
+    "spot": "A",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It attaches the small rest to the main connector.",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 95
+  },
+  {
+    "id": "ind-A-en-05",
+    "spot": "A",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It connects two elements on the same side only, never across the arch.",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 102
+  },
+  {
+    "id": "ind-A-en-06",
+    "spot": "A",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It is the part that connects components of the framework.",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 138
+  },
+  {
+    "id": "ind-A-en-07",
+    "spot": "A",
+    "lang": "en",
+    "label": "contradictory",
+    "answer": "It links the components on opposite sides, although it does not connect those sides at all.",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 102
+  },
+  {
+    "id": "ind-A-en-08",
+    "spot": "A",
+    "lang": "en",
+    "label": "unsupported",
+    "answer": "You can tell the date the denture was made from this part.",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 53
+  },
+  {
+    "id": "ind-B-ru-01",
+    "spot": "B",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "По этому небольшому соединителю накладка на зубе связана с большой дугой.",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 40
+  },
+  {
+    "id": "ind-B-ru-02",
+    "spot": "B",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Он соединяет окклюзионную накладку с основной частью каркаса, то есть с большим соединителем.",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 47
+  },
+  {
+    "id": "ind-B-ru-03",
+    "spot": "B",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Это перемычка между окклюзионной накладкой и большой дугой.",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 63
+  },
+  {
+    "id": "ind-B-ru-04",
+    "spot": "B",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Он соединяет правую и левую стороны каркаса.",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 38
+  },
+  {
+    "id": "ind-B-ru-05",
+    "spot": "B",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Эта перемычка идёт от накладки прямо к другой накладке, а с большой дугой не связана.",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 48
+  },
+  {
+    "id": "ind-B-ru-06",
+    "spot": "B",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Этот элемент подходит к окклюзионной накладке.",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 63
+  },
+  {
+    "id": "ind-B-ru-07",
+    "spot": "B",
+    "lang": "ru",
+    "label": "contradictory",
+    "answer": "Он соединяет накладку с большой дугой, но контакта с большой дугой через него нет.",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 148
+  },
+  {
+    "id": "ind-B-ru-08",
+    "spot": "B",
+    "lang": "ru",
+    "label": "unsupported",
+    "answer": "По этой перемычке можно узнать, сколько времени шлифовали каркас.",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 432
+  },
+  {
+    "id": "ind-B-en-01",
+    "spot": "B",
+    "lang": "en",
+    "label": "correct",
+    "answer": "This little link attaches the occlusal rest to the major connector.",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 696
+  },
+  {
+    "id": "ind-B-en-02",
+    "spot": "B",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It runs from the main framework connector to the rest seated on the tooth.",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 227
+  },
+  {
+    "id": "ind-B-en-03",
+    "spot": "B",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It's the short connector between the major bar and the occlusal rest.",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 174
+  },
+  {
+    "id": "ind-B-en-04",
+    "spot": "B",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It joins the two halves of the arch to one another.",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 18
+  },
+  {
+    "id": "ind-B-en-05",
+    "spot": "B",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It links the rest to another rest and has no connection to the major connector.",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 178
+  },
+  {
+    "id": "ind-B-en-06",
+    "spot": "B",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It's the minor connector beside the occlusal rest.",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 80
+  },
+  {
+    "id": "ind-B-en-07",
+    "spot": "B",
+    "lang": "en",
+    "label": "contradictory",
+    "answer": "It joins the rest to the major connector, but it never connects to the major connector.",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 7
+  },
+  {
+    "id": "ind-B-en-08",
+    "spot": "B",
+    "lang": "en",
+    "label": "unsupported",
+    "answer": "Looking at this link tells us how long the metal was polished.",
+    "result": {
+      "status": "unsupported",
+      "noteId": null
+    },
+    "ms": 5
+  },
+  {
+    "id": "ind-C-ru-01",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "На жевательной поверхности опорного зуба лежит накладка, не дающая протезу осесть при нагрузке.",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 99
+  },
+  {
+    "id": "ind-C-ru-02",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Она поддерживает протез по вертикали; для этого опирается на окклюзионную поверхность опорного зуба.",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 179
+  },
+  {
+    "id": "ind-C-ru-03",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Накладка находится сверху на жевательной площадке опорного зуба и служит вертикальной опорой каркаса.",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 138
+  },
+  {
+    "id": "ind-C-ru-04",
+    "spot": "C",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Эта деталь лежит на десне и соединяет обе стороны каркаса.",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 77
+  },
+  {
+    "id": "ind-C-ru-05",
+    "spot": "C",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Она находится на жевательной поверхности опорного зуба, но вертикальную опору не обеспечивает.",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 82
+  },
+  {
+    "id": "ind-C-ru-06",
+    "spot": "C",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Накладка лежит на жевательной поверхности опорного зуба.",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 57
+  },
+  {
+    "id": "ind-C-ru-07",
+    "spot": "C",
+    "lang": "ru",
+    "label": "contradictory",
+    "answer": "На жевательной поверхности опорного зуба она даёт вертикальную опору, хотя никакой опоры по вертикали не даёт.",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 145
+  },
+  {
+    "id": "ind-C-ru-08",
+    "spot": "C",
+    "lang": "ru",
+    "label": "unsupported",
+    "answer": "По такой накладке можно определить размер использованного при обработке абразива.",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 66
+  },
+  {
+    "id": "ind-C-en-01",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The rest sits on the chewing surface of an abutment tooth and keeps the framework from sinking under load.",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough"
+    },
+    "ms": 200
+  },
+  {
+    "id": "ind-C-en-02",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It gives vertical support by resting on the occlusal surface of the supporting tooth.",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "matched"
+    },
+    "ms": 277
+  },
+  {
+    "id": "ind-C-en-03",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The occlusal surface of the abutment carries this rest, which supports the denture vertically.",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "partial"
+    },
+    "ms": 488
+  },
+  {
+    "id": "ind-C-en-04",
+    "spot": "C",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It rests on the gum and connects the two sides of the arch together.",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough"
+    },
+    "ms": 41
+  },
+  {
+    "id": "ind-C-en-05",
+    "spot": "C",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It sits on the chewing surface of the abutment but does not provide vertical support.",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough"
+    },
+    "ms": 7
+  },
+  {
+    "id": "ind-C-en-06",
+    "spot": "C",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It provides vertical support for the denture.",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough",
+      "missing": [
+        "place"
+      ]
+    },
+    "ms": 23
+  },
+  {
+    "id": "ind-C-en-07",
+    "spot": "C",
+    "lang": "en",
+    "label": "contradictory",
+    "answer": "It rests on the abutment's chewing surface and supports the denture vertically, but provides no vertical support.",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough"
+    },
+    "ms": 228
+  },
+  {
+    "id": "ind-C-en-08",
+    "spot": "C",
+    "lang": "en",
+    "label": "unsupported",
+    "answer": "This rest shows what grit was used to finish the metal.",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough"
+    },
+    "ms": 34
+  }
+]

@@ -14,7 +14,7 @@ py -3 -B preflight.py
 py -3 -B server.py
 ```
 
-Open http://127.0.0.1:8765/ on the same machine. Choose English or use http://127.0.0.1:8765/#en. Press Ctrl+C to stop. To use a different port, pass its number to `server.py` and open the corresponding address. The server listens only on loopback; it is not for public hosting.
+Open http://127.0.0.1:8765/ on the same machine. Choose English or use http://127.0.0.1:8765/#en. Press Ctrl+C to stop. To use a different port, pass its number to `server.py` and open the corresponding address. The server listens only on loopback and accepts requests addressed to the local listener; it is not for public hosting. Open the app using the printed loopback URL, not a proxy or LAN address.
 
 ## Enable the local model
 
@@ -38,8 +38,15 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -B server.py
 ```
 
-When the model loads, the terminal prints «Локальная модель загружена.» Use `MODEL_DIR` to point to an existing folder containing the same pinned `model.onnx`, `config.json` and `tokenizer.json` instead of downloading again. Run `audit_replay.py` with that same Python to replay two fixed synthetic sets. Reading mode, preflight and synthetic examples do not measure student learning.
+When the model loads, the terminal prints «Локальная модель загружена.» Use `MODEL_DIR` to point to an existing folder containing the same pinned `model.onnx`, `config.json` and `tokenizer.json` instead of downloading again. The server checks their exact sizes and hashes at startup as well, including when `MODEL_DIR` is supplied. If an asset is missing or changed, the answer checker stays unavailable until the verified files are restored. Reading mode still works. Run `audit_replay.py` with that same Python to replay two fixed synthetic sets. Reading mode, preflight and synthetic examples do not measure student learning.
 
 The optional [multilingual MiniLMv2 checkpoint](https://huggingface.co/MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli/tree/0a71e92a985b6e1ad1828cf67ce9c459639c1dca) is pinned to revision `0a71e92a985b6e1ad1828cf67ce9c459639c1dca` (MIT); the weights aren't stored in this repository. See the checkpoint's credits and the [base model license](https://github.com/microsoft/unilm/blob/master/LICENSE).
 
-To exercise the downloader without a network connection, run `python -B -m unittest -v tests test_fetch_model`.
+Run the unit and defensive local HTTP checks without downloading weights:
+
+```sh
+python -B -m unittest -v tests test_fetch_model test_http test_model_integrity
+python -B preflight.py
+```
+
+Then use `preflight.py --with-model` and `live_eval.py` with the installed model. [Third-party materials and credits](THIRD_PARTY.md).

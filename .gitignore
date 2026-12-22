@@ -9,3 +9,7 @@ model/
 models/
 *.zip
 .DS_Store
+/.local/
+/english-390.png
+
+/qa/*-results.json
