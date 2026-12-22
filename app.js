@@ -3,21 +3,22 @@ const initial={A:'RPD-MAJOR-01',B:'RPD-MINOR-01',C:'RPD-REST-01'};
 const answers={};
 const reviews={};
 const studied = new Set();
+const named = new Set();
 const order = ['A', 'B', 'C'];
 let active='A', request=0, notes, notesRequest;
 let examined=false, feedback=null, language='ru';
 const strings={
   ru:{
-    title:'Разбери каркас', label:'MODEL NOTES / ЛИСТ 01',
+    title:'Разбери каркас',
     intro:'Три детали бюгельного каркаса. Выбери точку на схеме и объясни своими словами, что делает выделенный элемент.',
-    language:'Язык упражнения', diagram:'Учебная схема', point:'Точка', legend:'01 / УЧЕБНАЯ СХЕМА · Не в масштабе',
+    language:'Язык упражнения', diagram:'Учебная схема', point:'Точка', legend:'Схема упрощена, не в масштабе.', atlas:'Подписи схемы', unnamed:'не названо',
     prompt:'Что делает выделенный элемент?', promptC:'Где находится выделенный элемент и что он делает?',
     answer:'Твой ответ', placeholder:'Опиши, что делает эта деталь.', help:'Одна короткая фраза. Не вводи личные данные.', submit:'Проверить ответ',
     disclaimer:'Учебное упражнение по терминологии. Не руководство по лечению или изготовлению протезов.',
     open:'Открыть учебную заметку без проверки', preview:'Показать ответ в режиме чтения', close:'Скрыть учебную заметку',
     reading:'Режим чтения откроет название и ответ без проверки.', noteError:'Не удалось загрузить заметки.',
     checking:'Проверяю смысл ответа…', changed:'Ответ изменился. Проверь его ещё раз.',
-    sourceFact:'Источник заметки ↗', sourceHint:'Источник подсказки ↗', noteInRu:'Пока эта заметка доступна только на русском.',
+    sourceFact:'Источник заметки', sourceHint:'Источник подсказки', noteInRu:'Пока эта заметка доступна только на русском.',
     missing:{place:'Добавь, где находится выделенная деталь.', function:'Добавь, что делает выделенная деталь.'},
     result:{
       matched:'По смыслу похоже: ты назвал основную роль детали.',
@@ -28,16 +29,16 @@ const strings={
     },
   },
   en:{
-    title:'Read the framework', label:'MODEL NOTES / SHEET 01',
+    title:'Read the framework',
     intro:'Three parts of a removable partial denture framework. Pick a point and explain what the highlighted part does in your own words.',
-    language:'Exercise language', diagram:'Study diagram', point:'Point', legend:'01 / STUDY DIAGRAM · Not to scale',
+    language:'Exercise language', diagram:'Study diagram', point:'Point', legend:'Simplified diagram, not to scale.', atlas:'Diagram labels', unnamed:'not named',
     prompt:'What does the highlighted part do?', promptC:'Where does the highlighted part sit, and what does it do?',
     answer:'Your answer', placeholder:'Describe what this part does.', help:'One short sentence. Leave out personal information.', submit:'Check answer',
     disclaimer:'A terminology exercise, not a guide to treatment or denture fabrication.',
     open:'Open the study note without checking', preview:'Show the answer in reading mode', close:'Hide study note',
     reading:'Reading mode shows the part’s name and answer without checking yours.', noteError:'The study notes could not be loaded.',
     checking:'Checking the meaning of your answer…', changed:'Your answer changed. Check it again.',
-    sourceFact:'Source for this note ↗', sourceHint:'Source for this hint ↗', noteInRu:'This note is currently available in Russian only.',
+    sourceFact:'Source for this note', sourceHint:'Source for this hint', noteInRu:'This note is currently available in Russian only.',
     missing:{place:'Add where the highlighted part sits.', function:'Add what the highlighted part does.'},
     result:{
       matched:'That matches the key function of this part.',
@@ -49,7 +50,26 @@ const strings={
   },
 };
 const copy=()=>strings[language];
+function renderAtlas(){
+  const key=document.querySelector('.atlas-key');
+  key.setAttribute('aria-label',copy().atlas);
+  for(const el of key.querySelectorAll('[data-term]')){
+    const point=el.dataset.term, note=notes?.[point], revealed=named.has(point)&&note;
+    const text=el.querySelector('span');
+    const term=revealed ? localized(note).data.name : copy().unnamed;
+    if(text.textContent!==term)text.textContent=term;
+    el.toggleAttribute('data-named',Boolean(revealed));
+    el.toggleAttribute('data-current',point===active);
+    const dot=document.querySelector('[data-spot="'+point+'"]');
+    dot.toggleAttribute('data-named',Boolean(revealed));
+  }
+  const caption=document.querySelector('.atlas-count');
+  const count=language==='en'?'Named '+named.size+' of 3':'Названо '+named.size+' из 3';
+  if(caption.textContent!==count)caption.textContent=count;
+  caption.hidden=false;
+}
 function renderProgress(){
+  renderAtlas();
   $('progress').hidden=false;
   const n=studied.size;
   $('study-count').textContent=language==='en'
@@ -58,7 +78,7 @@ function renderProgress(){
   const next=order.slice(order.indexOf(active)+1).concat(order).find(k=>k!==active&&!studied.has(k));
   $('next-point').hidden=!studied.has(active)||!next;
   $('next-point').dataset.target=next??'';
-  $('next-point').textContent=language==='en'?'Next point →':'Следующая точка →';
+  $('next-point').textContent=language==='en'?'Next point':'Следующая точка';
   document.querySelectorAll('[data-spot]').forEach(b=>b.classList.toggle('studied',studied.has(b.dataset.spot)));
 }
 $('next-point').addEventListener('click',()=>{
@@ -68,7 +88,7 @@ $('next-point').addEventListener('click',()=>{
   document.querySelector('[data-spot="'+key+'"]').focus();
 });
 function renderPrompt(){
-  $('step').textContent=copy().point.toUpperCase()+' '+active+' / 3';
+  $('step').textContent=copy().point+' '+active+(language==='en'?' of 3':' из 3');
   $('prompt').textContent=copy()[active==='C'?'promptC':'prompt'];
   document.querySelectorAll('[data-spot]').forEach(b=>{
     b.setAttribute('aria-label',copy().point+' '+b.dataset.spot);
@@ -132,12 +152,15 @@ function renderFeedback(){
   if(!feedback)return;
   if(feedback.message){box.textContent=copy()[feedback.message];return;}
   const {status,missing}=feedback;
-  const p=document.createElement('p');p.textContent=copy().result[status];box.append(p);
+  const p=document.createElement('p');
+  p.textContent=copy().result[status];
+  if(status==='matched'){ p.className='match-status'; p.prepend(document.createTextNode(language==='en'?'Matched. ':'Засчитано. ')); }
+  box.append(p);
   if(!['matched','partial','not_enough'].includes(status))return;
   const note=notes?.[active]; if(!note)return;
   const {data,lang}=localized(note);
   const explanation=document.createElement('p');
-  explanation.lang=lang;
+  explanation.lang=lang; explanation.className='source-copy';
   explanation.textContent=missing ? copy().missing[missing] : data[status==='matched'?'fact':'hint'];
   if(missing)explanation.lang=language;
   box.append(explanation,sourceLink(note,copy()[status==='matched'?'sourceFact':'sourceHint']));
@@ -148,7 +171,7 @@ function renderNote(){
   const {data,lang}=localized(note);
   $('note-title').textContent=data.name; $('note-title').lang=lang;
   $('note-fact').textContent=data.fact; $('note-fact').lang=lang;
-  $('note-src').href=note.source; $('note-src').textContent=data.sourceName+' ↗'; $('note-src').lang=lang;
+  $('note-src').href=note.source; $('note-src').textContent=data.sourceName; $('note-src').lang=lang;
   $('note-language').textContent=language==='en'&&lang==='ru'?copy().noteInRu:'';
   $('note-language').hidden=!$('note-language').textContent;
 }
@@ -185,7 +208,7 @@ $('review').addEventListener('submit',async e=>{
     feedback={answer,status,missing};
     if(status==='unavailable')delete reviews[spot];
     else reviews[spot]=feedback;
-    if(status==='matched')studied.add(spot);
+    if(status==='matched'){studied.add(spot);named.add(spot);}
     renderFeedback(); renderProgress();
   }catch{if(id===request){delete reviews[spot];feedback={answer,status:'unavailable'};renderFeedback();}}
   finally{if(id===request)$('submit').disabled=false;}

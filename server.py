@@ -10,10 +10,13 @@ ROOT = Path(__file__).resolve().parent
 FILES = {
     "index.html": "text/html",
     "style.css": "text/css",
+    "favicon.svg": "image/svg+xml",
     "app.js": "text/javascript",
     "notes.json": "application/json",
     "view.js": "text/javascript",
     "mesh.js": "text/javascript",
+    "framework.js": "text/javascript",
+    "model-notes-framework.glb": "model/gltf-binary",
 }
 NOTES = json.loads((ROOT / "notes.json").read_text(encoding="utf8"))
 # Limit the exercise by intent, not punctuation or isolated words.
@@ -209,9 +212,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.partition("?")[0]
         file = "index.html" if path == "/" else path.removeprefix("/")
-        if file not in FILES:
+        if file not in FILES or not (ROOT / file).is_file():
             return self._json(404,{"error":"not_found"})
-        self._reply(200,(ROOT / file).read_bytes(),FILES[file] + "; charset=utf-8")
+        mime = FILES[file]
+        if mime != "model/gltf-binary":
+            mime += "; charset=utf-8"
+        self._reply(200, (ROOT / file).read_bytes(), mime)
     do_HEAD = do_GET
 
     def do_POST(self):

@@ -63,9 +63,32 @@ def main():
         for literal in ("Разбери каркас", 'data-spot="A"', 'data-spot="B"', 'data-spot="C"', "Открыть 3D-вид"):
             if literal not in page:
                 raise RuntimeError(f"на стартовой странице нет {literal}")
-        for path in ("/style.css","/app.js","/view.js","/mesh.js"):
+        for path in ("/style.css","/app.js","/view.js","/mesh.js","/framework.js","/favicon.svg"):
             if not call(path).strip():
                 raise RuntimeError(f"пустой ресурс {path}")
+        with opener.open(url + "/model-notes-framework.glb", timeout=5) as response:
+            assert_eq(response.headers.get_content_type(), "model/gltf-binary", "тип GLB")
+            glb = response.read()
+            assert_eq(glb[:8], b"glTF\x02\x00\x00\x00", "формат GLB 2")
+            assert_eq(int.from_bytes(glb[8:12], "little"), len(glb), "длина GLB")
+            scene = json.loads(glb[20:20 + int.from_bytes(glb[12:16], "little")])
+            names = {node["name"] for node in scene["nodes"]}
+            for name in ("part_A_major_connector", "part_B_minor_connector", "part_C_occlusal_rest",
+                         "clasp_assemblies", "retention_grids", "removable_bases", "replacement_teeth", "anchor_A"):
+                assert_eq(name in names, True, name)
+            for side in ("left", "right"):
+                for tooth in (5,7):
+                    for prefix in ("B","C","anchor_B","anchor_C","clasp"):
+                        name = f"{prefix}_{tooth}_{side}"
+                        assert_eq(name in names, True, name)
+            for quadrant in (3,4):
+                for number in range(1,8):
+                    name = f"tooth_{quadrant}{number}"
+                    assert_eq(name in names, number != 6, name)
+                for prefix in ("replacement","grid","saddle"):
+                    name = f"{prefix}_{quadrant}6"
+                    assert_eq(name in names, True, name)
+        checks += 1
         assert_eq(call("/?lang=en"), page, "начальная страница с параметром языка")
         assert_eq(call("/app.js?v=1"), call("/app.js"), "ресурс с параметром версии")
         with opener.open(Request(url + "/app.js", method="HEAD"), timeout=5) as head:
