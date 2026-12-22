@@ -9,7 +9,7 @@
 <button type="button" id="numbering" aria-pressed="false" aria-label="Номера зубов от середины">№</button>
 </div>
 <div class="atlas"><div class="drawing" id="drawing">
-<canvas width="360" height="300" id="mesh" hidden tabindex="0" aria-label="3D-модель нижней дуги" aria-describedby="view-help case-info"></canvas>
+<canvas width="360" height="300" id="mesh" hidden tabindex="0" aria-label="3D-модель нижней дуги" aria-describedby="view-help case-info fdi-orientation"></canvas>
 <svg viewBox="0 0 360 278" aria-hidden="true">
 <defs>
 <linearGradient id="alloy" x2="0" y2="1"><stop stop-color="#D7DDE0"/><stop offset=".55" stop-color="#9DA8AE"/><stop offset="1" stop-color="#7C878E"/></linearGradient>
@@ -31,14 +31,14 @@
 </defs>
 
 <use href="#hemi"/><use href="#hemi" transform="translate(360 0) scale(-1 1)"/>
-<g text-anchor="middle" font-size="15" fill="#39454B" font-weight="700">
-<text x="165" y="31">1</text><text x="195" y="31">1</text>
-<text x="135" y="39">2</text><text x="225" y="39">2</text>
-<text x="109" y="58">3</text><text x="251" y="58">3</text>
-<text x="91" y="89">4</text><text x="269" y="89">4</text>
-<text x="77" y="124">5</text><text x="283" y="124">5</text>
-<text fill="#933c2c" x="73" y="176">6</text><text fill="#933c2c" x="287" y="176">6</text>
-<text x="65" y="232">7</text><text x="295" y="232">7</text>
+<g class="fdi-labels" text-anchor="middle" font-size="13" fill="#39454B" font-weight="700">
+<text x="165" y="31">31</text><text x="195" y="31">41</text>
+<text x="135" y="39">32</text><text x="225" y="39">42</text>
+<text x="109" y="58">33</text><text x="251" y="58">43</text>
+<text x="91" y="89">34</text><text x="269" y="89">44</text>
+<text x="69" y="120">35</text><text x="291" y="120">45</text>
+<text fill="#933c2c" x="73" y="176">36</text><text fill="#933c2c" x="287" y="176">46</text>
+<text x="57" y="235">37</text><text x="303" y="235">47</text>
 </g>
 <g stroke-linejoin="round" stroke-linecap="round">
 <g fill="none">
@@ -46,7 +46,7 @@
 <path d="M108 198Q122 85 180 85Q238 85 252 198" stroke="#6f7980" stroke-width="14" transform="translate(0 3)"/>
 <path class="part" data-part="A" d="M108 198Q122 85 180 85Q238 85 252 198" stroke-width="14"/>
 </g>
-<path class="part" data-part="C" d="M86 140L78 130Q86 134 94 129ZM274 140L266 129Q274 134 282 130ZM76 201L68 213Q76 209 84 214ZM284 201L276 214Q284 209 292 213Z" stroke-width="3"/>
+<path class="part" data-part="C" d="M78 138Q86 141 94 138Q95 137 93 134L88 126Q86 123 84 126L79 134Q77 137 78 138ZM282 138Q274 141 266 138Q265 137 267 134L272 126Q274 123 276 126L281 134Q283 137 282 138ZM68 201Q76 198 84 201Q86 203 83 206L78 214Q76 217 74 214L69 206Q66 203 68 201ZM292 201Q284 198 276 201Q274 203 277 206L282 214Q284 217 286 214L291 206Q294 203 292 201Z" stroke-width="3"/>
 <path d="M180 95V132M219 230L270 199M323 78L306 130L284 133" fill="none" stroke="#68747A" stroke-dasharray="2 3" stroke-width="1.5"/>
 </g>
 </svg>
@@ -71,11 +71,19 @@
 <input id="lift-height" type="range" min="0" max="100" step="1" value="0" aria-valuetext="0%" aria-label="Высота подъёма каркаса" aria-controls="mesh">
 <span id="lift-value" aria-hidden="true">0%</span>
 </div>
-<p id="case-info">На розовых базисах — искусственные 6-е (36 и 46). Свои 5-е и 7-е остаются на месте.</p>
 <div class="view-mode">
-<p class="legend" data-copy="legend">Схема упрощена, не в масштабе.</p><span class="atlas-count" aria-live="polite" hidden></span>
 <div id="view-switch" class="view-switch"><span id="view-current" aria-hidden="true">Схема</span><button id="view-toggle" class="plain" type="button" aria-expanded="false" aria-controls="mesh focus-part assembly view-controls case-layers">Открыть 3D-вид</button></div>
 </div>
+</section><section class="card" aria-labelledby="prompt">
+<p class="eyebrow" id="step">Точка A из 3</p><h2 id="prompt">Что делает выделенный элемент?</h2>
+<form id="review"><label for="answer" data-copy="answer">Твой ответ</label><textarea id="answer" required maxlength="220" rows="3" placeholder="Опиши, что делает эта деталь."></textarea><p class="help" data-copy="help">Одна короткая фраза. Не вводи личные данные.</p><button id="submit" type="submit" data-copy="submit">Проверить ответ</button></form>
+<div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+<button id="manual" class="plain" type="button" aria-expanded="false" aria-controls="note">Открыть учебную заметку без проверки</button>
+<div id="note" hidden><p id="note-language" hidden></p><h3 id="note-title"></h3><p id="note-fact"></p><a id="note-src" target="_blank" rel="noopener noreferrer">Источник</a></div>
+<div id="progress" hidden><p id="study-count" aria-live="polite"></p><button id="next-point" type="button" class="plain" hidden></button></div>
+</section><section class="model-instructions" aria-label="Справка по модели"><div class="model-caption"><p id="fdi-orientation" data-copy="orientation">Исходный вид: слева левая сторона пациента (3), справа правая (4). Номера FDI.</p>
+<p class="legend" data-copy="legend">Схема упрощена, не в масштабе.</p><span class="atlas-count" aria-live="polite" hidden></span></div>
+<p id="case-info">На розовых базисах — искусственные 6-е (36 и 46). Свои 5-е и 7-е остаются на месте.</p>
 <div class="view-panel">
 <div id="view-controls" hidden>
 <div class="view-tools">
@@ -87,11 +95,4 @@
 <p id="view-status" role="status" class="visually-hidden"></p>
 <noscript>Для вращения схемы включи JavaScript.</noscript>
 </div>
-</section><section class="card" aria-labelledby="prompt">
-<p class="eyebrow" id="step">Точка A из 3</p><h2 id="prompt">Что делает выделенный элемент?</h2>
-<form id="review"><label for="answer" data-copy="answer">Твой ответ</label><textarea id="answer" required maxlength="220" rows="3" placeholder="Опиши, что делает эта деталь."></textarea><p class="help" data-copy="help">Одна короткая фраза. Не вводи личные данные.</p><button id="submit" type="submit" data-copy="submit">Проверить ответ</button></form>
-<div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
-<button id="manual" class="plain" type="button" aria-expanded="false" aria-controls="note">Открыть учебную заметку без проверки</button>
-<div id="note" hidden><p id="note-language" hidden></p><h3 id="note-title"></h3><p id="note-fact"></p><a id="note-src" target="_blank" rel="noopener noreferrer">Источник</a></div>
-<div id="progress" hidden><p id="study-count" aria-live="polite"></p><button id="next-point" type="button" class="plain" hidden></button></div>
 </section></div><footer data-copy="disclaimer">Учебное упражнение по терминологии. Не руководство по лечению или изготовлению протезов.</footer></main><script type="module" src="view.js"></script></body></html>

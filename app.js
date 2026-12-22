@@ -11,7 +11,7 @@ const strings={
   ru:{
     title:'Разбери каркас',
     intro:'Три детали бюгельного каркаса. Выбери точку на схеме и объясни своими словами, что делает выделенный элемент.',
-    language:'Язык упражнения', diagram:'Учебная схема', point:'Точка', legend:'Схема упрощена, не в масштабе.', atlas:'Подписи схемы', unnamed:'не названо',
+    language:'Язык упражнения', diagram:'Учебная схема', modelHelp:'Управление моделью', point:'Точка', legend:'Схема упрощена, не в масштабе.', orientation:'Исходный вид: слева левая сторона пациента (3), справа правая (4). Номера FDI.', atlas:'Подписи схемы', unnamed:'не названо',
     prompt:'Что делает выделенный элемент?', promptC:'Где находится выделенный элемент и что он делает?',
     answer:'Твой ответ', placeholder:'Опиши, что делает эта деталь.', help:'Одна короткая фраза. Не вводи личные данные.', submit:'Проверить ответ',
     disclaimer:'Учебное упражнение по терминологии. Не руководство по лечению или изготовлению протезов.',
@@ -31,7 +31,7 @@ const strings={
   en:{
     title:'Read the framework',
     intro:'Three parts of a removable partial denture framework. Pick a point and explain what the highlighted part does in your own words.',
-    language:'Exercise language', diagram:'Study diagram', point:'Point', legend:'Simplified diagram, not to scale.', atlas:'Diagram labels', unnamed:'not named',
+    language:'Exercise language', diagram:'Study diagram', modelHelp:'Model controls', point:'Point', legend:'Simplified diagram, not to scale.', orientation:'Initial view: patient’s left (3) is on the left, and patient’s right (4) is on the right. FDI numbering.', atlas:'Diagram labels', unnamed:'not named',
     prompt:'What does the highlighted part do?', promptC:'Where does the highlighted part sit, and what does it do?',
     answer:'Your answer', placeholder:'Describe what this part does.', help:'One short sentence. Leave out personal information.', submit:'Check answer',
     disclaimer:'A terminology exercise, not a guide to treatment or denture fabrication.',
@@ -102,6 +102,7 @@ function setLanguage(lang,updateUrl=false){
   document.title=copy().title+' • Model Notes';
   document.querySelectorAll('[data-copy]').forEach(el=>el.textContent=copy()[el.dataset.copy]);
   document.querySelector('.plate').setAttribute('aria-label',copy().diagram);
+  document.querySelector('.model-instructions').setAttribute('aria-label',copy().modelHelp);
   $('locale').setAttribute('aria-label',copy().language);
   $('answer').placeholder=copy().placeholder;
   document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===lang)));

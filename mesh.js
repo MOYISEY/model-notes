@@ -85,9 +85,9 @@ export async function rotateDiagram(canvas, drawing, onChange) {
     if (detail) {
       const side = left ? -1 : 1;
       to.target = active === 'A' ? anchors.A : anchors[active+'_'+support+(left ? '_left' : '_right')];
-      to.zoom = {A:1.57, B:2.44, C:3.86}[active];
-      to.yaw = {A:0, B:-.54, C:-.63}[active]*side;
-      to.tilt = {A:.65, B:.76, C:.47}[active];
+      to.zoom = {A:1.57, B:2.44, C:3.55}[active];
+      to.yaw = {A:0, B:-.54, C:-.44}[active]*side;
+      to.tilt = {A:.65, B:.76, C:.83}[active];
       if (active === 'A') to.target = [to.target[0],to.target[1],to.target[2]+.98];
       to.turn = active === 'A' ? .04 : side*.32-to.yaw;
       to.pitch = 1.38-to.tilt;

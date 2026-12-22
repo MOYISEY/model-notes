@@ -231,7 +231,7 @@ function contacts({width, height, depth, image}, scale) {
 function numbers(ctx, frame, meshes, ratio) {
   const {width,ids} = frame;
   const stats = meshes.map(m => m.fdi || m.kind==='C' ?
-    {x:0,y:0,n:0,number:m.fdi?.[1],id:m.fdi || (m.left?'3':'4')+m.support} : null);
+    {x:0,y:0,n:0,number:m.fdi,id:m.fdi || (m.left?'3':'4')+m.support} : null);
   for (let i=0; i<ids.length; i+=3) {
     const v = stats[ids[i]-1];
     if (!v) continue;
@@ -240,29 +240,46 @@ function numbers(ctx, frame, meshes, ratio) {
     v.n++;
   }
   const placed = [];
-  const radius = Math.min(8.7*ratio,width*.024);
+  const radius = Math.min(9.4*ratio,width*.026);
+  const coversRest = (x,y) => {
+    const r=radius+Math.max(1,ratio), r2=r*r;
+    for(let yy=Math.max(0,Math.floor(y-r));yy<Math.min(frame.height,y+r);yy+=2){
+      for(let xx=Math.max(0,Math.floor(x-r));xx<Math.min(width,x+r);xx+=2){
+        if((xx-x)**2+(yy-y)**2<=r2 && meshes[ids[yy*width+xx]-1]?.kind==='C')return true;
+      }
+    }
+    return false;
+  };
   ctx.save();
-  ctx.font = 'bold '+(1.38*radius)+'px system-ui';
+  ctx.font = 'bold '+(1.20*radius)+'px system-ui';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   for (const v of stats) {
     if (!v?.number || v.n < radius*radius*.5) continue;
-    let x=v.x/v.n, y=v.y/v.n;
-    const rest = stats.find(s=>s && !s.number && s.n && s.id===v.id);
+    const cx=v.x/v.n, cy=v.y/v.n;
+    const rest = stats.find(q=>q && !q.number && q.n && q.id===v.id);
+    const candidates=[[cx,cy]];
     if (rest) {
-      const dx=x-rest.x/rest.n, dy=y-rest.y/rest.n;
-      const distance=Math.hypot(dx,dy);
-      if (distance>0 && distance<2.1*radius) {
-        const shift = Math.min(.68*radius,2.1*radius-distance)/distance;
-        x+=dx*shift;
-        y+=dy*shift;
+      const dx=cx-rest.x/rest.n, dy=cy-rest.y/rest.n, distance=Math.hypot(dx,dy);
+      if(distance>.12*radius)for(const stretch of [.55,.95,1.30,1.65]){
+        candidates.push([cx+dx*stretch*radius/distance,cy+dy*stretch*radius/distance]);
+      }
+      // The outline normally has room on the cheek side. Try it before
+      // dropping a support label; use the existing projected rest so this
+      // also behaves when rotated away from the default frontal view.
+      const cheek=distance>.12*radius && Math.abs(dx/distance)>.25 ? Math.sign(dx) : (v.number.startsWith('3')?-1:1);
+      for(const n of [.9,1.3,1.7,2.1])for(const dy of [0,-.55,.55,-1,1]){
+        candidates.push([cx+cheek*n*radius,cy+dy*radius]);
       }
     }
-    if (placed.some(p=>Math.hypot(p.x-x,p.y-y)<2.08*radius)) continue;
+    const point=candidates.find(([x,y])=>x>=radius&&x<=width-radius&&y>=radius&&y<=frame.height-radius&&
+        !coversRest(x,y)&&!placed.some(p=>Math.hypot(p.x-x,p.y-y)<2.08*radius));
+    if (!point) continue;
+    const [x,y]=point;
     placed.push({x,y});
     ctx.beginPath();
     ctx.arc(x,y,radius,0,2*Math.PI);
-    ctx.fillStyle = v.number==='6' ? '#9b3c28' : '#183c34eb';
+    ctx.fillStyle = (v.number==='36'||v.number==='46') ? '#9b3c28' : '#233c47eb';
     ctx.fill();
     ctx.fillStyle = 'white';
     ctx.fillText(v.number,x,y);

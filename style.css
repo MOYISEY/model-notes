@@ -153,3 +153,35 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--rule);font-si
 .view-switch #view-toggle[aria-busy=true]{cursor:progress}
 .view-tools button span{pointer-events:none}
 h1{letter-spacing:-.04em;font-weight:600}
+
+/* Keep the question next to the specimen, with less-used viewer controls below it on phones. */
+.model-instructions{min-width:0}
+#fdi-orientation{flex:1 0 100%;font-size:13px;color:var(--ink-2);margin-bottom:2px}
+#view-help{margin-top:10px}
+.model-instructions #case-info{margin:0 0 10px}
+.model-instructions .view-panel{margin-top:0}
+.model-instructions #view-controls{margin-top:0}
+@media(min-width:981px){
+ .layout{grid-template-rows:auto 1fr;row-gap:12px}
+ .plate{grid-column:1;grid-row:1}
+ .card{grid-column:2;grid-row:1/span 2}
+ .model-instructions{grid-column:1;grid-row:2}
+}
+@media(max-width:700px){
+ .layout:has(.with-depth){gap:12px}
+ .layout:has(.with-depth) .card{padding-top:12px}
+ .layout:has(.with-depth) #review{margin-top:12px}
+ .layout:has(.with-depth) .atlas-key{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;gap:3px}
+ .layout:has(.with-depth) .atlas-key li{padding:4px 2px;gap:4px;min-height:36px;font-size:12px;border-bottom:0}
+ .layout:has(.with-depth) .view-mode{padding-top:8px;margin-top:8px}
+ .layout:has(.with-depth) .model-instructions{border-top:1px solid var(--rule);padding-top:12px}
+}
+
+/* Put reference text after the exercise in DOM order; only the mode switch
+   remains near the canvas so learners can always return without searching. */
+.model-caption{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px;color:var(--ink-2);font-size:14px}
+.model-caption #fdi-orientation{flex-basis:100%}
+.view-mode{padding-top:0;margin-top:8px;border-top:0}
+@media(max-width:700px){
+ .layout:has(.with-depth) .view-mode{padding-top:0;margin-top:6px}
+}

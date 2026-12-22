@@ -17,10 +17,10 @@ const message = document.getElementById('view-status');
 let view = null, open = false, loading = false, notice;
 const labels = {
   ru: {
-    teeth:'Без протеза', frame:'Каркас', full:'Протез', layer:'Вид модели', numbers:'Номера зубов от середины',
+    teeth:'Без протеза', frame:'Каркас', full:'Протез', layer:'Вид модели', numbers:'Номера зубов от середины (FDI)',
     info:{
       teeth:'Свои зубы 1–5 и 7 с каждой стороны. На месте 36 и 46 видны промежутки.',
-      frame:'Кламмеры и накладки на 5-х и 7-х. Между ними видны решётки под базисы.',
+      frame:'Кламмеры и накладки на 5-х и 7-х. Решётки удерживают базисы; точка B показывает другое соединительное звено.',
       full:'На розовых базисах — искусственные 6-е (36 и 46). Свои 5-е и 7-е остаются на месте.'
     },
     enter:'Открыть 3D-вид', exit:'Вернуть вид сверху', loading:'Загрузка 3D…',
@@ -34,10 +34,10 @@ const labels = {
     failed:'Объёмный вид не запустился. Вид сверху и упражнение доступны.'
   },
   en: {
-    teeth:'Teeth only', frame:'Framework', full:'Denture', layer:'Model view', numbers:'Tooth numbers from the midline',
+    teeth:'Teeth only', frame:'Framework', full:'Denture', layer:'Model view', numbers:'Tooth numbers from the midline (FDI)',
     info:{
       teeth:'Natural teeth 1–5 and 7 remain on each side. The first molars (36 and 46) are missing.',
-      frame:'Clasps and rests on teeth 5 and 7 flank the metal grids for the denture bases.',
+      frame:'Clasps and rests on teeth 5 and 7 flank the grids that retain the bases. Point B marks a different connecting piece.',
       full:'The pink bases carry the artificial first molars (36 and 46). Teeth 5 and 7 stay in place.'
     },
     enter:'Open 3D view', exit:'Back to top view', loading:'Loading 3D…',

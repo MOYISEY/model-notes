@@ -19,12 +19,12 @@ Open http://127.0.0.1:8765/ in a browser on the same machine and choose **Englis
 
 ## Explore the 3D framework
 
-Choose **3D** to load the lower arch. In this example both first molars (36 and 46) are missing. **Teeth only** shows each gap between teeth 5 and 7. **Framework** shows the lingual bar, the four clasp assemblies with rests on 35, 37, 45 and 47, and a metal grid in each space. **Denture** adds the pink bases and artificial first molars. Choose **№** to count from the midline on each side.
+Choose **3D** to load the lower arch. In this example both first molars (36 and 46) are missing. **Teeth only** shows each gap between teeth 5 and 7. **Framework** shows the lingual bar, the four clasp assemblies with rests on 35, 37, 45 and 47, and a metal grid in each space. **Denture** adds the pink bases and artificial first molars. Choose **№** for full FDI labels. In the default orientation, the patient’s left (31–37) is at viewer left and their right (41–47) is at viewer right; the labels move with their teeth when you rotate. Hidden or crowded labels may be omitted. The grids retain the pink bases; in this exercise B marks the smaller link between the rest and the main connector, not a grid.
 
 Drag to rotate, scroll or pinch to zoom, and tap a marked component or A/B/C to highlight the corresponding group on both sides. Selecting a point in **Teeth only** reveals the framework. Clasp arms, grids and bases provide context and remain neutral. Pan with two fingers or Shift-drag. Switching back to the diagram retains the current answer.
 
 - **Focus on** moves the camera smoothly to the selected part. In close view, switch A/B/C to move between details. Tap a rest directly to choose the left or right side.
-- **Lift framework** raises the metal as one piece. Use the slider for intermediate positions. Try this while focused on C, then choose **Lower framework** to see the rest meet the tooth. The percentage describes an illustrative distance in the scene. This movement is for teaching part relationships only.
+- **Lift framework** raises the metal as one piece. Use the slider for intermediate positions. Focus changes only the camera, not the lift height. Try this while focused on C, then choose **Lower framework** to see the rest meet the tooth. The percentage describes an illustrative distance in the scene. This movement is for teaching part relationships only.
 - **Full arch** keeps the selected height. Reset returns to the seated overview. With focus on the model, use arrow keys, +, − and 0 to reset. On the slider, use arrows, Home or End. Reduced motion skips automatic transitions.
 
 The teaching model in `model-notes-framework.glb` includes 12 natural and two artificial teeth. The viewer uses Canvas 2D and only requests local files. Its reader supports this asset’s uncompressed, indexed triangles and translation-only hierarchy. The cast and natural teeth store ambient visibility in the normalized 16-bit RGBA vertex attribute `COLOR_0`. The viewer moves the framework, bases and replacement teeth together along glTF +Y. Clasp deflection and bite forces are outside this illustration. If loading fails, the exercise and diagram remain available.
@@ -33,7 +33,7 @@ The teaching model in `model-notes-framework.glb` includes 12 natural and two ar
 
 The browser sends the current answer to the local Python server. MiniLM compares it with a short authored statement; separate checks look for key details or reject requests outside the exercise. The app shows a written fact or hint, never model-generated dental text. If it can't evaluate an answer, the notes are still available.
 
-The drawing is a schematic for revision. It isn't a design, fabrication or treatment guide, and the check doesn't assign a grade.
+The drawing and 3D model are simplified teaching illustrations, not to scale. The bar, rests, clasps and tooth contours are not anatomically exact and have not been reviewed by a dental instructor. They do not demonstrate clinical fit, treatment, fabrication or a real insertion path. The check does not assign a grade.
 
 ## What we've tested
 
