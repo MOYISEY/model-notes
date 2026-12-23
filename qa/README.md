@@ -18,3 +18,28 @@ python -B qa/review_http.py final-independent.json final-independent-results.jso
 ```
 
 Each command writes the detailed outcomes to a file inside `qa/` and prints totals and per-part/language results. Do not use these outputs to tune the final independent set and then present it as untouched; a further iteration would require a new independent evaluation.
+
+## December 23 correction cycle
+
+- `review-diagnostic-20261223.json` is a 72-case set (30 valid, 30 non-target, 12 out-of-scope) initially withheld from v3, then **opened during** the last correction. It must not be used as independent evidence for v4.
+- `final-holdout-20261223.json` is the final 60-case set (24 valid, 30 non-target, 6 out-of-scope), independently authored and frozen without reading the implementation or any evaluations. The frozen server was compared to the published version on the same input. Its results were not used to tune this release. It is synthetic, not instructor-validated.
+
+With the server running at port 8765:
+
+```sh
+python -B qa/review_http.py review-diagnostic-20261223.json review72-results.json 8765
+python -B qa/review_http.py final-holdout-20261223.json final60-results.json 8765
+```
+
+The exact results and separate English/Russian counts are in [docs/testing.md](../docs/testing.md). The six displayed-fact regressions are in `test_review_regressions.py` and are enabled against the pinned model with `RUN_LOCAL_MODEL_TESTS=1`. For optional Blender validation, see [geometry sweep](../docs/model-provenance.md).
+
+## Late December 23: mixed-claim regressions
+
+`postbonus-targeted.json` (34 author-written cases: 12 correct, 10 mixed additional assertions, 8 wrong, 2 incomplete, 2 unsupported) was frozen before the initial correction, SHA-256 `5d9fa2c43fc0f65d9a37af3fce21bfeda2ad06c54ba769cb02d91d9cb0515e5a`. The results were opened during the correction; this is a diagnostic regression set.
+
+```sh
+python -B qa/review_http.py postbonus-targeted.json postbonus-results.json 8765
+python -B qa/review_http.py final-holdout-20261223.json final60-v5-results.json 8765
+```
+
+The old 60-case set is a diagnostic replay for the latest revision, not a new holdout. Keep the prior results alongside the new ones.

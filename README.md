@@ -41,21 +41,21 @@ The drawing and 3D model are simplified teaching illustrations, not to scale. Th
 
 ## What we tested
 
-We tested the local server, reading mode, model file integrity, bilingual navigation, 3D loading and fallback, touch/keyboard controls, and answer state. We also ran the real pinned MiniLM model against fixed examples through the HTTP endpoint.
+We tested the local server, model integrity, bilingual navigation, 3D loading and failure recovery, and the real pinned MiniLM model over the HTTP endpoint. The latest revision fixes a concrete failure: the checker previously missed even its own English note about the major connector. All six displayed facts now match with the installed model.
 
-The last evaluation set was written independently before running the frozen second revision. It is synthetic and not instructor-graded.
+| 60 synthetic answers | Published Dec 22 | First Dec 23 revision (independent) | Latest regression replay |
+| --- | ---: | ---: | ---: |
+| Valid explanations recognized | 9 / 24 | 16 / 24 | 16 / 24 |
+| Incorrect, incomplete or contradictory answers marked as matches | 4 / 30 | 3 / 30 | 0 / 30 |
+| Unrelated requests marked as matches | 0 / 6 | 0 / 6 | 0 / 6 |
 
-| Evaluation | Correct answers recognized | Incorrect, incomplete or contradictory answers marked as matches |
-| --- | ---: | ---: |
-| Fresh independent set (48 answers, includes 6 out-of-scope prompts) | **6 / 18** | **2 / 24** |
-| Development set (36 answers, used to revise rules) | 8 / 12 | 0 / 24 |
-| Earlier 48-answer set (now diagnostic, used to revise rules) | 6 / 18 | 0 / 24 |
+English and Russian valid recognition remains 9/12 and 7/12. The three previously confirmed wrong or contradictory C answers are now partial or unconfirmed. This latest replay is **diagnostic**, because the earlier outcomes informed the correction. Eight valid answers are still missed, and none of the six unrelated requests receives an explicit unsupported status. No instructor marked these synthetic answers. A matched response identifies the main idea only; additional assertions are not verified.
 
-In the independent set, none of the six out-of-scope prompts were marked as matches; only one received the explicit unsupported status. The previous rule version recognized 6/18 and falsely matched 3/24 on the same new set. Two contradictory responses still matched after the revision, and many valid explanations were missed. **The checker is a revision aid, not a grader.** Always compare your answer with the cited teaching note.
+A 34-case targeted regression suite checks the narrower risks found by the two external reviews. The latest version recognizes all 12 intended valid examples and does not fully match any of 20 mixed, wrong or incomplete examples; both out-of-scope requests are rejected. These are author-written regression cases, not a new blinded evaluation. The fixed earlier development checks returned 41/43 and 11/12 expected outcomes without false confirmations.
 
-The original team development checks returned 37/43 expected outcomes, and 9/12 on additional English development examples, without false matches in those two sets. These are not general accuracy figures.
+**The checker is a revision aid, not a grader.** Compare your explanation with the cited teaching note. For a supported example on A, try “It joins the right and left sides of the framework.”
 
-See [test cases and reproduction commands](qa/README.md) and [the review summary](docs/testing.md). The shortened notes and model references are in [the technical overview](docs/how-it-works.md).
+See [test cases and reproduction commands](qa/README.md), [the evaluation history and limitations](docs/testing.md), and [the 3D revision and geometry sweep](docs/model-provenance.md). The shortened notes and model references are in the [technical overview](docs/how-it-works.md).
 
 ## Built during ForgeHacks
 
