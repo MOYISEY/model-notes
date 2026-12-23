@@ -21,7 +21,7 @@ Open http://127.0.0.1:8765/ in a browser on the same machine. Choose **English**
 
 **To enable the answer checker:** use CPython 3.11+ and follow the [verified model installation for Windows, macOS and Linux](RUN.md#enable-the-local-model). The current checker downloads about 490 MB of model assets on the first setup. No account or API key is needed. After installation, the exercise runs without internet; only the original lecture links need it.
 
-The public [browser version](https://model-notes-moyisey.givingcouch64.chatgpt.site/) downloads approximately 383 MB for the NLI model and runtime; difficult answers can require another 135 MB. The diagram, 3D view and recorded examples require neither model.
+The public [browser version](https://moyisey.github.io/model-notes/) downloads approximately 383 MB for the NLI model and runtime; difficult answers can require another 135 MB. The diagram, 3D view and recorded examples require neither model.
 
 ## Explore the 3D framework
 
