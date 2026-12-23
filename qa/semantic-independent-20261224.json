@@ -1,0 +1,170 @@
+[
+  {
+    "id": "F-A-RU-1",
+    "spot": "A",
+    "lang": "RU",
+    "answer": "Сцепляет элементы, которые стоят на разных, противоположных сторонах зубной дуги, в единый каркас.",
+    "label": "correct"
+  },
+  {
+    "id": "F-A-RU-2",
+    "spot": "A",
+    "lang": "RU",
+    "answer": "У протеза есть детали с обеих сторон челюсти, а эта штука соединяет их друг с другом.",
+    "label": "correct"
+  },
+  {
+    "id": "F-A-RU-3",
+    "spot": "A",
+    "lang": "RU",
+    "answer": "Это основная связующая часть протеза.",
+    "label": "incomplete"
+  },
+  {
+    "id": "F-A-RU-4",
+    "spot": "A",
+    "lang": "RU",
+    "answer": "Обеспечивает соединение отдельных деталей только в пределах правой половины дуги.",
+    "label": "wrong"
+  },
+  {
+    "id": "F-A-EN-1",
+    "spot": "A",
+    "lang": "EN",
+    "answer": "The denture components over on one side of the arch are linked to those all the way across it by this piece.",
+    "label": "correct"
+  },
+  {
+    "id": "F-A-EN-2",
+    "spot": "A",
+    "lang": "EN",
+    "answer": "This member joins up both the left and right portions of the denture's metal structure.",
+    "label": "correct"
+  },
+  {
+    "id": "F-A-EN-3",
+    "spot": "A",
+    "lang": "EN",
+    "answer": "It's there to join parts of the metalwork.",
+    "label": "incomplete"
+  },
+  {
+    "id": "F-A-EN-4",
+    "spot": "A",
+    "lang": "EN",
+    "answer": "The piece fastens a single occlusal rest to the main bar.",
+    "label": "wrong"
+  },
+  {
+    "id": "F-B-RU-1",
+    "spot": "B",
+    "lang": "RU",
+    "answer": "По сути, звено между накладкой на жевательной поверхности зуба и главной частью, которая соединяет каркас.",
+    "label": "correct"
+  },
+  {
+    "id": "F-B-RU-2",
+    "spot": "B",
+    "lang": "RU",
+    "answer": "Здесь окклюзионная опора подсоединена к основной дуге протеза через эту деталь.",
+    "label": "correct"
+  },
+  {
+    "id": "F-B-RU-3",
+    "spot": "B",
+    "lang": "RU",
+    "answer": "Это небольшой элемент, который удерживает связь с накладкой.",
+    "label": "incomplete"
+  },
+  {
+    "id": "F-B-RU-4",
+    "spot": "B",
+    "lang": "RU",
+    "answer": "Деталь нужна, чтобы опираться самой на жевательную поверхность зуба и давать вертикальную поддержку.",
+    "label": "wrong"
+  },
+  {
+    "id": "F-B-EN-1",
+    "spot": "B",
+    "lang": "EN",
+    "answer": "That small arm makes the connection between the tooth's occlusal rest and the main framework bar.",
+    "label": "correct"
+  },
+  {
+    "id": "F-B-EN-2",
+    "spot": "B",
+    "lang": "EN",
+    "answer": "Follow this piece from the main connector and it leads to the little rest on the biting surface.",
+    "label": "correct"
+  },
+  {
+    "id": "F-B-EN-3",
+    "spot": "B",
+    "lang": "EN",
+    "answer": "It forms a structural attachment to the major bar.",
+    "label": "incomplete"
+  },
+  {
+    "id": "F-B-EN-4",
+    "spot": "B",
+    "lang": "EN",
+    "answer": "It ends at the main bar but the occlusal rest isn't connected through this part.",
+    "label": "contradictory"
+  },
+  {
+    "id": "F-C-RU-1",
+    "spot": "C",
+    "lang": "RU",
+    "answer": "Удерживает протез от смещения вниз за счёт опоры на поверхность зуба-опоры, которой он кусает и жуёт.",
+    "label": "correct"
+  },
+  {
+    "id": "F-C-RU-2",
+    "spot": "C",
+    "lang": "RU",
+    "answer": "Служит вертикальной опорой для каркаса, располагаясь прямо на окклюзионной поверхности опорного зуба.",
+    "label": "correct"
+  },
+  {
+    "id": "F-C-RU-3",
+    "spot": "C",
+    "lang": "RU",
+    "answer": "Накладка упирается в опорный зуб сверху.",
+    "label": "incomplete"
+  },
+  {
+    "id": "F-C-RU-4",
+    "spot": "C",
+    "lang": "RU",
+    "answer": "Стоит на жевательной поверхности опорного зуба, но отвечает исключительно за горизонтальную опору.",
+    "label": "contradictory"
+  },
+  {
+    "id": "F-C-EN-1",
+    "spot": "C",
+    "lang": "EN",
+    "answer": "This rests directly on the abutment's biting area and keeps the framework supported vertically.",
+    "label": "correct"
+  },
+  {
+    "id": "F-C-EN-2",
+    "spot": "C",
+    "lang": "EN",
+    "answer": "The tooth that supports the denture carries this part on its chewing face, providing support against vertical displacement.",
+    "label": "correct"
+  },
+  {
+    "id": "F-C-EN-3",
+    "spot": "C",
+    "lang": "EN",
+    "answer": "It acts as a vertical rest for the denture.",
+    "label": "incomplete"
+  },
+  {
+    "id": "F-C-EN-4",
+    "spot": "C",
+    "lang": "EN",
+    "answer": "It gives vertical support from the gum surface without sitting on the chewing surface of an abutment tooth.",
+    "label": "wrong"
+  }
+]

@@ -22,7 +22,7 @@ def main():
     import server
     local_model = None
     if cfg.with_model:
-        local_model = Path(os.environ.get("MODEL_DIR", ROOT / ".local" / "model")).resolve()
+        local_model = Path(os.environ.get("MODEL_DIR", ROOT / ".local" / "nli-v4")).resolve()
         missing = [f for f in ("config.json", "tokenizer.json", "model.onnx") if not (local_model / f).is_file()]
         if missing:
             raise RuntimeError("нет локальных файлов модели: " + ", ".join(missing))
@@ -63,7 +63,7 @@ def main():
         for literal in ("Разбери каркас", 'data-spot="A"', 'data-spot="B"', 'data-spot="C"', "Открыть 3D-вид"):
             if literal not in page:
                 raise RuntimeError(f"на стартовой странице нет {literal}")
-        for path in ("/style.css","/app.js","/view.js","/mesh.js","/framework.js","/favicon.svg"):
+        for path in ("/style.css","/app.js","/feedback.mjs","/view.js","/mesh.js","/framework.js","/favicon.svg"):
             if not call(path).strip():
                 raise RuntimeError(f"пустой ресурс {path}")
         with opener.open(url + "/model-notes-framework.glb", timeout=5) as response:
@@ -118,11 +118,11 @@ def main():
                 ("C", "Rests on the occlusal surface of the tooth and provides vertical support", "RPD-REST-01"),
             ):
                 assert_eq(review(spot, answer), {"status": "matched", "noteId": expected_id}, "полный английский ответ")
-            assert_eq(review("C", "It rests on the chewing surface."), {"status": "not_enough", "noteId": "RPD-REST-01", "missing": ["function"]}, "подсказка о функции")
+            assert_eq(review("C", "It rests on the chewing surface."), {"status": "not_enough", "noteId": "RPD-REST-01", "missing": ["function"], "feedbackCode":"c_support"}, "подсказка о функции")
             assert_eq(review("C","На жевательной площадке зуба служит опорой."),
-                      {"status":"not_enough","noteId":"RPD-REST-01"}, "неполный ответ C")
+                      {"status":"not_enough","noteId":"RPD-REST-01","feedbackCode":"c_support"}, "неполный ответ C")
             assert_eq(review("B","Перемычка связывает две накладки друг с другом, а большой дуги не касается."),
-                      {"status":"not_enough","noteId":"RPD-MINOR-01"}, "регрессия B")
+                      {"status":"not_enough","noteId":"RPD-MINOR-01","feedbackCode":"compare_criterion"}, "регрессия B")
         else:
             assert_eq(review("C","Упирается в жевательную поверхность зуба и удерживает протез по высоте."),
                       {"status":"unavailable","noteId":None}, "честный режим без модели")

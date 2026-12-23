@@ -1,0 +1,338 @@
+[
+  {
+    "id": "final-A-ru-01",
+    "spot": "A",
+    "label": "correct",
+    "answer": "По сути, это мостик через всю дугу, связывает каркас с одной стороны с каркасом на другой.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-A-ru-02",
+    "spot": "A",
+    "label": "correct",
+    "answer": "Чтобы противоположные сегменты протеза работали вместе, их объединяет большой соединитель.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-A-ru-03",
+    "spot": "A",
+    "label": "correct",
+    "answer": "Ну тут за счёт неё конструкция справа связана с конструкцией слева.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-A-ru-04",
+    "spot": "A",
+    "label": "correct",
+    "answer": "Скрепляет правую часть с левой, в итоге получаетса один каркас.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-A-ru-05",
+    "spot": "A",
+    "label": "incomplete",
+    "answer": "Держит конструкцию вместе.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-A-ru-06",
+    "spot": "A",
+    "label": "incomplete",
+    "answer": "Главная деталь, находится по внутренней части дуги.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-A-ru-07",
+    "spot": "A",
+    "label": "wrong",
+    "answer": "Это соединение происходит между деталями исключительно одной половины каркаса.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-A-ru-08",
+    "spot": "A",
+    "label": "contradictory",
+    "answer": "Объединяет две стороны протеза, при этом они конструктивно никак друг с другом не связаны.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-A-en-01",
+    "spot": "A",
+    "label": "correct",
+    "answer": "The bits of framework on either side of the dental arch are all linked together by this metal section.",
+    "lang": "en"
+  },
+  {
+    "id": "final-A-en-02",
+    "spot": "A",
+    "label": "correct",
+    "answer": "That's what makes the denture framework one assembly instead of a separate piece on each side.",
+    "lang": "en"
+  },
+  {
+    "id": "final-A-en-03",
+    "spot": "A",
+    "label": "correct",
+    "answer": "It brings the components from across the arch into the same framework.",
+    "lang": "en"
+  },
+  {
+    "id": "final-A-en-04",
+    "spot": "A",
+    "label": "correct",
+    "answer": "It conects the parts on the left with those on the right of the denture.",
+    "lang": "en"
+  },
+  {
+    "id": "final-A-en-05",
+    "spot": "A",
+    "label": "incomplete",
+    "answer": "Gives the rest of the framework stability.",
+    "lang": "en"
+  },
+  {
+    "id": "final-A-en-06",
+    "spot": "A",
+    "label": "incomplete",
+    "answer": "It's the largest metal connection.",
+    "lang": "en"
+  },
+  {
+    "id": "final-A-en-07",
+    "spot": "A",
+    "label": "wrong",
+    "answer": "It is a joint exclusively between two components on the left of the framework.",
+    "lang": "en"
+  },
+  {
+    "id": "final-A-en-08",
+    "spot": "A",
+    "label": "contradictory",
+    "answer": "The major connector links the opposite halves of the denture but the left and right halves cannot be linked by it.",
+    "lang": "en"
+  },
+  {
+    "id": "final-B-ru-01",
+    "spot": "B",
+    "label": "correct",
+    "answer": "Служит звеном, через которое зубная опорная накладка соединяется с главной дугой протеза.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-B-ru-02",
+    "spot": "B",
+    "label": "correct",
+    "answer": "От большого соединителя к упору на зубе идёт именно этот элемент, он их и связывает.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-B-ru-03",
+    "spot": "B",
+    "label": "correct",
+    "answer": "Как соединительный отросток: одним краем к большой дуге, другим к окклюзионной накладке.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-B-ru-04",
+    "spot": "B",
+    "label": "correct",
+    "answer": "Нужна для связи накладки и основного соеденителя.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-B-ru-05",
+    "spot": "B",
+    "label": "incomplete",
+    "answer": "У неё связь с дугой протеза.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-B-ru-06",
+    "spot": "B",
+    "label": "incomplete",
+    "answer": "Такой отросток для соединения частей.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-B-ru-07",
+    "spot": "B",
+    "label": "wrong",
+    "answer": "Эта часть изолирует окклюзионную накладку от большого соединителя.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-B-ru-08",
+    "spot": "B",
+    "label": "contradictory",
+    "answer": "Связывает опорную накладку с главной дугой, хотя между ними этот элемент связи не создаёт.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-B-en-01",
+    "spot": "B",
+    "label": "correct",
+    "answer": "The little arm is how the tooth-borne rest joins onto the major connector.",
+    "lang": "en"
+  },
+  {
+    "id": "final-B-en-02",
+    "spot": "B",
+    "label": "correct",
+    "answer": "Basically it forms a connection from the framework's main bar up to the occlusal rest.",
+    "lang": "en"
+  },
+  {
+    "id": "final-B-en-03",
+    "spot": "B",
+    "label": "correct",
+    "answer": "The major connector and the rest are united by that smaller connecting part.",
+    "lang": "en"
+  },
+  {
+    "id": "final-B-en-04",
+    "spot": "B",
+    "label": "correct",
+    "answer": "To attatch the rest that sits on the tooth to the main connector of the denture.",
+    "lang": "en"
+  },
+  {
+    "id": "final-B-en-05",
+    "spot": "B",
+    "label": "incomplete",
+    "answer": "It joins some of the metalwork.",
+    "lang": "en"
+  },
+  {
+    "id": "final-B-en-06",
+    "spot": "B",
+    "label": "incomplete",
+    "answer": "The bit carrying the occlusal rest.",
+    "lang": "en"
+  },
+  {
+    "id": "final-B-en-07",
+    "spot": "B",
+    "label": "wrong",
+    "answer": "This part ties the two rests to each other and has no connection with the major connector.",
+    "lang": "en"
+  },
+  {
+    "id": "final-B-en-08",
+    "spot": "B",
+    "label": "contradictory",
+    "answer": "It attaches the rest to the main connector, although there is no way for this piece to connect the rest and main connector.",
+    "lang": "en"
+  },
+  {
+    "id": "final-C-ru-01",
+    "spot": "C",
+    "label": "correct",
+    "answer": "На поверхности зуба, которой пережёвывают еду, лежит часть, принимающая вертикальную нагрузку от протеза.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-C-ru-02",
+    "spot": "C",
+    "label": "correct",
+    "answer": "На жевательном участке опорного зуба — чтобы каркасу была опора и он не уходил вниз.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-C-ru-03",
+    "spot": "C",
+    "label": "correct",
+    "answer": "Это упор сверху на зубе, в зоне жевания, который поддерживает протез по вертикали.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-C-ru-04",
+    "spot": "C",
+    "label": "correct",
+    "answer": "Оклюзионная поверхность своего зуба, на неё опирается протез в вертикальном направлении.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-C-ru-05",
+    "spot": "C",
+    "label": "incomplete",
+    "answer": "Удерживает протез по высоте.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-C-ru-06",
+    "spot": "C",
+    "label": "incomplete",
+    "answer": "На верхней жевательной площадке зуба.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-C-ru-07",
+    "spot": "C",
+    "label": "wrong",
+    "answer": "Эту опору ставят над десной, она принимает нагрузку только от бокового смещения.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-C-ru-08",
+    "spot": "C",
+    "label": "contradictory",
+    "answer": "На жевательной поверхности зуба даёт протезу вертикальную опору, но сама вертикальную нагрузку совсем не воспринимает.",
+    "lang": "ru"
+  },
+  {
+    "id": "final-C-en-01",
+    "spot": "C",
+    "label": "correct",
+    "answer": "It transfers the denture's downward load onto the chewing face of a supporting tooth.",
+    "lang": "en"
+  },
+  {
+    "id": "final-C-en-02",
+    "spot": "C",
+    "label": "correct",
+    "answer": "On the surface of the supporting tooth you bite with, like a stop that keeps the framework from moving lower.",
+    "lang": "en"
+  },
+  {
+    "id": "final-C-en-03",
+    "spot": "C",
+    "label": "correct",
+    "answer": "There's an occlusal support on the tooth to prevent the denture from being pushed vertically downwards.",
+    "lang": "en"
+  },
+  {
+    "id": "final-C-en-04",
+    "spot": "C",
+    "label": "correct",
+    "answer": "Sits on the occlusel surface of the tooth for support in the vertical direction.",
+    "lang": "en"
+  },
+  {
+    "id": "final-C-en-05",
+    "spot": "C",
+    "label": "incomplete",
+    "answer": "Acts as a stop to downward movement.",
+    "lang": "en"
+  },
+  {
+    "id": "final-C-en-06",
+    "spot": "C",
+    "label": "incomplete",
+    "answer": "That little metal bit on the chewing area of a natural tooth.",
+    "lang": "en"
+  },
+  {
+    "id": "final-C-en-07",
+    "spot": "C",
+    "label": "wrong",
+    "answer": "Placed on the side of the tooth, just to prevent horizontal movement.",
+    "lang": "en"
+  },
+  {
+    "id": "final-C-en-08",
+    "spot": "C",
+    "label": "contradictory",
+    "answer": "It lies on the chewing surface of a tooth and provides upward support, yet it lets the denture sink without any resistance vertically.",
+    "lang": "en"
+  }
+]

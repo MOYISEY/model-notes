@@ -18,7 +18,7 @@ Open http://127.0.0.1:8765/ on the same machine. Choose English or use http://12
 
 ## Enable the local model
 
-Use CPython **3.11 or newer** with a matching [ONNX Runtime 1.32.0 wheel](https://pypi.org/project/onnxruntime/1.32.0/#files). The pinned version provides wheels for supported Windows and Linux x86-64/ARM64, and Apple Silicon on macOS 14+. If your machine has no matching wheel, use reading mode or run the model on a supported machine. The first download needs internet and roughly 425 MiB for the model itself. Checking answers then runs on your CPU without an account or API key; opening source lectures still needs internet. The downloader checks the byte count and SHA-256 of each pinned file before replacing it. Verified files are reused. If a transfer stops after three attempts, correct the connection and run the same command again; the failed attempt does not become a usable model file.
+Use CPython **3.11 or newer** with a matching [ONNX Runtime 1.32.0 wheel](https://pypi.org/project/onnxruntime/1.32.0/#files). The pinned version provides wheels for supported Windows and Linux x86-64/ARM64, and Apple Silicon on macOS 14+. If your machine has no matching wheel, use reading mode or run the model on a supported machine. The first download needs internet and roughly 490 MB for both model bundles. Checking answers then runs on your CPU without an account or API key; opening source lectures still needs internet. The downloader checks the byte count and SHA-256 of each pinned file before replacing it. Verified files are reused. If a transfer stops after three attempts, correct the connection and run the same command again; the failed attempt does not become a usable model file.
 
 **macOS / Linux**
 ```sh
@@ -38,9 +38,9 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -B server.py
 ```
 
-When the model loads, the terminal prints «Локальная модель загружена.» Use `MODEL_DIR` to point to an existing folder containing the same pinned `model.onnx`, `config.json` and `tokenizer.json` instead of downloading again. The server checks their exact sizes and hashes at startup as well, including when `MODEL_DIR` is supplied. If an asset is missing or changed, the answer checker stays unavailable until the verified files are restored. Reading mode still works. Run `audit_replay.py` with that same Python to replay two fixed synthetic sets. Reading mode, preflight and synthetic examples do not measure student learning.
+When the model loads, the terminal prints «Локальная модель загружена.» Use `MODEL_DIR` for the NLI bundle (default `.local/nli-v4`) and `EMBEDDING_DIR` for E5 (default `.local/e5-v4`). Each contains its own pinned `model.onnx`, `config.json` and `tokenizer.json`. The secondary model is loaded lazily and an unavailable secondary model does not upgrade a response. The server checks their exact sizes and hashes at startup as well, including when `MODEL_DIR` is supplied. If an asset is missing or changed, the answer checker stays unavailable until the verified files are restored. Reading mode still works. Run `audit_replay.py` with that same Python to replay two fixed synthetic sets. Reading mode, preflight and synthetic examples do not measure student learning.
 
-The optional [multilingual MiniLMv2 checkpoint](https://huggingface.co/MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli/tree/0a71e92a985b6e1ad1828cf67ce9c459639c1dca) is pinned to revision `0a71e92a985b6e1ad1828cf67ce9c459639c1dca` (MIT); the weights aren't stored in this repository. See the checkpoint's credits and the [base model license](https://github.com/microsoft/unilm/blob/master/LICENSE).
+The experimental revision pins [mDeBERTa 2mil7](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7/tree/b5113eb38ab63efdd7f280f8c144ea8b13f978ce) and [E5-small ONNX](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78). Both original models are MIT; weights are not redistributed. SHA-256 values are in `fetch_model.py`.
 
 Run the unit and defensive local HTTP checks without downloading weights:
 

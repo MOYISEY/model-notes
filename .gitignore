@@ -13,3 +13,5 @@ models/
 /english-390.png
 
 /qa/*-results.json
+
+!/browser/runtime/python_stdlib.zip

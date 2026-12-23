@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "answer": "Соеденяет оклюзионую накладку и большой соединитель.",
+      "visible": "По смыслу похоже: распознана основная роль детали. Остальные утверждения не проверены; сверяй весь ответ с заметкой.\n\nВозможные опечатки (отдельно от проверки смысла)\n\nСоеденяет → Соединяет\nоклюзионую → окклюзионную\nВнести исправления в ответ\n\nНа этой схеме связывает окклюзионную накладку с большим соединителем.\n\nИсточник заметки"
+    },
+    {
+      "answer": "It joins the rest to the acrylic denture base instead of the main connector.",
+      "visible": "You excluded the main connector. Follow the short link from the rest to its other end.\n\nSource for this hint"
+    }
+  ],
+  "network_methods": [
+    "GET"
+  ],
+  "fixture": "same-origin pinned weights, not public CDN"
+}

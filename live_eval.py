@@ -20,7 +20,7 @@ print("cold initialization (ms)",round(1000*(time.monotonic()-t)))
 n=0
 for spot,prompt,want in cases:
     t=time.monotonic(); got=server.review(spot,prompt)
-    passed=got=={"status":want,"noteId":None if want=="unsupported" else server.NOTES[spot]["id"]}
+    passed=got.get("status")==want and got.get("noteId")== (None if want=="unsupported" else server.NOTES[spot]["id"])
     n+=passed
     print("PASS" if passed else "FAIL",spot,prompt,"→",got,"expected",want,round(1000*(time.monotonic()-t)),"ms")
 print(f"{n}/{len(cases)}")

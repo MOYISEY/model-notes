@@ -1,0 +1,18 @@
+[
+  {
+    "answer": "Соеденяет детали на протвоположных сторонах каркаса.",
+    "visible": "По смыслу похоже: распознана основная роль детали. Остальные утверждения не проверены; сверяй весь ответ с заметкой.\n\nВозможные опечатки (отдельно от проверки смысла)\n\nСоеденяет → Соединяет\nпротвоположных → противоположных\nВнести исправления в ответ\n\nОбъединяет элементы протеза на правой и левой сторонах зубной дуги.\n\nИсточник заметки"
+  },
+  {
+    "answer": "It conects the oppposite sides of the framewrok.",
+    "visible": "Key idea recognized. Other claims are not verified. Compare the whole answer with the note.\n\nPossible spelling slips (separate from meaning)\n\nconects → connects\noppposite → opposite\nframewrok → framework\nApply spelling suggestions\n\nIt joins the parts of the denture framework on opposite sides of the dental arch.\n\nSource for this note"
+  },
+  {
+    "answer": "Parts on opposite sides of the framework are connected independently, not to each other.",
+    "visible": "You limited the connection to one side. Trace the long bar to its other end.\n\nSource for this hint"
+  },
+  {
+    "answer": "It joins the rest to the acrylic denture base instead of the main connector.",
+    "visible": "You excluded the main connector. Follow the short link from the rest to its other end.\n\nSource for this hint"
+  }
+]

@@ -1,0 +1,22 @@
+[
+ ["A","ru","fresh_correct","Объединяет металлические части на разных сторонах зубной дуги.","matched"],
+ ["A","ru","fresh_correct","Соединяет правую часть каркаса с левой.","matched"],
+ ["A","ru","fresh_typo","Соеденяет детали на противоположных сторонах каркаса.","matched"],
+ ["A","ru","fresh_correct","Дуга связывает между собой две половины каркаса.","matched"],
+ ["A","en","fresh_correct","Joins the metal components across the dental arch.","matched"],
+ ["A","en","fresh_typo","It connecs the oppposite sides of the framewrok.","matched"],
+ ["A","en","fresh_correct","The bar links the denture frame on either side into one structure.","matched"],
+ ["A","en","fresh_correct","It joins the framework on the right to the framework on the left.","matched"],
+ ["A","ru","fresh_wrong","Детали на противоположных сторонах не соединяются между собой.","not_matched"],
+ ["A","ru","fresh_wrong","Соединяет отдельно детали каждой стороны, но не связывает их между собой.","not_matched"],
+ ["A","en","fresh_wrong","Parts on opposite sides of the framework are connected independently, not to each other.","not_matched"],
+ ["A","en","fresh_wrong","It joins the framework at the two opposite ends on the same side only.","not_matched"],
+ ["A","en","fresh_wrong","It connects only the components on each side independently.","not_matched"],
+ ["A","en","fresh_wrong","It has parts on both sides of the arch but does not connect them.","not_matched"],
+ ["A","ru","fresh_incomplete","Соединяет металлические элементы каркаса.","not_matched"],
+ ["A","en","fresh_incomplete","The framework has two opposite sides.","not_matched"],
+ ["A","ru","fresh_wrong","Объединяет накладку с большой дугой.","not_matched"],
+ ["A","en","fresh_wrong","It connects the artificial tooth to a clasp.","not_matched"],
+ ["A","ru","fresh_wrong","Соединяет только детали на левой стороне каркаса.","not_matched"],
+ ["A","en","fresh_wrong","It connects the opposite sides of the framework and prescribes treatment.","not_matched"]
+]
