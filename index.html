@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Разбери каркас • Model Notes</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+<body><main><header><div class="sheet-head"><div class="sheet-name">Model Notes</div><div id="locale" role="group" aria-label="Язык упражнения" hidden><button type="button" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div></div><div class="sheet-intro"><h1 data-copy="title">Разбери каркас</h1><p data-copy="intro">Три детали бюгельного каркаса. Выбери точку на схеме и объясни своими словами, что делает выделенный элемент.</p></div></header>
+<div class="layout"><section class="plate" aria-label="Учебная схема">
+<div id="case-layers" role="group" aria-label="Вид модели" hidden>
+<button type="button" data-layer="teeth">Без протеза</button>
+<button type="button" data-layer="frame">Каркас</button>
+<button type="button" data-layer="full" aria-pressed="true">Протез</button>
+<button type="button" id="numbering" aria-pressed="false" aria-label="Номера зубов от середины">№</button>
+</div>
+<div class="atlas"><div class="drawing" id="drawing">
+<canvas width="360" height="300" id="mesh" hidden tabindex="0" aria-label="3D-модель нижней дуги" aria-describedby="view-help case-info fdi-orientation"></canvas>
+<svg viewBox="0 0 360 278" aria-hidden="true">
+<defs>
+<linearGradient id="alloy" x2="0" y2="1"><stop stop-color="#D7DDE0"/><stop offset=".55" stop-color="#9DA8AE"/><stop offset="1" stop-color="#7C878E"/></linearGradient>
+<g id="hemi">
+  <g fill="#FBFBF9" stroke="#BCC4C6" stroke-width="1.6">
+    <rect x="182" y="14" width="26" height="23" rx="8" transform="rotate(9 195 25)"/>
+    <rect x="212" y="21" width="26" height="24" rx="8" transform="rotate(23 225 33)"/>
+    <path d="M247 37Q258 35 265 52Q267 68 247 68Q233 62 237 48Z"/>
+    <rect x="252" y="69" width="34" height="30" rx="12" transform="rotate(-19 269 84)"/>
+    <rect x="260" y="104" width="40" height="35" rx="14" transform="rotate(-10 280 121)"/>
+    <rect x="269" y="201" width="46" height="45" rx="14" transform="rotate(-5 292 223)"/>
+  </g>
+  <g fill="none" stroke="#8C989F" stroke-width="4" stroke-linecap="round">
+    <path d="M261 116Q248 146 276 145Q308 145 301 115M266 232Q257 197 284 196Q324 193 319 229"/>
+  </g>
+  <rect x="257" y="148" width="60" height="44" rx="14" fill="#dda499" stroke="#a85548" stroke-width="1.7"/>
+  <rect x="266" y="152" width="43" height="36" rx="13" fill="#fff8ed" stroke="#ae6556" stroke-width="1.5"/>
+</g>
+</defs>
+
+<use href="#hemi"/><use href="#hemi" transform="translate(360 0) scale(-1 1)"/>
+<g class="fdi-labels" text-anchor="middle" font-size="13" fill="#39454B" font-weight="700">
+<text x="165" y="31">31</text><text x="195" y="31">41</text>
+<text x="135" y="39">32</text><text x="225" y="39">42</text>
+<text x="109" y="58">33</text><text x="251" y="58">43</text>
+<text x="91" y="89">34</text><text x="269" y="89">44</text>
+<text x="80" y="118">35</text><text x="280" y="118">45</text>
+<text fill="#933c2c" x="73" y="176">36</text><text fill="#933c2c" x="287" y="176">46</text>
+<text x="57" y="235">37</text><text x="303" y="235">47</text>
+</g>
+<g stroke-linejoin="round" stroke-linecap="round">
+<g fill="none">
+<path class="part" data-part="B" d="M118 148L90 145L86 136M242 148L270 145L274 136M109 197L80 196L76 207M251 197L280 196L284 207" stroke-width="8"/>
+<path d="M108 198Q122 85 180 85Q238 85 252 198" stroke="#6f7980" stroke-width="14" transform="translate(0 3)"/>
+<path class="part" data-part="A" d="M108 198Q122 85 180 85Q238 85 252 198" stroke-width="14"/>
+</g>
+<path class="part" data-part="C" d="M78 138Q86 141 94 138Q95 137 93 134L88 126Q86 123 84 126L79 134Q77 137 78 138ZM282 138Q274 141 266 138Q265 137 267 134L272 126Q274 123 276 126L281 134Q283 137 282 138ZM68 201Q76 198 84 201Q86 203 83 206L78 214Q76 217 74 214L69 206Q66 203 68 201ZM292 201Q284 198 276 201Q274 203 277 206L282 214Q284 217 286 214L291 206Q294 203 292 201Z" stroke-width="3"/>
+<path d="M180 95V132M219 230L270 199M323 78L306 130L284 133" fill="none" stroke="#68747A" stroke-dasharray="2 3" stroke-width="1.5"/>
+</g>
+</svg>
+
+<button type="button" class="spot a" data-spot="A" disabled aria-label="Точка A" aria-pressed="true">A</button><button type="button" class="spot b" data-spot="B" disabled aria-label="Точка B" aria-pressed="false">B</button><button type="button" class="spot c" data-spot="C" disabled aria-label="Точка C" aria-pressed="false">C</button>
+<button type="button" id="focus-part" hidden>К детали</button>
+</div>
+<svg class="atlas-lines" viewBox="0 0 600 250" preserveAspectRatio="none" aria-hidden="true">
+<path data-lead="A" d="M195 140 222 245 389 245"/><path data-lead="B" d="M234 215 263 233H367V162H389"/><path data-lead="C" d="M347 52 366 47 389 47"/>
+</svg>
+<ul class="atlas-key" aria-label="Подписи схемы">
+<li data-term="A"><b>A</b><span>не названо</span></li>
+<li data-term="B"><b>B</b><span>не названо</span></li>
+<li data-term="C"><b>C</b><span>не названо</span></li>
+</ul>
+</div>
+<div id="assembly" hidden>
+<button type="button" id="lift-toggle" aria-controls="mesh lift-height">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 17l9 4 9-4M3 13l9 4 9-4"/><path class="lift-direction" d="M12 12V3m-4 4 4-4 4 4"/>
+</svg><span>Поднять каркас</span></button>
+<input id="lift-height" type="range" min="0" max="100" step="1" value="0" aria-valuetext="0%" aria-label="Высота подъёма каркаса" aria-controls="mesh">
+<span id="lift-value" aria-hidden="true">0%</span>
+</div>
+<div class="view-mode" hidden>
+<div id="view-switch" class="view-switch"><span id="view-current" aria-hidden="true">Схема</span><button id="view-toggle" class="plain" type="button" aria-expanded="false" aria-controls="mesh focus-part assembly view-controls case-layers">Открыть 3D-вид</button></div>
+</div>
+</section><section class="card" aria-labelledby="prompt">
+<noscript><div class="static-notice">
+<p>Схема доступна без JavaScript. Чтобы выбрать деталь, открыть заметку, проверить ответ или повернуть модель, включи JavaScript.</p>
+<p lang="en">The diagram is available without JavaScript. Enable JavaScript to select parts, read study notes, check answers, or open 3D.</p>
+</div></noscript>
+<details id="walkthrough" class="lesson-disclosure" hidden><summary data-copy="demoTitle">Пример проверки без загрузки модели</summary><p class="lesson-caption" data-copy="demoDescription"></p><ol id="demo-cases"></ol></details>
+<p id="recall-notice" class="lesson-caption" hidden data-copy="recallNotice"></p>
+<p class="eyebrow" id="step">Точка A из 3</p><h2 id="prompt">Что делает выделенный элемент?</h2>
+<form id="review" hidden><label for="answer" data-copy="answer">Твой ответ</label><textarea id="answer" required maxlength="220" rows="3" placeholder="Опиши, что делает эта деталь."></textarea><p class="help" data-copy="help">Одна короткая фраза без личных данных. ИИ может ошибиться — сверяй ответ с заметкой.</p><p class="help" id="download-notice" data-copy="downloadNotice">Проверка работает на этом устройстве. При первой проверке загрузится около 475 МБ модели и среды запуска; ответы не отправляются на сервер.</p><button id="submit" type="submit" data-copy="submit">Проверить ответ</button></form>
+<div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+<details id="evidence" class="lesson-disclosure" hidden><summary data-copy="evidenceTitle"></summary><p class="lesson-caption" data-copy="evidenceDescription"></p><p id="evidence-fact" class="source-copy"></p><a id="evidence-source" target="_blank" rel="noopener noreferrer"></a></details>
+<button id="manual" class="plain" hidden type="button" aria-expanded="false" aria-controls="note">Открыть учебную заметку без проверки</button>
+<div id="note" hidden><p id="note-language" hidden></p><h3 id="note-title"></h3><p id="note-fact"></p><a id="note-src" target="_blank" rel="noopener noreferrer">Источник</a></div>
+<div id="progress" hidden><p id="study-count" aria-live="polite"></p><button id="next-point" type="button" class="plain" hidden></button></div>
+<section id="session-review" hidden aria-labelledby="session-heading"><h3 id="session-heading" data-copy="sessionTitle"></h3><p class="lesson-caption" data-copy="sessionDescription"></p><ol id="session-list"></ol><div id="recall-action" hidden><p class="lesson-caption" data-copy="recallOffer"></p><button id="recall-start" type="button" class="plain" data-copy="recallStart"></button></div></section>
+</section><section class="model-instructions" aria-label="Справка по модели"><div class="model-caption"><p id="fdi-orientation" data-copy="orientation">Исходный вид: слева левая сторона пациента (3), справа правая (4). Номера FDI.</p>
+<p class="legend" data-copy="legend">Схема упрощена, не в масштабе.</p><span class="atlas-count" aria-live="polite" hidden></span></div>
+<p id="case-info">На розовых базисах — искусственные 6-е (36 и 46). Свои 5-е и 7-е остаются на месте.</p>
+<div class="view-panel">
+<div id="view-controls" hidden>
+<div class="view-tools">
+<div class="view-arrows" aria-label="Поворот схемы"><button type="button" data-rotate="left" aria-label="Повернуть влево"><span aria-hidden="true">←</span></button><button type="button" data-rotate="right" aria-label="Повернуть вправо"><span aria-hidden="true">→</span></button><button type="button" data-rotate="up" aria-label="Наклонить вверх"><span aria-hidden="true">↑</span></button><button type="button" data-rotate="down" aria-label="Наклонить вниз"><span aria-hidden="true">↓</span></button></div>
+<div class="view-zoom"><button type="button" data-zoom="out" aria-label="Отдалить"><span aria-hidden="true">−</span></button><button type="button" data-zoom="in" aria-label="Приблизить"><span aria-hidden="true">+</span></button><button type="button" data-zoom="reset" aria-label="Сбросить вид"><span aria-hidden="true">⟲</span></button></div>
+</div>
+<p id="view-help"></p>
+</div>
+<p id="view-status" role="status" class="visually-hidden"></p>
+
+</div>
+</section></div><footer data-copy="disclaimer">Учебное упражнение по терминологии. Не руководство по лечению или изготовлению протезов.</footer></main><script type="module" src="view.js"></script></body></html>
