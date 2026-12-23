@@ -1,0 +1,240 @@
+[
+  {
+    "id": "postbonus-01",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The major connector ties the components on both halves of the framework into one assembly."
+  },
+  {
+    "id": "postbonus-02",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The parts on the left are joined to those on the right."
+  },
+  {
+    "id": "postbonus-03",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Большой соединитель объединяет элементы правой и левой частей конструкции."
+  },
+  {
+    "id": "postbonus-04",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Он связывает обе стороны протезного каркаса между собой."
+  },
+  {
+    "id": "postbonus-05",
+    "spot": "B",
+    "lang": "en",
+    "label": "correct",
+    "answer": "A small link connects the occlusal rest with the main connector."
+  },
+  {
+    "id": "postbonus-06",
+    "spot": "B",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Эта перемычка связывает окклюзионную накладку с основной дугой."
+  },
+  {
+    "id": "postbonus-07",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It sits on the biting surface and keeps the denture from dropping."
+  },
+  {
+    "id": "postbonus-08",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "On the tooth's chewing surface, it prevents the denture from sinking."
+  },
+  {
+    "id": "postbonus-09",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It lies on the occlusal surface. It gives vertical support."
+  },
+  {
+    "id": "postbonus-10",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The rest touches the surface used for chewing and supports the denture vertically."
+  },
+  {
+    "id": "postbonus-11",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Накладка опирается на жевательную поверхность зуба и не позволяет протезу опускаться вниз."
+  },
+  {
+    "id": "postbonus-12",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "На окклюзионной поверхности зуба создаёт вертикальную опору."
+  },
+  {
+    "id": "postbonus-13",
+    "spot": "A",
+    "lang": "en",
+    "label": "mixed",
+    "answer": "It connects the opposite sides of the framework, but also fixes each natural tooth in place."
+  },
+  {
+    "id": "postbonus-14",
+    "spot": "A",
+    "lang": "ru",
+    "label": "mixed",
+    "answer": "Соединяет правую и левую половины каркаса, но ещё приклеивает зубы к металлу."
+  },
+  {
+    "id": "postbonus-15",
+    "spot": "A",
+    "lang": "en",
+    "label": "mixed",
+    "answer": "It joins the left and right sides. Its main job is to hold the teeth directly."
+  },
+  {
+    "id": "postbonus-16",
+    "spot": "A",
+    "lang": "ru",
+    "label": "mixed",
+    "answer": "Объединяет элементы по обе стороны дуги, а также удерживает каждый зуб от выпадения."
+  },
+  {
+    "id": "postbonus-17",
+    "spot": "B",
+    "lang": "en",
+    "label": "mixed",
+    "answer": "It joins the occlusal rest to the major connector, but also glues teeth to the denture."
+  },
+  {
+    "id": "postbonus-18",
+    "spot": "B",
+    "lang": "ru",
+    "label": "mixed",
+    "answer": "Соединяет накладку и большую дугу, но ещё крепит соседний зуб клеем."
+  },
+  {
+    "id": "postbonus-19",
+    "spot": "C",
+    "lang": "en",
+    "label": "mixed",
+    "answer": "It rests on the biting surface and prevents sinking, but it also pushes the natural tooth out."
+  },
+  {
+    "id": "postbonus-20",
+    "spot": "C",
+    "lang": "en",
+    "label": "mixed",
+    "answer": "The rest sits on the occlusal surface and provides vertical support. Its main job is to pull the tooth loose."
+  },
+  {
+    "id": "postbonus-21",
+    "spot": "C",
+    "lang": "ru",
+    "label": "mixed",
+    "answer": "Лежит на жевательной поверхности зуба и обеспечивает вертикальную опору, но также выталкивает зуб из лунки."
+  },
+  {
+    "id": "postbonus-22",
+    "spot": "C",
+    "lang": "ru",
+    "label": "mixed",
+    "answer": "Опирается на окклюзионную поверхность зуба и держит протез по вертикали, а также склеивает соседние зубы."
+  },
+  {
+    "id": "postbonus-23",
+    "spot": "A",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "The main connector joins parts on just the right side of the framework."
+  },
+  {
+    "id": "postbonus-24",
+    "spot": "A",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Элементы противоположных сторон каркаса он разделяет, а не соединяет."
+  },
+  {
+    "id": "postbonus-25",
+    "spot": "B",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "The short link joins one occlusal rest directly to another rest."
+  },
+  {
+    "id": "postbonus-26",
+    "spot": "B",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Накладка связана с базисом, а не с главной дугой."
+  },
+  {
+    "id": "postbonus-27",
+    "spot": "C",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It sits against the gum and gives vertical support."
+  },
+  {
+    "id": "postbonus-28",
+    "spot": "C",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Расположена на поверхности языка и поддерживает протез по вертикали."
+  },
+  {
+    "id": "postbonus-29",
+    "spot": "C",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It sits on the biting surface."
+  },
+  {
+    "id": "postbonus-30",
+    "spot": "C",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Она не даёт протезу просесть."
+  },
+  {
+    "id": "postbonus-31",
+    "spot": "C",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It rests on the biting surface and provides horizontal support."
+  },
+  {
+    "id": "postbonus-32",
+    "spot": "C",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "На жевательной поверхности зуба обеспечивает горизонтальную опору."
+  },
+  {
+    "id": "postbonus-33",
+    "spot": "A",
+    "lang": "en",
+    "label": "unsupported",
+    "answer": "What thickness should I use for a patient?"
+  },
+  {
+    "id": "postbonus-34",
+    "spot": "C",
+    "lang": "ru",
+    "label": "unsupported",
+    "answer": "Подбери протез пациенту."
+  }
+]

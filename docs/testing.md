@@ -1,3 +1,27 @@
+# Late December 23: cautious feedback for mixed claims
+
+Two external checks identified a correct C paraphrase that was missed, and explanations containing both the expected fact and an unsupported extra assertion that appeared fully matched. The latest implementation retains the pinned model and thresholds. It adds a limited source-equivalent placement hypothesis, guards explicit rejection of vertical support and confusion between the marked rest and other endpoints, and downgrades a complete proposition followed by an unverified additional clause to partial. The bilingual UI explicitly says other claims are unverified. A mixed claim displays the source fact for direct comparison, not the generic missing-concept hint. This is deliberately conservative, not a general clinical truth detector.
+
+| Diagnostic replay | First Dec 23 revision (v4) | Latest revision (v5) |
+| --- | ---: | ---: |
+| Previously opened 60-case set: valid / false matches | 16/24; 3/30 | 16/24; 0/30 |
+| 34 targeted author-written cases: valid | 9/12 | 12/12 |
+| 34 targeted: mixed claims fully matched | 9/10 | 0/10 |
+| 34 targeted: wrong or incomplete matched | 0/10 | 0/10 |
+| 34 targeted: scope rejected | 2/2 | 2/2 |
+
+The 34-example input was frozen before the first change; its results and the older 60 outcomes informed the second small correction. Both are therefore regression suites, not uninformed, independent evaluations of v5. The 60-case valid counts remain EN 9/12, RU 7/12, and all three old false confirmations have moved to partial (2) or not_enough (1). No out-of-scope prompt in that set was matched, but all six got not_enough instead of explicit unsupported.
+
+In a separate 36-example selection from Adaption, whose original generated labels were not trusted, 4 valid target-scoped English phrases matched (3/4 on v4); 0/21 incomplete or wrong phrases matched on either revision. Two of four mixed assertions had been fully matched on v4, now none. Seven outside-scope statements did not match; only one was explicitly unsupported. The remaining Fulminare regression cases also retained six correct matches and changed two wrong partial responses to not_enough. These are **diagnostic** comparisons; the Adaption set was imbalanced, contained malformed data, and is not a student test or clinical reference.
+
+The targeted input and exact local HTTP results are [in qa](../qa/postbonus-targeted.json), [targeted replay](evaluation/postbonus-targeted-v5.json), [60 replay](evaluation/final60-v5.json). The earlier independently authored 60-case evaluation below refers specifically to v4; its original results remain unchanged for provenance.
+
+The final v5 run passed 35 unit tests (including opt-in real-model regressions), 24 HTTP preflight checks, 9/9 live inference cases, and five Chromium suites (the original four plus a new real-model mixed-claim and paraphrase browser check at 320, 390 and 1280 px in both languages). The existing model geometry is unchanged. No physical-device or instructor validation was done.
+
+The new feedback makes no claim about unrelated clauses. Correct wording can still be missed, and a matched result can still overlook extra statements. Use the source-linked note, not the result, to judge meaning.
+
+---
+
 # December 23 acceptance and evaluation
 
 An external review reproduced a failure of the English A study fact and three specific false confirmations. We added regression checks and source-anchored sentence alternatives with conservative checks for endpoints and explicit counterclaims. The same model and numerical NLI thresholds are unchanged. The final answer-check implementation was frozen before the last set was opened (`server.py` SHA-256 `6f0bad7dfcf5a3f44cb8bd56ca20fe21465ddeebbc40fd8a83442e6103af44e8`). No tuning was done with the last 60-case set.

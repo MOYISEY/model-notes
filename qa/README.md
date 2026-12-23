@@ -32,3 +32,14 @@ python -B qa/review_http.py final-holdout-20261223.json final60-results.json 876
 ```
 
 The exact results and separate English/Russian counts are in [docs/testing.md](../docs/testing.md). The six displayed-fact regressions are in `test_review_regressions.py` and are enabled against the pinned model with `RUN_LOCAL_MODEL_TESTS=1`. For optional Blender validation, see [geometry sweep](../docs/model-provenance.md).
+
+## Late December 23: mixed-claim regressions
+
+`postbonus-targeted.json` (34 author-written cases: 12 correct, 10 mixed additional assertions, 8 wrong, 2 incomplete, 2 unsupported) was frozen before the initial correction, SHA-256 `5d9fa2c43fc0f65d9a37af3fce21bfeda2ad06c54ba769cb02d91d9cb0515e5a`. The results were opened during the correction; this is a diagnostic regression set.
+
+```sh
+python -B qa/review_http.py postbonus-targeted.json postbonus-results.json 8765
+python -B qa/review_http.py final-holdout-20261223.json final60-v5-results.json 8765
+```
+
+The old 60-case set is a diagnostic replay for the latest revision, not a new holdout. Keep the prior results alongside the new ones.

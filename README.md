@@ -43,15 +43,15 @@ The drawing and 3D model are simplified teaching illustrations, not to scale. Th
 
 We tested the local server, model integrity, bilingual navigation, 3D loading and failure recovery, and the real pinned MiniLM model over the HTTP endpoint. The latest revision fixes a concrete failure: the checker previously missed even its own English note about the major connector. All six displayed facts now match with the installed model.
 
-| Independent 60-answer evaluation | Published December 22 | Revised December 23 |
-| --- | ---: | ---: |
-| Valid explanations recognized | 9 / 24 | **16 / 24** |
-| Incorrect, incomplete or contradictory answers marked as matches | 4 / 30 | **3 / 30** |
-| Unrelated requests marked as matches | 0 / 6 | 0 / 6 |
+| 60 synthetic answers | Published Dec 22 | First Dec 23 revision (independent) | Latest regression replay |
+| --- | ---: | ---: | ---: |
+| Valid explanations recognized | 9 / 24 | 16 / 24 | 16 / 24 |
+| Incorrect, incomplete or contradictory answers marked as matches | 4 / 30 | 3 / 30 | 0 / 30 |
+| Unrelated requests marked as matches | 0 / 6 | 0 / 6 | 0 / 6 |
 
-The separate English and Russian totals are 9/12 and 7/12 respectively on the revised model; on A, 4/4 and 3/4 respectively. All three incorrect matches in the final set involve C, and eight valid answers were missed. None of the six unrelated requests received a match, but none received an explicit unsupported status either. The test set is synthetic and was authored independently of the implementation; no instructor marked the answers.
+English and Russian valid recognition remains 9/12 and 7/12. The three previously confirmed wrong or contradictory C answers are now partial or unconfirmed. This latest replay is **diagnostic**, because the earlier outcomes informed the correction. Eight valid answers are still missed, and none of the six unrelated requests receives an explicit unsupported status. No instructor marked these synthetic answers. A matched response identifies the main idea only; additional assertions are not verified.
 
-An earlier 72-answer set helped us revise the rules; the revised checker recognized 20/30 valid and falsely matched 0/30 non-target answers on it. That set is diagnostic, not independent evidence about the final version. Fixed development checks returned 41/43 and 11/12 expected outcomes without false confirmations; those also informed the work.
+A 34-case targeted regression suite checks the narrower risks found by the two external reviews. The latest version recognizes all 12 intended valid examples and does not fully match any of 20 mixed, wrong or incomplete examples; both out-of-scope requests are rejected. These are author-written regression cases, not a new blinded evaluation. The fixed earlier development checks returned 41/43 and 11/12 expected outcomes without false confirmations.
 
 **The checker is a revision aid, not a grader.** Compare your explanation with the cited teaching note. For a supported example on A, try “It joins the right and left sides of the framework.”
 

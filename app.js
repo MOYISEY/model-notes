@@ -19,10 +19,11 @@ const strings={
     reading:'Режим чтения откроет название и ответ без проверки.', noteError:'Не удалось загрузить заметки.',
     checking:'Проверяю смысл ответа…', changed:'Ответ изменился. Проверь его ещё раз.',
     sourceFact:'Источник заметки', sourceHint:'Источник подсказки', noteInRu:'Пока эта заметка доступна только на русском.',
+    uncheckedClaim:'Основная мысль распознана, но весь ответ не подтверждён. Сверь дополнительное утверждение с заметкой.',
     missing:{place:'Добавь, где находится выделенная деталь.', function:'Добавь, что делает выделенная деталь.'},
     result:{
-      matched:'По смыслу похоже: распознана основная роль детали. Сверь ответ с заметкой.',
-      partial:'Распознана часть смысла. Попробуй уточнить ответ.',
+      matched:'По смыслу похоже: распознана основная роль детали. Остальные утверждения не проверены; сверяй весь ответ с заметкой.',
+      partial:'Распознана часть смысла, но весь ответ не подтверждён. Сверь каждое утверждение с заметкой.',
       not_enough:'Пока не могу проверить ответ. Попробуй сформулировать иначе или сравни с заметкой.',
       unsupported:'Проверка касается только функции выделенного элемента.',
       unavailable:'Проверка ИИ сейчас недоступна. Можно открыть проверенную учебную заметку.',
@@ -39,10 +40,11 @@ const strings={
     reading:'Reading mode shows the part’s name and answer without checking yours.', noteError:'The study notes could not be loaded.',
     checking:'Checking the meaning of your answer…', changed:'Your answer changed. Check it again.',
     sourceFact:'Source for this note', sourceHint:'Source for this hint', noteInRu:'This note is currently available in Russian only.',
+    uncheckedClaim:'The key idea was recognized, but the full answer is unconfirmed. Compare the additional claim with the note.',
     missing:{place:'Add where the highlighted part sits.', function:'Add what the highlighted part does.'},
     result:{
-      matched:'Key idea recognized. Compare your answer with the note below.',
-      partial:'Part of the meaning was recognized. Try being more specific.',
+      matched:'Key idea recognized. Other claims are not verified. Compare the whole answer with the note.',
+      partial:'Some of the meaning was recognized, but the full answer is unconfirmed. Compare each claim with the note.',
       not_enough:'The checker could not confirm the meaning yet. Try another wording or compare with the study note.',
       unsupported:'The checker only covers the highlighted part.',
       unavailable:'Answer checking is unavailable. You can still open the study note.',
@@ -152,9 +154,9 @@ function renderFeedback(){
   const box=$('feedback'); box.replaceChildren();
   if(!feedback)return;
   if(feedback.message){box.textContent=copy()[feedback.message];return;}
-  const {status,missing}=feedback;
+  const {status,missing,uncheckedClaim}=feedback;
   const p=document.createElement('p');
-  p.textContent=copy().result[status];
+  p.textContent=uncheckedClaim?copy().uncheckedClaim:copy().result[status];
   if(status==='matched') p.className='match-status';
   box.append(p);
   if(!['matched','partial','not_enough'].includes(status))return;
@@ -162,9 +164,9 @@ function renderFeedback(){
   const {data,lang}=localized(note);
   const explanation=document.createElement('p');
   explanation.lang=lang; explanation.className='source-copy';
-  explanation.textContent=missing ? copy().missing[missing] : data[status==='matched'?'fact':'hint'];
+  explanation.textContent=missing ? copy().missing[missing] : data[status==='matched'||uncheckedClaim?'fact':'hint'];
   if(missing)explanation.lang=language;
-  box.append(explanation,sourceLink(note,copy()[status==='matched'?'sourceFact':'sourceHint']));
+  box.append(explanation,sourceLink(note,copy()[status==='matched'||uncheckedClaim?'sourceFact':'sourceHint']));
 }
 function renderNote(){
   const note=notes?.[active];
@@ -206,7 +208,8 @@ $('review').addEventListener('submit',async e=>{
     const status=valid?result.status:'unavailable';
     const missing=spot==='C' && ['partial','not_enough'].includes(status) &&
       Array.isArray(result.missing) && result.missing.length===1 && Object.hasOwn(copy().missing,result.missing[0]) ? result.missing[0] : null;
-    feedback={answer,status,missing};
+    const uncheckedClaim=status==='partial' && result.uncheckedClaim===true;
+    feedback={answer,status,missing,uncheckedClaim};
     if(status==='unavailable')delete reviews[spot];
     else reviews[spot]=feedback;
     if(status==='matched'){studied.add(spot);named.add(spot);}

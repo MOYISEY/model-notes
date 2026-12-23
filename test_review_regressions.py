@@ -21,6 +21,7 @@ COUNTERCLAIMS = (
     ("B", "Через него большая дуга соединяется с окклюзионной накладкой, но к самой накладке он отношения не имеет и с ней не связан."),
     ("C", "Она лежит на жевательной поверхности опорного зуба, поддерживает протез по вертикали и при этом никак не препятствует его движению вниз."),
     ("C", "It bears on the abutment tooth's occlusal surface to provide vertical support, while not supporting the denture vertically at all."),
+    ("C", "На опорном зубе на жевательной поверхности, но нужна только для связи деталей, а не для вертикальной опоры."),
 )
 
 PARAPHRASES = (
@@ -35,6 +36,17 @@ PARAPHRASES = (
     ("C", "This rest sits on top of the supporting tooth, on the surface used for chewing, to support the framework vertically."),
     ("B", "It links the occlusal rest back to the main bar"),
     ("C", "It rests on the occlusal surface of the tooth and provides vertical support."),
+    ("C", "its the rest that sits on the biting surface to stop the denture from sinking too deep into the gums"),
+)
+
+# The first proposition may be recognized, but extra assertions are not
+# endorsed as a whole. These examples are diagnostic, not independent data.
+MIXED = (
+    ("A", "The major conector is suposed to join the parts on both sides but i think it also holds the teeth in place directly."),
+    ("A", "Соединяет правую и левую половины каркаса, но ещё приклеивает зубы к металлу."),
+    ("B", "It joins the occlusal rest to the major connector, but also glues teeth to the denture."),
+    ("C", "occlusal rest sits on the biting surface to stop the denture from sinking, but its main job is to push the tooth out of the socket when you chew"),
+    ("C", "Лежит на жевательной поверхности зуба и обеспечивает вертикальную опору, но также выталкивает зуб из лунки."),
 )
 
 class Neutral:
@@ -53,6 +65,12 @@ class ReviewGuardRegressions(unittest.TestCase):
     def test_counterclaims_override_entailment(self):
         with patch.object(server, "MODEL", Overconfident()):
             for spot, answer in COUNTERCLAIMS:
+                with self.subTest(spot=spot,answer=answer):
+                    self.assertNotEqual(server.review(spot,answer)["status"],"matched")
+
+    def test_extra_claims_do_not_receive_full_confirmation(self):
+        with patch.object(server, "MODEL", Overconfident()):
+            for spot,answer in MIXED:
                 with self.subTest(spot=spot,answer=answer):
                     self.assertNotEqual(server.review(spot,answer)["status"],"matched")
 
@@ -79,6 +97,11 @@ class RealReviewRegressions(unittest.TestCase):
         for spot,answer in PARAPHRASES:
             with self.subTest(spot=spot,answer=answer):
                 self.assertEqual(server.review(spot,answer)["status"],"matched")
+
+    def test_extra_claims_on_real_model(self):
+        for spot,answer in MIXED:
+            with self.subTest(spot=spot,answer=answer):
+                self.assertNotEqual(server.review(spot,answer)["status"],"matched")
 
     def test_known_counterclaims(self):
         for spot,answer in COUNTERCLAIMS:

@@ -245,7 +245,8 @@ _C_RU_NO_SUPPORT = re.compile(
     r"\bвертикал\w*\s+опор\w*\s+(?:[а-яё-]+\s+){0,4}нет\b"
     r"|\bнет\s+(?:[а-яё-]+\s+){0,2}вертикал\w*\s+опор\w*\b"
     r"|\bвертикал\w*\s+опор\w*\s+(?:[а-яё-]+\s+){0,2}не\s+да[её]\w*\b"
-    r"|\bне\s+да[её]\w*\s+вертикал\w*\s+опор\w*\b", re.I)
+    r"|\bне\s+да[её]\w*\s+вертикал\w*\s+опор\w*\b"
+    r"|\bне\s+для\s+вертикал\w*\s+опор\w*\b", re.I)
 # The marked C is on an abutment tooth. Explicitly wrong substrates
 # (soft tissue or a replacement tooth in this model) are not valid.
 _C_RU_WRONG_SURFACE = re.compile(
@@ -269,7 +270,7 @@ _C_PLACE = re.compile(r"\b(?:жевател|окклюзион|верхушк|ж
 _C_TOOTH = re.compile(r"\bзуб\w*")
 _C_VERTICAL = re.compile(r"\bвертикал\w*|\bпо\s+высот\w*")
 _C_SUPPORT = re.compile(r"\b(?:опор|упор|поддерж|удерж|подпир|держ)\w*")
-_C_STOP_DROP = re.compile(r"\b(?:не\s+да[её]т|предотвраща\w*|препятству\w*)(?:\s+[а-яё-]+){0,4}?\s*(?:проседа\w*|опуска\w*|провалива\w*|оседа\w*|погруж\w*)\b")
+_C_STOP_DROP = re.compile(r"\b(?:не\s+да[её]т|не\s+позволя\w*|предотвраща\w*|препятству\w*)(?:\s+[а-яё-]+){0,4}?\s*(?:проседа\w*|опуска\w*|провалива\w*|оседа\w*|погруж\w*)\b")
 _C_DENIAL = re.compile(r"\bне\s+(?:обеспечива\w*|поддержива\w*|удержива\w*|леж\w*|опира\w*|располага\w*|контактиру\w*|каса\w*)\b")
 
 def c_match(answer, full):
@@ -301,15 +302,53 @@ _EN_C_DENIAL = re.compile(r"\b(?:not|never|doesn't|isn't)\b.{0,29}\b(?:vertical 
 _EN_B_DENIAL = re.compile(r"\b(?:not|never|doesn't|isn't)\b.{0,38}\b(?:major connector|main (?:bar|connector|arch))\b|\b(?:not|never|doesn't)\b.{0,18}\b(?:the |a |an )?(?:occlusal )?rest\b(?!\s+itself)|\b(?:two|2) (?:occlusal )?rests?\b.{0,25}\b(?:together|each other)\b")
 _NO_CYRILLIC = re.compile(r"[\u0400-\u052f]")
 
+# A recognized proposition is not evidence for an unrelated assertion.
+# After a clause already covers this exercise's required concepts, an
+# additional sentence or contrast is not automatically validated. This is
+# deliberately a partial result, not a verdict that the added claim is false.
+_EXTRA_BOUNDARY = re.compile(
+    r"[;.!?]+|\b(?:but|however|yet|whereas|although|and\s+also|но|однако|зато|хотя|а\s+также|и\s+ещ[её]|и\s+при\s+этом)\b", re.I
+)
+_C_EN_HORIZONTAL = re.compile(r"\b(?:horizontal|lateral|sideways)\s+(?:support|stability)\b", re.I)
+_C_RU_HORIZONTAL = re.compile(r"\b(?:горизонтальн\w*|боков\w*)\s+опор\w*\b", re.I)
+_B_EN_BASE = re.compile(r"\b(?:denture\s+base|saddle)\b", re.I)
+_B_RU_BASE = re.compile(r"\b(?:базис\w*|седл\w*)\b", re.I)
+
+def covers_target_terms(spot, text, english):
+    if spot == "A":
+        return a_evidence(text, english)
+    if spot == "B":
+        if english:
+            return bool(_EN_B_REST.search(text.lower()) and _EN_B_MAIN.search(text.lower()) and _EN_B_LINK.search(text.lower()))
+        return b_has_joint_context(text)
+    if english:
+        a=text.lower()
+        return bool(_EN_C_PLACE.search(a) and _EN_C_SUPPORT.search(a))
+    a=text.lower()
+    return bool(_C_PLACE.search(a) and ((_C_VERTICAL.search(a) and _C_SUPPORT.search(a)) or _C_STOP_DROP.search(a)))
+
+def additional_unchecked_claim(spot, answer, english=False):
+    # Do not split the ordinary conjunction connecting A's two sides, B's
+    # endpoints or C's placement and support. A complete restatement of
+    # the same target is permitted; a further claim receives a cautious
+    # partial response. Retain the stronger explicit counterclaim vetoes.
+    for boundary in _EXTRA_BOUNDARY.finditer(answer):
+        head=answer[:boundary.start()].strip()
+        tail=answer[boundary.end():].strip()
+        if len(re.findall(r"\b[\w]+\b", tail)) >= 3 and covers_target_terms(spot, head, english):
+            if not covers_target_terms(spot, tail, english):
+                return True
+    return False
+
 def _review_en(spot, answer, note):
     lesson = note["en"]
     a = answer.lower().replace("’", "'")
     base = {"noteId": note["id"]}
     if spot == "A" and (link_denial_a(answer,english=True) or a_counterclaim(answer,True)):
         return {**base, "status":"not_enough"}
-    if spot == "B" and (_EN_B_DENIAL.search(a) or link_denial_b_en(a) or _B_WRONG_IDENTITY_EN.search(a) or not _EN_B_REST.search(a)):
+    if spot == "B" and (_EN_B_DENIAL.search(a) or link_denial_b_en(a) or _B_WRONG_IDENTITY_EN.search(a) or not _EN_B_REST.search(a) or (_B_EN_BASE.search(a) and not _EN_B_MAIN.search(a))):
         return {**base, "status":"not_enough"}
-    if spot == "C" and (_EN_C_DENIAL.search(a) or _C_EN_WRONG_SURFACE.search(a) or _C_EN_EXCLUDED_TOOTH.search(a) or tissue_counterclaim(a,True) or _C_EN_FUNCTION_DENIAL.search(a)):
+    if spot == "C" and (_EN_C_DENIAL.search(a) or _C_EN_WRONG_SURFACE.search(a) or _C_EN_EXCLUDED_TOOTH.search(a) or tissue_counterclaim(a,True) or _C_EN_FUNCTION_DENIAL.search(a) or (_C_EN_HORIZONTAL.search(a) and not _EN_C_SUPPORT.search(a))):
         return {**base, "status":"not_enough"}
     other = any(_strong(MODEL.score(answer, h)) for h in lesson["other"])
     if other:
@@ -337,6 +376,8 @@ def _review_en(spot, answer, note):
                 "It rests on the occlusal surface of the tooth.",
                 "It sits on the chewing surface.",
                 "It touches the biting surface of a tooth.",
+                "It sits on the biting surface.",
+                "It lies on the occlusal surface.",
                 "It is placed on the tooth’s chewing surface.",
                 "The support is on the occlusal surface of a supporting tooth.",
             ))
@@ -351,6 +392,8 @@ def _review_en(spot, answer, note):
             ))
         )
     if full:
+        if additional_unchecked_claim(spot, answer, True):
+            return {**base, "status":"partial", "uncheckedClaim":True}
         return {**base, "status":"matched"}
     return {**base, "status":"partial" if _strong(MODEL.score(answer, lesson["core"])) else "not_enough"}
 
@@ -366,9 +409,9 @@ def review(spot, answer):
         except Exception:
             return {"status":"unavailable", "noteId":None}
     if ((spot == "A" and (_A_RU_NO_LINK.search(answer) or link_denial_a(answer) or a_counterclaim(answer)))
-            or (spot == "B" and (contradicts_b(answer) or _B_RU_NO_REST_LINK.search(answer) or link_denial_b_ru(answer) or _B_WRONG_IDENTITY_RU.search(answer)))
+            or (spot == "B" and (contradicts_b(answer) or _B_RU_NO_REST_LINK.search(answer) or link_denial_b_ru(answer) or _B_WRONG_IDENTITY_RU.search(answer) or (_B_RU_BASE.search(answer) and not _B_RU_BAR.search(answer))))
             or (spot == "C" and (_C_DENIAL.search(answer.lower()) or _C_RU_NO_SUPPORT.search(answer)
-                                or _C_RU_WRONG_SURFACE.search(answer) or _C_RU_EXCLUDED_TOOTH.search(answer) or tissue_counterclaim(answer) or _C_RU_DOWN_DENIAL.search(answer)))):
+                                or _C_RU_WRONG_SURFACE.search(answer) or _C_RU_EXCLUDED_TOOTH.search(answer) or tissue_counterclaim(answer) or _C_RU_DOWN_DENIAL.search(answer) or (_C_RU_HORIZONTAL.search(answer) and not covers_target_terms("C",answer,False))))):
         return {"status":"not_enough", "noteId":note["id"]}
     try:
         full = source_entails(answer,note)
@@ -385,6 +428,8 @@ def review(spot, answer):
         if full and not joint_context:
             return {"status":"not_enough", "noteId":note["id"]}
         status = "matched" if full and not other and b_anchor and joint_context else "partial" if core and not other and b_anchor else "not_enough"
+        if status == "matched" and additional_unchecked_claim(spot, answer):
+            return {"status":"partial", "noteId":note["id"], "uncheckedClaim":True}
     except Exception:
         return {"status":"unavailable", "noteId":None}
     return {"status":status, "noteId":note["id"]}
