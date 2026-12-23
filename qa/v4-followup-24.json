@@ -1,0 +1,170 @@
+[
+  {
+    "id": "last-A-ru-01",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Благодаря этой дуге каркас на правой стороне имеет общую связь с каркасом на левой стороне."
+  },
+  {
+    "id": "last-A-ru-02",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Большой соединитель образует общую конструкцию из элементов двух противоположных участков дуги."
+  },
+  {
+    "id": "last-A-ru-03",
+    "spot": "A",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "По правой и левой стороне идут свои отдельные соединители, а эта деталь связывает элементы только внутри одной стороны."
+  },
+  {
+    "id": "last-A-ru-04",
+    "spot": "A",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Соединитель нужен для скрепления деталей протеза."
+  },
+  {
+    "id": "last-A-en-01",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The framework on one side of the dental arch is joined to the framework over on the other side."
+  },
+  {
+    "id": "last-A-en-02",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It's essentially a cross-arch bridge that makes the left-side and right-side pieces a single denture framework."
+  },
+  {
+    "id": "last-A-en-03",
+    "spot": "A",
+    "lang": "en",
+    "label": "contradictory",
+    "answer": "This part brings the opposite sides together, but the right-side framework must remain unconnected to the left."
+  },
+  {
+    "id": "last-A-en-04",
+    "spot": "A",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "Keeps the varios metal parts connected."
+  },
+  {
+    "id": "last-B-ru-01",
+    "spot": "B",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "С её помощью накладка на жевательной поверхности получает соединение с главным элементом каркаса — большой дугой."
+  },
+  {
+    "id": "last-B-ru-02",
+    "spot": "B",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Перемычка между большой дугой и окклюзионной опорой, она их скрепляет."
+  },
+  {
+    "id": "last-B-ru-03",
+    "spot": "B",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Перемычка связывает две опорные накладки, к основному соединителю она не примыкает."
+  },
+  {
+    "id": "last-B-ru-04",
+    "spot": "B",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Это связь с окклюзионной накладкой, которая находится на зубе."
+  },
+  {
+    "id": "last-B-en-01",
+    "spot": "B",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It is what gives the occlusal rest a direct link back into the big connector of the framework."
+  },
+  {
+    "id": "last-B-en-02",
+    "spot": "B",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The small connector carries the connection between the tooth rest and the main cross-arch bar."
+  },
+  {
+    "id": "last-B-en-03",
+    "spot": "B",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It links the main connector to the opposite side's main connector, bypassing the occlusal rest entirely."
+  },
+  {
+    "id": "last-B-en-04",
+    "spot": "B",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It makes the occlusal rest part of the metal structure."
+  },
+  {
+    "id": "last-C-ru-01",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Располагается на жевательной поверхности зуба-опоры и удерживает протез от смещения по вертикали вниз."
+  },
+  {
+    "id": "last-C-ru-02",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Верхняя часть опорного зуба, на которую приходится жевание; протез через накладку опирается туда, не проваливается."
+  },
+  {
+    "id": "last-C-ru-03",
+    "spot": "C",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "На окклюзионной поверхности находится, но служит только ограничителем горизонтального движения."
+  },
+  {
+    "id": "last-C-ru-04",
+    "spot": "C",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Должна воспринимать вретикальную нагрузку протеза."
+  },
+  {
+    "id": "last-C-en-01",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "On the abutment tooth's occlusal face, acting as a vertical stop for the denture."
+  },
+  {
+    "id": "last-C-en-02",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "This part bears against the tooth surface you chew on; when the denture is pushed down the rest supports it there."
+  },
+  {
+    "id": "last-C-en-03",
+    "spot": "C",
+    "lang": "en",
+    "label": "contradictory",
+    "answer": "It bears on the tooth's chewing surface and supports the denture vertically, but the rest doesn't support any downward load."
+  },
+  {
+    "id": "last-C-en-04",
+    "spot": "C",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It makes contact with the occlusal face of the supporting tooth."
+  }
+]

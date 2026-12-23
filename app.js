@@ -33,7 +33,7 @@ const strings={
     disclaimer:'Учебное упражнение по терминологии. Не руководство по лечению или изготовлению протезов.',
     open:'Открыть учебную заметку без проверки', preview:'Показать ответ в режиме чтения', close:'Скрыть учебную заметку',
     demoTitle:'Пример проверки без загрузки модели',
-    demoDescription:'Записанные результаты реальных проверок этой версии MiniLM. Это пример, а не запуск ИИ и не оценка твоего ответа.',
+    demoDescription:'Записанные результаты реальных проверок этой версии. Это пример, а не запуск ИИ и не оценка твоего ответа.',
     evidenceTitle:'С чем сравнивался ответ',
     evidenceDescription:'Критерий задан учебной заметкой. Модель проверяет сходство смысла, но не подтверждает все отдельные утверждения.',
     sessionTitle:'Итог тренировки',
@@ -75,7 +75,7 @@ const strings={
     disclaimer:'A terminology exercise, not a guide to treatment or denture fabrication.',
     open:'Open the study note without checking', preview:'Show the answer in reading mode', close:'Hide study note',
     demoTitle:'See an example without loading the model',
-    demoDescription:'Recorded results from real checks with this MiniLM version. These examples are not live inference or an assessment of your answer.',
+    demoDescription:'Recorded results from real checks with this version. These examples are not live inference or an assessment of your answer.',
     evidenceTitle:'What the answer was compared with',
     evidenceDescription:'The study note provides the comparison criterion. The model checks similarity of meaning; it cannot verify every individual claim.',
     sessionTitle:'Practice review',
@@ -317,7 +317,7 @@ $('review').addEventListener('submit',async e=>{
   try{
     await readNotes();
     if(id!==request)return;
-    const result=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({spot,answer}),signal:AbortSignal.timeout(5000)})
+    const result=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({spot,answer}),signal:AbortSignal.timeout(20000)})
       .then(r=>{if(!r.ok)throw Error();return r.json();});
     if(id!==request)return;
     const valid=Object.hasOwn(copy().result,result?.status) && (['unavailable','unsupported'].includes(result.status)?result.noteId===null:result.noteId===initial[spot]);

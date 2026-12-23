@@ -5,7 +5,8 @@ from pathlib import Path
 import re
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from fetch_model import ASSETS, intact
+from fetch_model import ASSETS, EMBED_ASSETS, intact
+from threading import Lock
 
 ROOT = Path(__file__).resolve().parent
 FILES = {
@@ -44,19 +45,48 @@ class LocalModel:
         self.tokenizer.enable_truncation(max_length=120)
         cfg = json.loads((folder / "config.json").read_text(encoding="utf8"))
         self.names = [cfg["id2label"][str(i)].lower() for i in range(3)]
+        self.pad = cfg.get("pad_token_id",0)
+        self._embed_lock = Lock()
+        self._embed_session = None
         if set(self.names) != {"neutral", "contradiction", "entailment"}:
             raise ValueError("unexpected labels")
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 2
         self.session = ort.InferenceSession(str(folder / "model.onnx"), opts, providers=["CPUExecutionProvider"])
-    def score(self, answer, hypothesis):
+    def score_many(self,pairs):
         import numpy as np
-        e = self.tokenizer.encode(answer, hypothesis)
-        fields = {"input_ids":e.ids,"attention_mask":e.attention_mask,"token_type_ids":e.type_ids}
-        data = {i.name:np.array([fields[i.name]],dtype=np.int64) for i in self.session.get_inputs()}
-        logits = self.session.run(None,data)[0][0]
-        exp = np.exp(logits - logits.max())
-        return dict(zip(self.names, (exp / exp.sum()).tolist()))
+        encoded=self.tokenizer.encode_batch(list(pairs))
+        length=max(len(e.ids) for e in encoded)
+        def block(attr,value):
+            return np.array([getattr(e,attr)+[value]*(length-len(e.ids)) for e in encoded],dtype=np.int64)
+        fields={"input_ids":block("ids",self.pad),"attention_mask":block("attention_mask",0),"token_type_ids":block("type_ids",0)}
+        logits=self.session.run(None,{x.name:fields[x.name] for x in self.session.get_inputs()})[0]
+        exp=np.exp(logits-logits.max(axis=1,keepdims=True));probs=exp/exp.sum(axis=1,keepdims=True)
+        return [dict(zip(self.names,map(float,row))) for row in probs]
+    def score(self,answer,hypothesis):
+        return self.score_many([(answer,hypothesis)])[0]
+    def embedding(self,answer):
+        import numpy as np
+        import onnxruntime as ort
+        from tokenizers import Tokenizer
+        if self._embed_session is None:
+            with self._embed_lock:
+                if self._embed_session is None:
+                    folder=Path(os.getenv("EMBEDDING_DIR",ROOT/".local"/"e5-v4"))
+                    if any(not intact(folder/name,size,sha) for name,(size,sha) in EMBED_ASSETS.items()):
+                        raise ValueError("embedding assets are missing or corrupt")
+                    tokenizer=Tokenizer.from_file(str(folder/"tokenizer.json"))
+                    tokenizer.enable_truncation(max_length=120)
+                    opts=ort.SessionOptions();opts.intra_op_num_threads=2
+                    session=ort.InferenceSession(str(folder/"model.onnx"),opts,providers=["CPUExecutionProvider"])
+                    self._embed_tokenizer=tokenizer
+                    self._embed_session=session
+        e=self._embed_tokenizer.encode("query: "+answer)
+        fields={"input_ids":np.array([e.ids],np.int64),"attention_mask":np.array([e.attention_mask],np.int64),"token_type_ids":np.array([e.type_ids],np.int64)}
+        out=self._embed_session.run(None,{k.name:fields[k.name] for k in self._embed_session.get_inputs()})[0][0]
+        z=(out*fields["attention_mask"][0,:,None]).sum(0)/fields["attention_mask"].sum()
+        return (z/np.linalg.norm(z)).tolist()
+
 
 def configure():
     global MODEL, MODEL_ERROR
@@ -64,7 +94,7 @@ def configure():
     # overrides, rather than silently evaluating with another checkpoint.
     MODEL = None
     MODEL_ERROR = ""
-    path = Path(os.getenv("MODEL_DIR", ROOT / ".local" / "model"))
+    path = Path(os.getenv("MODEL_DIR", ROOT / ".local" / "nli-v4"))
     try:
         missing = [name for name in ASSETS if not (path / name).is_file()]
         if missing:
@@ -575,7 +605,7 @@ def _recover_paraphrase(spot, answer, english, note):
                 return True
     return False
 
-def review(spot, answer):
+def _review_v3(spot, answer):
     result=_review_original(spot,answer)
     if result["status"] not in ("partial","not_enough") or result.get("uncheckedClaim"):
         return result
@@ -593,6 +623,133 @@ def review(spot, answer):
         code={"A":("a_sides","a_link"),"B":("b_main","b_rest"),"C":("c_support","c_place")}[spot][0 if first else 1]
         return {**result,"feedbackCode":code}
     return {**result,"feedbackCode":"compare_criterion"}
+
+import math
+V4_PARAMS=json.loads((ROOT / "rubric-v4.json").read_text(encoding="utf-8"))
+FULL = {'A': {'ru': ['Соединяет обе стороны каркаса протеза.', 'Объединяет части протеза на противоположных сторонах зубной дуги.', 'Соединяет правую и левую половины каркаса в одно целое.'], 'en': ['It connects both sides of the denture framework.', 'It joins components across opposite sides of the arch.', 'It joins the left and right halves of the framework into one unit.']}, 'B': {'ru': ['Соединяет окклюзионную накладку с большим соединителем.', 'Это связующее звено между опорной накладкой зуба и основной дугой.', 'Перемычка ведёт от окклюзионной накладки к главному соединителю.'], 'en': ['It connects the occlusal rest to the major connector.', 'It is the connecting link between the tooth rest and the main bar.', 'The small connector joins the rest and the major connector.']}, 'C': {'ru': ['Находится на жевательной поверхности зуба и обеспечивает вертикальную опору протеза.', 'Опирается на жевательную поверхность опорного зуба и препятствует проседанию протеза.'], 'en': ['It rests on the chewing surface of a tooth and provides vertical support to the denture.', 'It bears on the biting surface of an abutment and prevents downward displacement of the denture.']}}
+PART = {'A': {'ru': [['Соединяет детали каркаса.'], ['Объединяет части на обеих сторонах зубной дуги.']], 'en': [['It connects parts of the framework.'], ['It joins parts on both sides of the arch.']]}, 'B': {'ru': [['Этот элемент соединён с окклюзионной накладкой.', 'Связан с опорой на зубе.'], ['Этот элемент соединён с большим соединителем.', 'Связан с основной дугой каркаса.']], 'en': [['This piece connects to the occlusal rest.', 'It links to the rest on the tooth.'], ['This piece connects to the major connector.', 'It links to the main bar.']]}, 'C': {'ru': [['Она лежит на жевательной поверхности зуба.', 'Опирается на поверхность зуба, которой жуют.'], ['Обеспечивает вертикальную опору протеза.', 'Предотвращает смещение протеза вниз.']], 'en': [['It lies on the chewing surface of a tooth.', 'It bears on the biting surface of a supporting tooth.'], ['It provides vertical support to the denture.', 'It prevents the denture from sinking downward.']]}}
+NEG = {'A': {'ru': ['Соединяет детали только на одной стороне.', 'Разделяет правую и левую стороны каркаса.', 'Соединяет накладку с основной дугой.'], 'en': ['It connects parts on only one side.', 'It separates the right and left sides of the framework.', 'It connects the rest to the major connector.']}, 'B': {'ru': ['Связывает накладку с базисом протеза вместо большой дуги.', 'Соединяет две накладки друг с другом.', 'Это большой соединитель.', 'Малый соединитель не связывает накладку с основной дугой.'], 'en': ['It connects the rest to the denture base instead of the main bar.', 'It joins two rests together.', 'It is the major connector.', 'It does not connect the rest with the main bar.']}, 'C': {'ru': ['Накладка опирается на десну, а не на зуб.', 'Обеспечивает только горизонтальную опору.', 'Не обеспечивает вертикальную опору протеза.'], 'en': ['It rests on the gums rather than on a tooth.', 'It provides only horizontal support.', 'It does not provide vertical support.']}}
+def veto(r):
+ s=r['spot'];a=r['answer'];en=not _NO_CYRILLIC.search(a);low=a.lower()
+ if _OUT_OF_SCOPE.search(a) or additional_unchecked_claim(s,a,en):return True
+ if s=='A':
+  return a_counterclaim(a,en) or link_denial_a(a,en) or (not en and _A_RU_NO_LINK.search(a))
+ if s=='B':
+  if en:return bool(_EN_B_DENIAL.search(low) or link_denial_b_en(low) or _B_WRONG_IDENTITY_EN.search(low) or (_B_EN_BASE.search(low) and not _EN_B_MAIN.search(low)))
+  return bool(contradicts_b(a) or _B_RU_NO_REST_LINK.search(a) or link_denial_b_ru(a) or _B_WRONG_IDENTITY_RU.search(a) or (_B_RU_BASE.search(a) and not _B_RU_BAR.search(a)))
+ if en:return bool(_EN_C_DENIAL.search(low) or _C_EN_WRONG_SURFACE.search(low) or _C_EN_EXCLUDED_TOOTH.search(low) or tissue_counterclaim(low,True) or _C_EN_FUNCTION_DENIAL.search(low))
+ return bool(_C_DENIAL.search(low) or _C_RU_NO_SUPPORT.search(low) or _C_RU_WRONG_SURFACE.search(low) or _C_RU_EXCLUDED_TOOTH.search(low) or tissue_counterclaim(low) or _C_RU_DOWN_DENIAL.search(low))
+def mixed(r):
+ # A learner may distinguish B from the rest itself before stating the
+ # intended connection. Only exempt a narrow, complete identity correction.
+ a=r["answer"].lower()
+ if r["spot"]=="B":
+  match=re.match(r"^(?:it(?:'s| is)|this (?:part|piece|element) is)\s+not\s+(?:the\s+)?(?:occlusal\s+)?rest\s+itself\s+but\s+(.+)$",a)
+  if match:
+   tail=match.group(1)
+   if _EN_B_REST.search(tail) and _EN_B_MAIN.search(tail) and _EN_B_LINK.search(tail) and not re.search(r"\b(?:not|never|no|cannot|but|although|though|however)\b|[;.!?].+\w",tail):return False
+ return bool(re.search(r"\b(?:but|however|although|though|whereas|yet|actually|nevertheless|nonetheless|except that|and also|но|однако|хотя|зато|а также|и ещё|и при этом)\b",r['answer'],re.I))
+def decide(r,p):
+ full,part,neg,rev,cont=p
+ f=r['features']
+ if r.get('veto',False) or r.get('mixed',False):return False
+ return f['full']>=full and min(f['part1'],f['part2'])>=part and f['bad']<neg and f['reverse']>=rev and f['full_c']<=cont
+def hard_veto(r):
+ if bool(veto(r)) or mixed(r):return True
+ a=r['answer'].lower()
+ if r['spot']=='A':
+  # An expressly one-sided connection does not satisfy the across-arch role.
+  if re.search(r"\b(?:only|solely|exclusively|just)\b.{0,65}\b(?:on|within|of|in)\s+(?:the\s+)?(?:left|right|one|same)(?:\s+(?:side|half|portion))?\b|\b(?:left|right|same|one)\s+(?:side|half)\s+(?:only|exclusively)\b",a):return True
+  if re.search(r"\b(?:только|исключительно|лишь)\b.{0,50}\b(?:одн\w*|лев\w*|прав\w*)\s+(?:сторон\w*|половин\w*)\b",a):return True
+ if r['spot']=='C':
+  # A horizontal-restraint statement is not the required vertical support.
+  if re.search(r"\b(?:боков\w*|горизонтальн\w*)\s+(?:смещ\w*|движ\w*|стабил\w*|опор\w*)\b",a) and not ((_C_VERTICAL.search(a) and _C_SUPPORT.search(a)) or _C_STOP_DROP.search(a)):return True
+  if re.search(r"\b(?:horizontal|sideways|lateral)\s+(?:movement|displacement|stability|support)\b",a) and not _EN_C_SUPPORT.search(a):return True
+ if r['spot']=='B':
+  # A's cross-arch function alone is not B's link to a tooth rest.
+  english=not _NO_CYRILLIC.search(a)
+  if not concept_signals("B",a,english)[0] and (_EN_BOTH_SIDES if english else _RU_BOTH_SIDES).search(a):return True
+  # B cannot bypass the required endpoint. A positive assertion that it
+  # bypasses or omits the rest is a contradiction of this exercise.
+  if re.search(r"\b(?:bypass\w*|omit\w*|skip\w*|exclude\w*)\b.{0,45}\b(?:occlusal\s+)?rests?\b|\bв\s+обход\s+(?:окклюзионн\w*\s+)?наклад\w*\b",a):return True
+  # Reject a competing joining endpoint, even if the main connector is
+  # mentioned elsewhere in the answer.
+  if re.search(r"\b(?:с|со|к)\s+(?:базис\w*|седл\w*)\b|\b(?:to|with)\s+(?:the\s+)?(?:denture\s+base|saddle)\b",a):return True
+  # A positive assertion of separation is incompatible with the joining role.
+  # Preserve a clear denial of separation (e.g. "does not separate").
+  pattern=r'\b(?:изолир\w*|разъедин\w*|отделя\w*|разобщ\w*|separat\w*|isolat\w*|disconnect\w*|detach\w*)\b'
+  for m in re.finditer(pattern,a):
+   if not re.search(r"\b(?:не|not|never|doesn't|cannot)\s+(?:\w+\s+){0,2}$",a[:m.start()]):return True
+ return False
+def e5_ok(r,margin,p):
+ f=r['features']
+ x,full,c,bad,part=p
+ return not hard_veto(r) and margin>=x and f['full']>=full and f['full_c']<=c and f['bad']<bad and min(f['part1'],f['part2'])>=part
+def unfinished_link(row):
+ return row['spot']=='B' and bool(re.search(r"\b(?:с|со|к)\s+(?:большим|основным|главным|большому|основному|главному)\s*[.!?]*$|\b(?:to|with)\s+(?:the\s+)?(?:main|major|large|big)\s*[.!?]*$",row['answer'],re.I))
+def supportive_context_c(row):
+ if row['spot']!='C' or _NO_CYRILLIC.search(row['answer']):return False
+ a=row['answer'].lower();f=row['features']
+ return bool(re.search(r"\b(?:rest\w*|sit\w*|bear\w*)\s+on\s+(?:the\s+)?(?:biting|chewing|occlusal)\s+(?:surface|face|area)\b",a)
+             and re.search(r"\b(?:stop\w*|prevent\w*|keep\w*)\b.{0,60}\b(?:sink\w*|dropp\w*|settling)\b",a)
+             and min(f['part1'],f['part2'])>=.40 and f['full']>=.20 and f['full_c']<=.05 and f['bad']<.50)
+def pairs(row):
+ a=row['answer'];s=row['spot'];l='ru' if _NO_CYRILLIC.search(a) else 'en'
+ note=NOTES[s] if l=='ru' else NOTES[s]['en'];full=list(dict.fromkeys([note['fact'],note['criterion']]+FULL[s][l]))
+ return [[(a,h) for h in full],[(a,h) for h in PART[s][l][0]],[(a,h) for h in PART[s][l][1]],[(a,h) for h in NEG[s][l]],[(h,a) for h in full]]
+
+def v4_features(row):
+    groups=pairs(row)
+    cache={}
+    results=[]
+    for group in groups:
+        todo=list(dict.fromkeys(p for p in group if p not in cache))
+        if todo:
+            for p,score in zip(todo,MODEL.score_many(todo) if hasattr(MODEL,"score_many") else [MODEL.score(a,h) for a,h in todo]):
+                cache[p]=score
+        results.append([cache[p] for p in group])
+    r=results
+    return {"full":max(x["entailment"] for x in r[0]),"full_c":min(x["contradiction"] for x in r[0]),
+            "part1":max(x["entailment"] for x in r[1]),"part2":max(x["entailment"] for x in r[2]),
+            "bad":max(x["entailment"] for x in r[3]),"reverse":max(x["entailment"] for x in r[4]),
+            "reverse_c":min(x["contradiction"] for x in r[4])}
+
+def _review_v4(spot,answer,initial):
+    if initial["status"] in ("unsupported","unavailable"):
+        return initial
+    row={"spot":spot,"answer":answer}
+    if unfinished_link(row):
+        return {"status":"not_enough","noteId":NOTES[spot]["id"],"feedbackCode":"b_main"}
+    if hard_veto(row):
+        if initial["status"]=="matched":
+            return {"status":"not_enough","noteId":NOTES[spot]["id"],"feedbackCode":"compare_criterion"}
+        return initial
+    if initial["status"]=="matched" or initial.get("uncheckedClaim"):
+        return initial
+    row.update(features=v4_features(row),veto=False,mixed=False)
+    if decide(row,V4_PARAMS["thresholds"][spot]):
+        return {"status":"matched","noteId":NOTES[spot]["id"]}
+    context=supportive_context_c(row)
+    if initial.get("feedbackCode")=="a_sides" and initial["status"]=="not_enough" and row["features"]["part1"]>=.65:
+        initial=dict(initial,status="partial")
+    if not context and not e5_ok(row,float("inf"),V4_PARAMS["e5_fallback"]):
+        return initial
+    emb=MODEL.embedding(answer)
+    p=V4_PARAMS["e5_parameters"][spot]
+    z=p["weights"][0]+sum(w*(v-m)*20 for v,m,w in zip(emb,p["mean"],p["weights"][1:]))
+    probability=1/(1+math.exp(-max(-35,min(35,z))))
+    if e5_ok(row,probability-p["threshold"],V4_PARAMS["e5_fallback"]) or (context and probability-p["threshold"]>=.07):
+        return {"status":"matched","noteId":NOTES[spot]["id"]}
+    return initial
+
+def review(spot,answer):
+    initial=_review_v3(spot,answer)
+    try:
+        return _review_v4(spot,answer,initial)
+    except Exception:
+        if initial["status"]=="matched" and hard_veto({"spot":spot,"answer":answer}):
+            return {"status":"not_enough","noteId":NOTES[spot]["id"],"feedbackCode":"compare_criterion"}
+        return initial
 
 class Handler(BaseHTTPRequestHandler):
     timeout = 10

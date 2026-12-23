@@ -22,7 +22,7 @@ def main():
     import server
     local_model = None
     if cfg.with_model:
-        local_model = Path(os.environ.get("MODEL_DIR", ROOT / ".local" / "model")).resolve()
+        local_model = Path(os.environ.get("MODEL_DIR", ROOT / ".local" / "nli-v4")).resolve()
         missing = [f for f in ("config.json", "tokenizer.json", "model.onnx") if not (local_model / f).is_file()]
         if missing:
             raise RuntimeError("нет локальных файлов модели: " + ", ".join(missing))

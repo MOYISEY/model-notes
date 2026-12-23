@@ -28,3 +28,5 @@ The project's teaching mesh is `model-notes-framework.glb` (Blender glTF exporte
 The prepared English demo uses synthesized narration from [Piper's en_US-ljspeech-medium voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD). Its model card identifies the training recordings as the [public-domain LJ Speech Dataset](https://keithito.com/LJ-Speech-Dataset/). No voice model or synthesis engine is distributed with the application.
 
 This attribution list describes third-party materials only; it does not grant a license for the project's own code or assets.
+
+Experimental v4 also uses [mDeBERTa 2mil7](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7) (MIT), ONNX revision `b5113eb38ab63efdd7f280f8c144ea8b13f978ce`, and [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT) with [Xenova ONNX conversion](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78). No model weights are redistributed.

@@ -5,16 +5,12 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
 
-BASE = (
-    "https://huggingface.co/MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli/"
-    "resolve/0a71e92a985b6e1ad1828cf67ce9c459639c1dca/onnx/"
-)
-DEST = Path(__file__).resolve().parent / ".local" / "model"
-ASSETS = {
-    "config.json": (921, "e08b628c4d46c8601dda34ddb40a7857e5961870b80482382d420db6dfb6e00e"),
-    "tokenizer.json": (17082854, "b2116c05e7305eea30394284760789681c5b3440dd4cd9a8c77539da68f9e8a6"),
-    "model.onnx": (428127016, "79f8cda2b1230585a95ea0514a6f1bd21c5c986ba0529bb3261213a3e195fa6e"),
-}
+BASE = "https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7/resolve/b5113eb38ab63efdd7f280f8c144ea8b13f978ce/"
+EMBED_BASE = "https://huggingface.co/Xenova/multilingual-e5-small/resolve/761b726dd34fb83930e26aab4e9ac3899aa1fa78/"
+DEST = Path(__file__).resolve().parent / ".local" / "nli-v4"
+EMBED_DEST = Path(__file__).resolve().parent / ".local" / "e5-v4"
+ASSETS = {'config.json': (1093, 'bc7b85f164a17c1b007d87fb99d3676f4a4d2e6511d2288dd3f5334dc0f34e6b'), 'tokenizer.json': (16316151, 'e23095eb61ba944c7be3a5d3e8ec19e37ce7ced0daa03550bde03e83c21b3f8a'), 'model.onnx': (338679133, '18307c3bcb5d896a624c077af061b259d341829f3d13c8b3d49a044e28d4fe6a')}
+EMBED_ASSETS = {'config.json': (658, 'cb99455288675345e1a4f411438d5d0adbba5fbd3a67ea4fb03c015433b996c1'), 'tokenizer.json': (17082730, '0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39'), 'model.onnx': (118308185, 'f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193')}
 CHUNK = 1024 * 1024
 
 
@@ -46,7 +42,7 @@ def copy_checked(response, output, size, digest):
         raise ValueError("download failed the pinned SHA-256 check")
 
 
-def fetch(dest, name, size, digest, open_url=urlopen):
+def fetch(dest, name, size, digest, open_url=urlopen, base=BASE):
     final = dest / name
     if intact(final, size, digest):
         return "already verified"
@@ -56,7 +52,7 @@ def fetch(dest, name, size, digest, open_url=urlopen):
         try:
             with NamedTemporaryFile(dir=dest, prefix=f".{name}.", suffix=".part", delete=False) as out:
                 tmp = Path(out.name)
-                with open_url(BASE + name, timeout=90) as response:
+                with open_url(base + ("onnx/model_quantized.onnx" if name=="model.onnx" else name), timeout=90) as response:
                     copy_checked(response, out, size, digest)
             tmp.replace(final)
             return "downloaded and verified"
@@ -70,8 +66,10 @@ def fetch(dest, name, size, digest, open_url=urlopen):
 
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
-    for name, (size, digest) in ASSETS.items():
-        print(f"{name}: {fetch(DEST, name, size, digest)}", flush=True)
+    EMBED_DEST.mkdir(parents=True,exist_ok=True)
+    for folder, assets, base in ((DEST,ASSETS,BASE),(EMBED_DEST,EMBED_ASSETS,EMBED_BASE)):
+        for name,(size,digest) in assets.items():
+            print(f"{folder.name}/{name}: {fetch(folder,name,size,digest,base=base)}",flush=True)
 
 
 if __name__ == "__main__":
