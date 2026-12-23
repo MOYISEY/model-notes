@@ -734,7 +734,12 @@ def _review_v4(spot,answer,initial):
         initial=dict(initial,status="partial")
     if not context and not e5_ok(row,float("inf"),V4_PARAMS["e5_fallback"]):
         return initial
-    emb=MODEL.embedding(answer)
+    try:
+        emb=MODEL.embedding(answer)
+    except Exception:
+        return {**initial,"feedbackCode":"secondary_unavailable"}
+    if emb is None:
+        return {**initial,"feedbackCode":"secondary_unavailable"}
     p=V4_PARAMS["e5_parameters"][spot]
     z=p["weights"][0]+sum(w*(v-m)*20 for v,m,w in zip(emb,p["mean"],p["weights"][1:]))
     probability=1/(1+math.exp(-max(-35,min(35,z))))

@@ -21,3 +21,15 @@ class HybridGuard(unittest.TestCase):
         with patch.object(server,"MODEL",Agree()):
             for a in ("На этой схеме связывает окклюзионную накладку с большим","It links the occlusal rest to the major"):
                 r=server.review("B",a);self.assertEqual(r["feedbackCode"],"b_main");self.assertNotEqual(r["status"],"matched")
+
+class SecondaryFailure(unittest.TestCase):
+    @unittest.skipUnless(__import__("os").getenv("RUN_LOCAL_MODEL_TESTS")=="1","requires pinned models")
+    def test_secondary_failure_preserves_primary_and_explains_uncertainty(self):
+        self.assertTrue(server.configure(),server.MODEL_ERROR)
+        answer="На той поверхности зуба, которой жуют; работает как опора в вертикальном направлении."
+        with patch.object(server.MODEL,"embedding",side_effect=OSError("simulated offline")):
+            result=server.review("C",answer)
+            self.assertNotEqual(result["status"],"matched")
+            self.assertEqual(result["feedbackCode"],"secondary_unavailable")
+            self.assertEqual(server.review("B","Перемычка соединяет накладку с большой дугой")["status"],"matched")
+        self.assertEqual(server.review("C",answer)["status"],"matched")

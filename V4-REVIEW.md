@@ -33,3 +33,9 @@ python -B live_eval.py
 ```
 
 The separately packaged browser build was tested using the exact hash-verified model files served from a same-origin fixture, not a public rollout. The currently published site remains the previous version. No submission has been sent.
+
+## Follow-up download and recovery check
+
+A clean isolated Chromium run fetched both pinned models from their actual Hugging Face/CDN URLs over HTTPS; no certificate validation was disabled. The primary first answer completed after approximately 66 seconds with the cloud connection, and the first difficult answer requiring the secondary download took another 26 seconds. A subsequent ordinary check took 0.5 seconds. All external requests were GETs for model assets, no request had an answer body. Other networks and laptop performance may differ.
+
+A primary fetch outage, a truncated response and a same-length corrupted file all failed closed, and the original study note remained accessible. Retrying with valid assets worked. The follow-up revision also preserves the primary model if the optional E5 download fails: it displays that the additional wording check is unavailable and offers the source criterion; ordinary answers remain checkable and the user can retry. In an actual browser fault test the primary weight file was requested once, not downloaded again after the second model failed. No new model weights, user storage or server endpoints were added.
