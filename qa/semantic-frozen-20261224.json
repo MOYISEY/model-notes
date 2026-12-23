@@ -1,0 +1,254 @@
+[
+  {
+    "id": "blind2-A-ru-01",
+    "spot": "A",
+    "lang": "ru",
+    "answer": "Чтобы правая часть каркаса не была отдельной от левой — эта дуга их объединяет.",
+    "label": "correct"
+  },
+  {
+    "id": "blind2-A-ru-02",
+    "spot": "A",
+    "lang": "ru",
+    "answer": "С ней все детали слева и справа составляют один общий каркас.",
+    "label": "correct"
+  },
+  {
+    "id": "blind2-A-ru-03",
+    "spot": "A",
+    "lang": "ru",
+    "answer": "Это такая длинная часть каркаса.",
+    "label": "incomplete"
+  },
+  {
+    "id": "blind2-A-ru-04",
+    "spot": "A",
+    "lang": "ru",
+    "answer": "Нужна, чтобы жёстко связать элементы.",
+    "label": "incomplete"
+  },
+  {
+    "id": "blind2-A-ru-05",
+    "spot": "A",
+    "lang": "ru",
+    "answer": "Крепит детали только слева, к правой части каркаса отношения не имеет.",
+    "label": "wrong"
+  },
+  {
+    "id": "blind2-A-ru-06",
+    "spot": "A",
+    "lang": "ru",
+    "answer": "Как поехать из Астаны в Алматы?",
+    "label": "unsupported"
+  },
+  {
+    "id": "blind2-A-en-01",
+    "spot": "A",
+    "lang": "en",
+    "answer": "It makes the right-hand and left-hand parts of the framework act as a single piece.",
+    "label": "correct"
+  },
+  {
+    "id": "blind2-A-en-02",
+    "spot": "A",
+    "lang": "en",
+    "answer": "Without it the framework would have separate bits on either side of the arch; it joins those bits.",
+    "label": "correct"
+  },
+  {
+    "id": "blind2-A-en-03",
+    "spot": "A",
+    "lang": "en",
+    "answer": "It's the big metal piece in the middle.",
+    "label": "incomplete"
+  },
+  {
+    "id": "blind2-A-en-04",
+    "spot": "A",
+    "lang": "en",
+    "answer": "To make the framework more solid.",
+    "label": "incomplete"
+  },
+  {
+    "id": "blind2-A-en-05",
+    "spot": "A",
+    "lang": "en",
+    "answer": "It links the left side with the right side, except that the right side is supposed to stay completely disconnected.",
+    "label": "contradictory"
+  },
+  {
+    "id": "blind2-A-en-06",
+    "spot": "A",
+    "lang": "en",
+    "answer": "Do penguins live at the North Pole?",
+    "label": "unsupported"
+  },
+  {
+    "id": "blind2-B-ru-01",
+    "spot": "B",
+    "lang": "ru",
+    "answer": "Накладку с основной дугой соединяет вот эта небольшая часть.",
+    "label": "correct"
+  },
+  {
+    "id": "blind2-B-ru-02",
+    "spot": "B",
+    "lang": "ru",
+    "answer": "От элемента, который опирается на зуб, идёт связка к большому соединителю — это она.",
+    "label": "correct"
+  },
+  {
+    "id": "blind2-B-ru-03",
+    "spot": "B",
+    "lang": "ru",
+    "answer": "Это маленькая перемычка.",
+    "label": "incomplete"
+  },
+  {
+    "id": "blind2-B-ru-04",
+    "spot": "B",
+    "lang": "ru",
+    "answer": "Прикрепляется к накладке.",
+    "label": "incomplete"
+  },
+  {
+    "id": "blind2-B-ru-05",
+    "spot": "B",
+    "lang": "ru",
+    "answer": "Соединяет большую дугу с накладкой, хотя с накладкой у неё никакого соединения нет.",
+    "label": "contradictory"
+  },
+  {
+    "id": "blind2-B-ru-06",
+    "spot": "B",
+    "lang": "ru",
+    "answer": "Сколько времени идёт фильм Интерстеллар?",
+    "label": "unsupported"
+  },
+  {
+    "id": "blind2-B-en-01",
+    "spot": "B",
+    "lang": "en",
+    "answer": "That little strut joins the tooth rest onto the big connecting bar.",
+    "label": "correct"
+  },
+  {
+    "id": "blind2-B-en-02",
+    "spot": "B",
+    "lang": "en",
+    "answer": "Think of it as the route between the occlusal rest and the main part that connects the framework across the arch.",
+    "label": "correct"
+  },
+  {
+    "id": "blind2-B-en-03",
+    "spot": "B",
+    "lang": "en",
+    "answer": "It looks like a narrow bit of metal.",
+    "label": "incomplete"
+  },
+  {
+    "id": "blind2-B-en-04",
+    "spot": "B",
+    "lang": "en",
+    "answer": "It attaches something to the major connector.",
+    "label": "incomplete"
+  },
+  {
+    "id": "blind2-B-en-05",
+    "spot": "B",
+    "lang": "en",
+    "answer": "Its job is to hook two neighbouring rests together and it never reaches the main connector.",
+    "label": "wrong"
+  },
+  {
+    "id": "blind2-B-en-06",
+    "spot": "B",
+    "lang": "en",
+    "answer": "What is the square root of 144?",
+    "label": "unsupported"
+  },
+  {
+    "id": "blind2-C-ru-01",
+    "spot": "C",
+    "lang": "ru",
+    "answer": "Она лежит сверху на жевательной части опорного зуба, за счёт этого протез не опускается.",
+    "label": "correct"
+  },
+  {
+    "id": "blind2-C-ru-02",
+    "spot": "C",
+    "lang": "ru",
+    "answer": "На той поверхности зуба, которой жуют; работает как опора в вертикальном направлении.",
+    "label": "correct"
+  },
+  {
+    "id": "blind2-C-ru-03",
+    "spot": "C",
+    "lang": "ru",
+    "answer": "Находится на зубе.",
+    "label": "incomplete"
+  },
+  {
+    "id": "blind2-C-ru-04",
+    "spot": "C",
+    "lang": "ru",
+    "answer": "Не даёт каркасу уходить вниз под нагрузкой.",
+    "label": "incomplete"
+  },
+  {
+    "id": "blind2-C-ru-05",
+    "spot": "C",
+    "lang": "ru",
+    "answer": "Накладка сверху на зубе нужна только для удержания протеза от бокового смещения.",
+    "label": "wrong"
+  },
+  {
+    "id": "blind2-C-ru-06",
+    "spot": "C",
+    "lang": "ru",
+    "answer": "Кто написал роман Мастер и Маргарита?",
+    "label": "unsupported"
+  },
+  {
+    "id": "blind2-C-en-01",
+    "spot": "C",
+    "lang": "en",
+    "answer": "It bears on the part of the abutment tooth we chew with, so the framework has something to support it vertically.",
+    "label": "correct"
+  },
+  {
+    "id": "blind2-C-en-02",
+    "spot": "C",
+    "lang": "en",
+    "answer": "The pad sits on the tooth's chewing surface and keeps the denture from dropping farther down.",
+    "label": "correct"
+  },
+  {
+    "id": "blind2-C-en-03",
+    "spot": "C",
+    "lang": "en",
+    "answer": "On the top surface used for chewing.",
+    "label": "incomplete"
+  },
+  {
+    "id": "blind2-C-en-04",
+    "spot": "C",
+    "lang": "en",
+    "answer": "It supports the denture against a downward force.",
+    "label": "incomplete"
+  },
+  {
+    "id": "blind2-C-en-05",
+    "spot": "C",
+    "lang": "en",
+    "answer": "It rests on the tooth's chewing surface and holds the framework up, but it isn't meant to resist movement downward.",
+    "label": "contradictory"
+  },
+  {
+    "id": "blind2-C-en-06",
+    "spot": "C",
+    "lang": "en",
+    "answer": "How many planets are in the solar system?",
+    "label": "unsupported"
+  }
+]

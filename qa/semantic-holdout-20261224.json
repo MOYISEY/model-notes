@@ -1,0 +1,254 @@
+[
+  {
+    "id": "H2-A-RU-01",
+    "spot": "A",
+    "lang": "RU",
+    "label": "correct",
+    "answer": "Благодаря этой части каркаса то, что находится справа в зубной дуге, связано с тем, что находится слева."
+  },
+  {
+    "id": "H2-A-RU-02",
+    "spot": "A",
+    "lang": "RU",
+    "label": "correct",
+    "answer": "Нужна, чтобы собрать детали частичного протеза с двух противоположных сторон дуги в общую конструкцию."
+  },
+  {
+    "id": "H2-A-RU-03",
+    "spot": "A",
+    "lang": "RU",
+    "label": "incomplete",
+    "answer": "Это крупная соединительная часть металлического каркаса."
+  },
+  {
+    "id": "H2-A-RU-04",
+    "spot": "A",
+    "lang": "RU",
+    "label": "incomplete",
+    "answer": "Проходит от одной стороны зубной дуги к другой."
+  },
+  {
+    "id": "H2-A-RU-05",
+    "spot": "A",
+    "lang": "RU",
+    "label": "wrong",
+    "answer": "Этот элемент нужен, чтобы соединить окклюзионную накладку с главным соединителем."
+  },
+  {
+    "id": "H2-A-RU-06",
+    "spot": "A",
+    "lang": "RU",
+    "label": "unsupported",
+    "answer": "Как выбирают оттенок искусственного зуба?"
+  },
+  {
+    "id": "H2-A-EN-01",
+    "spot": "A",
+    "lang": "EN",
+    "label": "correct",
+    "answer": "It keeps the framework on one side of the arch and the framework on the other side joined together."
+  },
+  {
+    "id": "H2-A-EN-02",
+    "spot": "A",
+    "lang": "EN",
+    "label": "correct",
+    "answer": "Basically, parts of the denture that would otherwise be separate across the arch are linked by this member."
+  },
+  {
+    "id": "H2-A-EN-03",
+    "spot": "A",
+    "lang": "EN",
+    "label": "incomplete",
+    "answer": "It's a structural connection between the pieces."
+  },
+  {
+    "id": "H2-A-EN-04",
+    "spot": "A",
+    "lang": "EN",
+    "label": "incomplete",
+    "answer": "It occupies the space between the two sides of the arch."
+  },
+  {
+    "id": "H2-A-EN-05",
+    "spot": "A",
+    "lang": "EN",
+    "label": "wrong",
+    "answer": "The purpose of this part is to bear on an abutment tooth's chewing surface for vertical support."
+  },
+  {
+    "id": "H2-A-EN-06",
+    "spot": "A",
+    "lang": "EN",
+    "label": "unsupported",
+    "answer": "How long does it take to cast the metal alloy?"
+  },
+  {
+    "id": "H2-B-RU-01",
+    "spot": "B",
+    "lang": "RU",
+    "label": "correct",
+    "answer": "Эта маленькая деталь связывает опору на жевательной поверхности с основным соединителем протеза."
+  },
+  {
+    "id": "H2-B-RU-02",
+    "spot": "B",
+    "lang": "RU",
+    "label": "correct",
+    "answer": "Без неё не было бы соединения между главной дугой каркаса и окклюзионной накладкой."
+  },
+  {
+    "id": "H2-B-RU-03",
+    "spot": "B",
+    "lang": "RU",
+    "label": "incomplete",
+    "answer": "Я понимаю это как небольшую перемычку между деталями каркаса."
+  },
+  {
+    "id": "H2-B-RU-04",
+    "spot": "B",
+    "lang": "RU",
+    "label": "incomplete",
+    "answer": "Отходит от основной соединительной части протеза."
+  },
+  {
+    "id": "H2-B-RU-05",
+    "spot": "B",
+    "lang": "RU",
+    "label": "contradictory",
+    "answer": "Он связывает накладку с основанием протеза, но не соединяет её с основным соединителем."
+  },
+  {
+    "id": "H2-B-RU-06",
+    "spot": "B",
+    "lang": "RU",
+    "label": "unsupported",
+    "answer": "Как правильно хранить гипсовые модели?"
+  },
+  {
+    "id": "H2-B-EN-01",
+    "spot": "B",
+    "lang": "EN",
+    "label": "correct",
+    "answer": "See the rest on the tooth? This little piece is what connects that occlusal rest into the main connector."
+  },
+  {
+    "id": "H2-B-EN-02",
+    "spot": "B",
+    "lang": "EN",
+    "label": "correct",
+    "answer": "This is how the major connector and the rest that bears on the tooth's biting surface are joined."
+  },
+  {
+    "id": "H2-B-EN-03",
+    "spot": "B",
+    "lang": "EN",
+    "label": "incomplete",
+    "answer": "It hooks the rest into another part of the denture."
+  },
+  {
+    "id": "H2-B-EN-04",
+    "spot": "B",
+    "lang": "EN",
+    "label": "incomplete",
+    "answer": "It's a small connector leading off the main bar."
+  },
+  {
+    "id": "H2-B-EN-05",
+    "spot": "B",
+    "lang": "EN",
+    "label": "wrong",
+    "answer": "Its actual job is to connect the left and right halves of the whole framework across the arch."
+  },
+  {
+    "id": "H2-B-EN-06",
+    "spot": "B",
+    "lang": "EN",
+    "label": "unsupported",
+    "answer": "I am studying how to pour a stone model."
+  },
+  {
+    "id": "H2-C-RU-01",
+    "spot": "C",
+    "lang": "RU",
+    "label": "correct",
+    "answer": "Эта часть упирается в поверхность опорного зуба, которой жуют, и поддерживает каркас по вертикальной оси."
+  },
+  {
+    "id": "H2-C-RU-02",
+    "spot": "C",
+    "lang": "RU",
+    "label": "correct",
+    "answer": "Опирается на жевательную площадку зуба-опоры и не даёт конструкции проседать в вертикальном направлении."
+  },
+  {
+    "id": "H2-C-RU-03",
+    "spot": "C",
+    "lang": "RU",
+    "label": "incomplete",
+    "answer": "Нужна для вертикальной поддержки протеза, но где именно расположена, я не помню."
+  },
+  {
+    "id": "H2-C-RU-04",
+    "spot": "C",
+    "lang": "RU",
+    "label": "incomplete",
+    "answer": "Устанавливается на жевательную площадку зуба, служащего опорой."
+  },
+  {
+    "id": "H2-C-RU-05",
+    "spot": "C",
+    "lang": "RU",
+    "label": "wrong",
+    "answer": "Это соединительная деталь между правой и левой частями каркаса протеза."
+  },
+  {
+    "id": "H2-C-RU-06",
+    "spot": "C",
+    "lang": "RU",
+    "label": "unsupported",
+    "answer": "Что такое полимеризация пластмассы?"
+  },
+  {
+    "id": "H2-C-EN-01",
+    "spot": "C",
+    "lang": "EN",
+    "label": "correct",
+    "answer": "It bears against the part of an abutment that you bite with, stopping the framework from settling vertically."
+  },
+  {
+    "id": "H2-C-EN-02",
+    "spot": "C",
+    "lang": "EN",
+    "label": "correct",
+    "answer": "A bit of the denture that gets vertical support by resting on the chewing face of the tooth used as an abutment."
+  },
+  {
+    "id": "H2-C-EN-03",
+    "spot": "C",
+    "lang": "EN",
+    "label": "incomplete",
+    "answer": "This is what provides vertical stability, I think."
+  },
+  {
+    "id": "H2-C-EN-04",
+    "spot": "C",
+    "lang": "EN",
+    "label": "incomplete",
+    "answer": "It goes on the occlusal face of the supporting tooth."
+  },
+  {
+    "id": "H2-C-EN-05",
+    "spot": "C",
+    "lang": "EN",
+    "label": "contradictory",
+    "answer": "It bears on the chewing surface of an abutment, but its job is exclusively horizontal support, not vertical support."
+  },
+  {
+    "id": "H2-C-EN-06",
+    "spot": "C",
+    "lang": "EN",
+    "label": "unsupported",
+    "answer": "Can you explain how to mix dental gypsum?"
+  }
+]

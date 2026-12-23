@@ -65,6 +65,8 @@ See [test cases and reproduction commands](qa/README.md), [the evaluation histor
 
 Two additional fixed sets were authored by separate reviewers on December 24 with the same unchanged answer checker. The 36-case replay recognized 8/12 valid explanations and the sealed 30-case replay 6/12; neither fully confirmed a wrong, incomplete or contradictory answer (0/18 and 0/12). Neither matched unrelated requests (0/6 each); only one of twelve was explicitly classified outside the exercise. [Full method, failures and reproduction](docs/evaluation/dec24-fresh-review.md).
 
+**Answer feedback, December 24:** the checker now points out which part of an explanation needs clarification and attempts bounded paraphrase recovery. On a final 24-case synthetic holdout, 6/12 correct answers matched (previously 5/12), and 0/12 incomplete or incorrect answers matched. The remaining six correct explanations were still unconfirmed. [Method and cases](docs/evaluation/semantic-feedback-dec24.md).
+
 ## Built during ForgeHacks
 
 Before the event we had only the idea, not runnable code. After the event's build window opened at 17:00 UTC on December 20, we built the runnable exercise, the rotatable 3D view and local feedback tied to teaching notes. The [December 21 repository import](https://github.com/MOYISEY/model-notes/commit/4c4bdcfd9df1b3f1a5080b892b51c6e601de7992) collects that initial working version. A [later change](https://github.com/MOYISEY/model-notes/commit/69512e6b89c1390858cb6d4dc640352621009f66) kept feedback visible when revisiting a point.

@@ -118,11 +118,11 @@ def main():
                 ("C", "Rests on the occlusal surface of the tooth and provides vertical support", "RPD-REST-01"),
             ):
                 assert_eq(review(spot, answer), {"status": "matched", "noteId": expected_id}, "полный английский ответ")
-            assert_eq(review("C", "It rests on the chewing surface."), {"status": "not_enough", "noteId": "RPD-REST-01", "missing": ["function"]}, "подсказка о функции")
+            assert_eq(review("C", "It rests on the chewing surface."), {"status": "not_enough", "noteId": "RPD-REST-01", "missing": ["function"], "feedbackCode":"c_support"}, "подсказка о функции")
             assert_eq(review("C","На жевательной площадке зуба служит опорой."),
-                      {"status":"not_enough","noteId":"RPD-REST-01"}, "неполный ответ C")
+                      {"status":"not_enough","noteId":"RPD-REST-01","feedbackCode":"c_support"}, "неполный ответ C")
             assert_eq(review("B","Перемычка связывает две накладки друг с другом, а большой дуги не касается."),
-                      {"status":"not_enough","noteId":"RPD-MINOR-01"}, "регрессия B")
+                      {"status":"not_enough","noteId":"RPD-MINOR-01","feedbackCode":"compare_criterion"}, "регрессия B")
         else:
             assert_eq(review("C","Упирается в жевательную поверхность зуба и удерживает протез по высоте."),
                       {"status":"unavailable","noteId":None}, "честный режим без модели")

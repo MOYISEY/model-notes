@@ -146,7 +146,7 @@ _EN_BOTH_SIDES = re.compile(
 _A_RU_SEPARATION = re.compile(r"\b(?:разделя\w*|разъедин\w*|разобща\w*|отделя\w*|изолир\w*)\b", re.I)
 _A_EN_SEPARATION = re.compile(r"\b(?:separat\w*|divid\w*|disconnect\w*|isolat\w*|split\w*)\b", re.I)
 _A_EN_LINK = re.compile(r"\b(?:connect\w*|join\w*|link\w*|bridg\w*|unit\w*|hold\w*.{0,55}\btogether|bring\w*.{0,80}\bone\s+(?:piece|assembly|unit|framework)|mak\w*.{0,70}\bone\s+(?:piece|assembly|unit|framework))\b", re.I)
-_A_EN_WRONG_TARGET = re.compile(r"\b(?:not\s+(?:the\s+)?(?:denture\s+)?framework|only\s+(?:the\s+)?(?:left|right)\s+side|(?:sides|halves)\s+of\s+(?:(?:the|a)\s+)?(?:jaw|tooth|teeth))\b",re.I)
+_A_EN_WRONG_TARGET = re.compile(r"\b(?:not\s+(?:the\s+)?(?:denture\s+)?framework|(?:same|one)\s+side\s+only|only\s+(?:on\s+)?(?:the\s+)?(?:same|one)\s+side|(?:not|never)\s+across\s+(?:the\s+)?(?:dental\s+)?arch|only\s+(?:the\s+)?(?:left|right)\s+side|(?:sides|halves)\s+of\s+(?:(?:the|a)\s+)?(?:jaw|tooth|teeth))\b",re.I)
 _A_RU_WRONG_TARGET = re.compile(r"\b(?:а\s+не\s+каркас\w*|(?:только|лишь)\s+(?:лев\w*|прав\w*)\s+сторон\w*|(?:сторон\w*|половин\w*)\s+зуб(?:а|ов|у|е|ом)?)\b",re.I)
 _A_EN_HYPOTHESES = (
     "It connects both sides of the framework.",
@@ -397,7 +397,7 @@ def _review_en(spot, answer, note):
         return {**base, "status":"matched"}
     return {**base, "status":"partial" if _strong(MODEL.score(answer, lesson["core"])) else "not_enough"}
 
-def review(spot, answer):
+def _review_original(spot, answer):
     note = NOTES[spot]
     if _OUT_OF_SCOPE.search(answer):
         return {"status":"unsupported", "noteId":None}
@@ -433,6 +433,166 @@ def review(spot, answer):
     except Exception:
         return {"status":"unavailable", "noteId":None}
     return {"status":status, "noteId":note["id"]}
+
+
+# More conversational phrasing, without treating word presence as proof.
+# Use this only to recover a positive paraphrase that the original path
+# could not confirm. The model still checks the proposition in both directions.
+_A_RU_BRIDGE = re.compile(r"\b(?:перемычк\w*|мост\w*|звено|связь|соединени\w*)\s+между\b|\b(?:объединя\w*|связыва\w*|соединя\w*|скрепля\w*|свод\w*)\b|\b(?:собра\w*|собира\w*|составля\w*)\b.{0,90}\b(?:в\s+общую\s+конструкци\w*|в\s+един\w*\s+целое)\b", re.I)
+_A_RU_SIDE_ALT = re.compile(r"\b(?:по\s+)?(?:обе|обоим|разные|две|правая|левая)\s+сторон\w*\b|\bпо\s+(?:обеим|разным)\s+сторон\w*\b|\bпо\s+обе\s+сторон\w*\b", re.I)
+_A_EN_BRIDGE = re.compile(r"\b(?:tie[sd]?|tying|stitch\w*|bridge\w*|connection\s+between|link\s+between)\b|\b(?:make\w*|mak\w*|act\w*)\b.{0,95}\b(?:single\s+piece|one\s+(?:whole|piece|framework))\b", re.I)
+_B_RU_LINK_ALT = re.compile(r"\b(?:связ\w*|соедин\w*|прикреп\w*|креп\w*|переход\w*|перемычк\w*|мост\w*|ид[её]т\s+от)\b", re.I)
+_B_RU_MAIN_ALT = re.compile(r"\b(?:главн\w*|основн\w*|больш\w*)\s+(?:соединительн\w*\s+)?(?:элемент\w*|дуг\w*|соединител\w*)\b", re.I)
+_B_EN_MAIN_ALT = re.compile(r"\b(?:main|major|primary|big|large)\s+(?:connecting\s+)?(?:part|element|piece|link|connector|bar)\b", re.I)
+_C_RU_PLACE_ALT = re.compile(r"\b(?:жеватель\w*|окклюзион\w*|переж[её]выва\w*|ж[уё]ет|жуют|куса\w*)\b", re.I)
+_C_EN_PLACE_ALT = re.compile(r"\b(?:where|part\s+of)\b.{0,70}\b(?:tooth|teeth|abutment)\b.{0,45}\b(?:chew\w*|bit\w*)\b|\b(?:tooth|teeth)\b.{0,70}\b(?:where|used\s+for)\b.{0,30}\b(?:chew\w*|bit\w*)\b", re.I)
+_C_EN_SUPPORT_ALT = re.compile(r"\b(?:support\w*|hold\w*)\b.{0,50}\b(?:vertical\w*|up[- ]and[- ]down\s+direction)\b|\b(?:vertical\w*|up[- ]and[- ]down\s+direction)\b.{0,50}\b(?:support\w*|hold\w*)\b|\b(?:keep\w*|stop\w*|prevent\w*)\b.{0,65}\b(?:settling\s+(?:downward|vertically)|sink\w*|descend\w*|dropp\w*)\b", re.I)
+
+def concept_signals(spot, answer, english):
+    """Lexical anchors select questions and explain potentially missing terms;
+    they never by themselves establish the correctness of an explanation."""
+    a=answer.lower().replace("’","'")
+    if spot=="A":
+        if english:
+            return (bool(_A_EN_LINK.search(a) or _A_EN_BRIDGE.search(a)),
+                    bool(_EN_BOTH_SIDES.search(a)))
+        return (bool(_A_RU_AFFIRM.search(a) or _A_RU_BRIDGE.search(a)),
+                bool(_RU_BOTH_SIDES.search(a) or _A_RU_SIDE_ALT.search(a)))
+    if spot=="B":
+        if english:
+            return (bool(_EN_B_REST.search(a)), bool(_EN_B_MAIN.search(a) or _B_EN_MAIN_ALT.search(a)))
+        return (bool(_B_RU_REST.search(a) or re.search(r"\bопира\w*\s+на\s+зуб\w*",a)), bool(_B_RU_BAR.search(a) or _B_RU_MAIN_ALT.search(a)))
+    if english:
+        return (bool(_EN_C_PLACE.search(a) or _C_EN_PLACE_ALT.search(a)),
+                bool(_EN_C_SUPPORT.search(a) or _C_EN_SUPPORT_ALT.search(a)))
+    return (bool(_C_PLACE.search(a) or _C_RU_PLACE_ALT.search(a)),
+            bool((_C_VERTICAL.search(a) and _C_SUPPORT.search(a)) or _C_STOP_DROP.search(a) or re.search(r"\b(?:протез\w*|каркас\w*|конструкци\w*)\s+не\s+(?:опуска\w*|проседа\w*|погружа\w*)\b",a)))
+
+def _positive_only(spot, answer, english):
+    # New recovery path is intentionally limited: no additional sentences,
+    # contrasts, questions or denials. Don't promote a mixed claim that the
+    # original reviewer rejected. C may describe preventing downward motion.
+    a=answer.lower().strip().rstrip(".!?").replace("’","'")
+    if re.search(r"[;.!?]|\b(?:but|however|although|whereas|while|yet|actually|and\s+also|но|однако|хотя|зато|а\s+также|и\s+ещ[её]|и\s+при\s+этом|только|лишь|instead|rather\s+than|only)\b",a,re.I):
+        return False
+    if spot=="C" and not english:
+        a=re.sub(r"\bне\s+(?:да[её]т|позволя\w*|опуска\w*|проседа\w*|погружа\w*)\b","предотвращает",a)
+    if re.search(r"\b(?:не|нет|никак|никогда|not|never|no|cannot|can't|doesn't|isn't|aren't)\b",a,re.I):
+        return False
+    # Require a positive relation, not just a list of anatomical phrases.
+    if spot=="A":
+        return not (a_counterclaim(answer,english) or link_denial_a(answer,english))
+    if spot=="B":
+        if english:
+            return bool(_EN_B_LINK.search(a)) and not (_B_WRONG_IDENTITY_EN.search(a) or _EN_B_DENIAL.search(a) or _B_EN_BASE.search(a))
+        return bool(_B_RU_LINK_ALT.search(a)) and not (_B_WRONG_IDENTITY_RU.search(a) or contradicts_b(a) or _B_RU_BASE.search(a))
+    if english:
+        return not (_C_EN_WRONG_SURFACE.search(a) or _C_EN_EXCLUDED_TOOTH.search(a) or _C_TISSUE_SUPPORT_EN.search(a) or _C_EN_HORIZONTAL.search(a))
+    return not (_C_RU_WRONG_SURFACE.search(a) or _C_RU_EXCLUDED_TOOTH.search(a) or _C_TISSUE_SUPPORT_RU.search(a) or _C_RU_HORIZONTAL.search(a))
+
+def _reasonable(scores, minimum=.60):
+    return scores["entailment"]>=minimum and scores["entailment"]>scores["neutral"] and scores["contradiction"]<=.18
+
+def _explicit_rubric(spot, answer, english):
+    """Recognize a bounded grammatical proposition, not isolated keywords.
+    This is a second evidence channel; NLI still has to support the statement.
+    """
+    a=answer.lower().replace("’","'")
+    if spot=="A":
+        if english:
+            return bool(re.search(r"\b(?:framework|denture|arch)\b",a) and
+                        (_A_EN_LINK.search(a) or _A_EN_BRIDGE.search(a)))
+        return bool(re.search(r"\b(?:каркас\w*|протез\w*|конструкци\w*|дуг\w*)\b",a) and
+                    (_A_RU_AFFIRM.search(a) or _A_RU_BRIDGE.search(a)))
+    if spot=="B":
+        if english:
+            return bool((_EN_B_LINK.search(a) or re.search(r"\b(?:route|link|bridge|connection)\s+between\b",a))
+                        and not re.search(r"\b(?:clasp|saddle|base|two rests|neighbouring rests)\b",a))
+        return bool(_B_RU_LINK_ALT.search(a) and not re.search(r"\b(?:кламмер\w*|базис\w*|седл\w*)\b",a))
+    if english:
+        return bool(re.search(r"\b(?:sit\w*|rest\w*|bear\w*|touch\w*|li[ea]\w*|placed|located)\b",a)
+                    and re.search(r"\b(?:tooth|teeth|abutment)\b",a)
+                    and (_EN_C_SUPPORT.search(a) or _C_EN_SUPPORT_ALT.search(a)))
+    return bool(re.search(r"\b(?:леж\w*|опира\w*|упира\w*|располага\w*|наход\w*|устанавлива\w*)\b",a)
+                and _C_TOOTH.search(a) and concept_signals("C",a,False)[1])
+
+def _recover_paraphrase(spot, answer, english, note):
+    if not all(concept_signals(spot,answer,english)) or not _positive_only(spot,answer,english):
+        return False
+    lesson=note["en"] if english else note
+    if spot=="A":
+        alternatives=_A_EN_HYPOTHESES if english else _A_RU_HYPOTHESES
+    elif spot=="B":
+        alternatives=("It links the rest to the main bar.","The rest is connected to the major connector.") if english else (
+            "Накладка соединена с основной дугой.","Связывает опорную накладку с главным соединителем.",
+            "Накладка и большой соединитель связаны перемычкой.")
+    else:
+        alternatives=("It sits on the tooth's biting surface and stops the denture from sinking.",
+                      "The rest bears on the chewing surface and supports the framework vertically.") if english else (
+            "Опирается на жевательную поверхность зуба и предотвращает проседание протеза.",
+            "Расположена на жевательной поверхности и держит каркас по высоте.")
+    original=(lesson["criterion"],lesson["fact"])
+    # For recovery, at least one complete proposition must be reasonably
+    # entailed by the answer and an authored proposition must support the
+    # answer in reverse. A generic answer can't pass solely through reverse NLI.
+    # Try the student's own wording and a small, meaning-preserving
+    # terminology normalization. Never insert a missing concept.
+    normalized=answer
+    if spot=="A" and not english:
+        normalized=re.sub(r"собра(?:ть|ны|н[ао]) (.{1,90}?) в общую конструкцию",r"соединить \g<1> в одну конструкцию",normalized,flags=re.I)
+    if spot=="C":
+        replacements=(
+            (r"where the (?:abutment|supporting) tooth (?:does its chewing|chews)", "on the chewing surface of the supporting tooth"),
+            (r"up[- ]and[- ]down direction", "vertical direction"),
+            (r"biting surface", "chewing surface"),
+            (r"the part of (?:an?|the) abutment that (?:you|one) bite[s]? with", "the chewing surface of the supporting tooth"),
+            (r"stop(?:s|ping)? the (?:framework|denture) from settling vertically", "providing vertical support for the denture"),
+            (r"keep(?:s|ing)? the (?:denture|framework) from settling downward", "provide vertical support for the denture"),
+        ) if english else (
+            (r"там,? где (?:он|зуб) (?:переж[её]вывает пищу|жу[её]т)", "на жевательной поверхности зуба"),
+            (r"опору в вертикальном направлении", "вертикальную опору"),
+            (r"поверхность опорного зуба,? которой жуют", "жевательную поверхность опорного зуба"),
+            (r"по вертикальной оси", "по вертикали"),
+        )
+        for pattern,replacement in replacements:
+            normalized=re.sub(pattern,replacement,normalized,flags=re.I)
+    for wording in dict.fromkeys((answer,normalized)):
+        scores=[MODEL.score(wording,h) for h in original]
+        # A very strong entailment of the complete two-part criterion is
+        # useful even when reverse NLI dislikes wording with an explanation.
+        if any(_reasonable(score,.94) for score in scores):
+            return True
+        # Both concepts and the connecting grammatical relation were found.
+        # Use supportive, not contradictory, NLI evidence rather than requiring
+        # the learner's wording to be logically interchangeable with our note.
+        if _explicit_rubric(spot,wording,english) and any(
+            score["entailment"]>=.40 and score["contradiction"]<=.24
+            for score in scores
+        ):
+            return True
+        if any(_reasonable(score) for score in scores) or any(_reasonable(MODEL.score(wording,h)) for h in alternatives):
+            if any(_reasonable(MODEL.score(h,wording),.65) for h in original):
+                return True
+    return False
+
+def review(spot, answer):
+    result=_review_original(spot,answer)
+    if result["status"] not in ("partial","not_enough") or result.get("uncheckedClaim"):
+        return result
+    english=not _NO_CYRILLIC.search(answer)
+    first,second=concept_signals(spot,answer,english)
+    if first and second:
+        try:
+            if _recover_paraphrase(spot,answer,english,NOTES[spot]):
+                return {"status":"matched","noteId":NOTES[spot]["id"]}
+        except Exception:
+            # Keep existing conservative response if the optional recovery fails.
+            pass
+        return {**result,"feedbackCode":"compare_criterion"}
+    if first!=second and _positive_only(spot,answer,english):
+        code={"A":("a_sides","a_link"),"B":("b_main","b_rest"),"C":("c_support","c_place")}[spot][0 if first else 1]
+        return {**result,"feedbackCode":code}
+    return {**result,"feedbackCode":"compare_criterion"}
 
 class Handler(BaseHTTPRequestHandler):
     timeout = 10

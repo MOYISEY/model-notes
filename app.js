@@ -48,6 +48,15 @@ const strings={
     checking:'Проверяю смысл ответа…', changed:'Ответ изменился. Проверь его ещё раз.',
     sourceFact:'Источник заметки', sourceHint:'Источник подсказки', noteInRu:'Пока эта заметка доступна только на русском.',
     uncheckedClaim:'Основная мысль распознана, но весь ответ не подтверждён. Сверь дополнительное утверждение с заметкой.',
+    diagnostic:{
+      a_sides:'Ты упомянул соединение. Уточни, что дуга объединяет правую и левую стороны каркаса.',
+      a_link:'Ты упомянул стороны каркаса. Объясни, как их связывает выделенная дуга.',
+      b_main:'В ответе есть накладка. Уточни второй конец связи: большой соединитель (основная дуга).',
+      b_rest:'В ответе есть большой соединитель. Уточни, что к нему примыкает окклюзионная накладка.',
+      c_support:'Ты упомянул поверхность зуба. Добавь, что накладка обеспечивает вертикальную опору и препятствует проседанию.',
+      c_place:'Ты упомянул опору. Уточни, что накладка лежит на жевательной поверхности зуба.',
+      compare_criterion:'Не удалось подтвердить смысл автоматически. Это не означает, что ответ неверен. Сверь его с критерием ниже.'
+    },
     missing:{place:'Добавь, где находится выделенная деталь.', function:'Добавь, что делает выделенная деталь.'},
     result:{
       matched:'По смыслу похоже: распознана основная роль детали. Остальные утверждения не проверены; сверяй весь ответ с заметкой.',
@@ -81,6 +90,15 @@ const strings={
     checking:'Checking the meaning of your answer…', changed:'Your answer changed. Check it again.',
     sourceFact:'Source for this note', sourceHint:'Source for this hint', noteInRu:'This note is currently available in Russian only.',
     uncheckedClaim:'The key idea was recognized, but the full answer is unconfirmed. Compare the additional claim with the note.',
+    diagnostic:{
+      a_sides:'You mentioned a connection. Specify that the bar joins the left and right sides of the framework.',
+      a_link:'You mentioned the sides. Explain how the highlighted bar links them.',
+      b_main:'You mentioned the rest. Specify the other end of the link: the major connector (main bar).',
+      b_rest:'You mentioned the major connector. Specify that the occlusal rest connects to it.',
+      c_support:'You mentioned the tooth surface. Add what the highlighted part does: it provides vertical support and resists downward movement.',
+      c_place:'You mentioned support. Add where the highlighted part sits: on the chewing surface of a tooth.',
+      compare_criterion:'The meaning could not be confirmed automatically. This does not mean your answer is wrong. Compare it with the criterion below.'
+    },
     missing:{place:'Add where the highlighted part sits.', function:'Add what the highlighted part does.'},
     result:{
       matched:'Key idea recognized. Other claims are not verified. Compare the whole answer with the note.',
@@ -252,9 +270,9 @@ function renderFeedback(){
   }else evidence.open=false;
   if(!feedback)return;
   if(feedback.message){box.textContent=copy()[feedback.message];return;}
-  const {status,missing,uncheckedClaim}=feedback;
+  const {status,missing,uncheckedClaim,feedbackCode}=feedback;
   const p=document.createElement('p');
-  p.textContent=uncheckedClaim?copy().uncheckedClaim:copy().result[status];
+  p.textContent=uncheckedClaim?copy().uncheckedClaim:feedbackCode?copy().diagnostic[feedbackCode]:copy().result[status];
   if(status==='matched') p.className='match-status';
   box.append(p);
   if(!['matched','partial','not_enough'].includes(status))return;
@@ -262,8 +280,8 @@ function renderFeedback(){
   const {data,lang}=localized(note);
   const explanation=document.createElement('p');
   explanation.lang=lang; explanation.className='source-copy';
-  explanation.textContent=missing ? copy().missing[missing] : data[status==='matched'||uncheckedClaim?'fact':'hint'];
-  if(missing)explanation.lang=language;
+  explanation.textContent=feedbackCode ? data.criterion : missing ? copy().missing[missing] : data[status==='matched'||uncheckedClaim?'fact':'hint'];
+  if(missing&&!feedbackCode)explanation.lang=language;
   box.append(explanation,sourceLink(note,copy()[status==='matched'||uncheckedClaim?'sourceFact':'sourceHint']));
 }
 function renderNote(){
@@ -307,7 +325,9 @@ $('review').addEventListener('submit',async e=>{
     const missing=spot==='C' && ['partial','not_enough'].includes(status) &&
       Array.isArray(result.missing) && result.missing.length===1 && Object.hasOwn(copy().missing,result.missing[0]) ? result.missing[0] : null;
     const uncheckedClaim=status==='partial' && result.uncheckedClaim===true;
-    feedback={answer,status,missing,uncheckedClaim};
+    const allowed={A:['a_link','a_sides'],B:['b_rest','b_main'],C:['c_place','c_support']}[spot];
+    const feedbackCode=!uncheckedClaim&&['partial','not_enough'].includes(status)&&[...allowed,'compare_criterion'].includes(result.feedbackCode)?result.feedbackCode:null;
+    feedback={answer,status,missing,uncheckedClaim,feedbackCode};
     updateHistory(spot,status);
     if(status==='unavailable')delete reviews[spot];
     else reviews[spot]=feedback;
