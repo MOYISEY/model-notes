@@ -109,7 +109,7 @@ _A_RU_NO_LINK = re.compile(
     r"\bмежду\s+(?:ними|(?:двумя\s+)?сторон\w*|половин\w*)\s+(?:[а-яё-]+\s+){0,3}(?:связ\w*|соединени\w*)\s+(?:[а-яё-]+\s+){0,4}нет\b"
     r"|\bмежду\s+(?:ними|(?:двумя\s+)?сторон\w*|половин\w*)\s+(?:[а-яё-]+\s+){0,3}нет\s+(?:[а-яё-]+\s+){0,2}(?:связ\w*|соединени\w*)\b", re.I)
 _A_RU_TWO_HALVES = re.compile(r"\b(?:обе|две|2)\s+половин\w*\b", re.I)
-_A_RU_AFFIRM = re.compile(r"\b(?:соединя\w*|связыва\w*|объединя\w*|свод\w*|скрепля\w*)\b", re.I)
+_A_RU_AFFIRM = re.compile(r"\b(?:соедин\w*|связ\w*|объедин\w*|свод\w*|скрепл\w*)\b", re.I)
 _A_RU_NEGATIVE = re.compile(r"\b(?:не|нет|никак|никогда)\b", re.I)
 _B_RU_REST = re.compile(r"наклад|упор|опорн|жеватель|\bокклюзион\w*\s+опор\w*|\bопор\w*\s+на\s+зуб\w*", re.I)
 _B_RU_BAR = re.compile(r"\bдуг\w*|" + _B_MAIN, re.I)
@@ -134,20 +134,112 @@ _RU_LINK_DENIAL = re.compile(
     r"|\bнет\s+(?:[а-яё-]+\s+){0,3}(?:связ\w*|соединени\w*)\b", re.I)
 _RU_BOTH_SIDES = re.compile(
     r"\bправ\w*\b.{0,75}\bлев\w*\b|\bлев\w*\b.{0,75}\bправ\w*\b"
-    r"|\b(?:обе|две|2|противоположн\w*)\s+(?:сторон\w*|половин\w*)\b", re.I)
+    r"|\b(?:обеих|обе|двух|две|2|противоположн\w*|разны\w*)\s+(?:сторон\w*|половин\w*|участк\w*)\b|\bодн\w*\s+сторон\w*\b.{0,80}\bдруг\w*\b|\b(?:справа\b.{0,75}\bслева|слева\b.{0,75}\bсправа)\b", re.I)
 _EN_LINK_DENIAL = re.compile(
     r"\b(?:not|never|doesn't|can't|cannot)\s+(?!only\b)(?:\w+\s+){0,2}(?:join\w*|link\w*|connect\w*|attach\w*)\b"
     r"|\b(?:no\s+(?:direct\s+)?(?:connection|link)|disconnected|separate)\b", re.I)
 _EN_BOTH_SIDES = re.compile(
-    r"\b(?:left\b.{0,75}\bright|right\b.{0,75}\bleft)\b|\b(?:both|two|opposite)\s+(?:sides|halves)\b", re.I)
+    r"\b(?:left\b.{0,75}\bright|right\b.{0,75}\bleft)\b|\b(?:both|two|opposite)\s+(?:sides|halves)\b|\bacross\s+(?:the\s+)?(?:dental\s+)?arch\b|\b(?:one\s+side\b.{0,80}\b(?:the\s+)?other|either\s+side)\b", re.I)
+
+# A: distinguish a claimed connection from its opposite. Lexical evidence
+# selects equivalent hypotheses; it is never sufficient to return matched.
+_A_RU_SEPARATION = re.compile(r"\b(?:разделя\w*|разъедин\w*|разобща\w*|отделя\w*|изолир\w*)\b", re.I)
+_A_EN_SEPARATION = re.compile(r"\b(?:separat\w*|divid\w*|disconnect\w*|isolat\w*|split\w*)\b", re.I)
+_A_EN_LINK = re.compile(r"\b(?:connect\w*|join\w*|link\w*|bridg\w*|unit\w*|hold\w*.{0,55}\btogether|bring\w*.{0,80}\bone\s+(?:piece|assembly|unit|framework)|mak\w*.{0,70}\bone\s+(?:piece|assembly|unit|framework))\b", re.I)
+_A_EN_WRONG_TARGET = re.compile(r"\b(?:not\s+(?:the\s+)?(?:denture\s+)?framework|only\s+(?:the\s+)?(?:left|right)\s+side|(?:sides|halves)\s+of\s+(?:(?:the|a)\s+)?(?:jaw|tooth|teeth))\b",re.I)
+_A_RU_WRONG_TARGET = re.compile(r"\b(?:а\s+не\s+каркас\w*|(?:только|лишь)\s+(?:лев\w*|прав\w*)\s+сторон\w*|(?:сторон\w*|половин\w*)\s+зуб(?:а|ов|у|е|ом)?)\b",re.I)
+_A_EN_HYPOTHESES = (
+    "It connects both sides of the framework.",
+    "It links components on opposite sides of the arch.",
+    "The two sides of the framework are joined together.",
+    "It unites the parts on both sides of the denture.",
+    "It connects the left and right sides.",
+    "It links components on the left and right.",
+    "The parts on the left are linked to the parts on the right.",
+    "It connects one side of the framework to the other.",
+    "It connects the components on both sides.",
+    "It joins the two halves of the framework.",
+    "Parts of the framework on one side are connected to parts on the other side.",
+    "It holds the framework together across the arch.",
+)
+_A_RU_HYPOTHESES = (
+    "Соединяет две половины каркаса в одно целое.",
+    "Соединяет элементы на противоположных сторонах зубной дуги.",
+    "Связывает обе стороны конструкции.",
+    "Соединяет детали каркаса на двух сторонах дуги.",
+    "Связывает детали протеза на разных сторонах зубного ряда.",
+    "Детали на одной стороне и детали на другой стороне соединены.",
+)
+def a_counterclaim(answer, english=False):
+    separation, sides, wrong_target = (_A_EN_SEPARATION,_EN_BOTH_SIDES,_A_EN_WRONG_TARGET) if english else (_A_RU_SEPARATION,_RU_BOTH_SIDES,_A_RU_WRONG_TARGET)
+    if wrong_target.search(answer):
+        return True
+    negation = re.compile(r"\b(?:not|never|isn't|aren't|wasn't|weren't)\s+(?:\w+\s+){0,3}$" if english else r"\bне\s+(?:[а-яё-]+\s+){0,3}$",re.I)
+    return any(sides.search(c) and any(not negation.search(c[:m.start()]) for m in separation.finditer(c)) for c in _CLAUSE_BOUNDARY.split(answer))
+
+def a_evidence(answer, english=False):
+    link, sides = (_A_EN_LINK,_EN_BOTH_SIDES) if english else (_A_RU_AFFIRM,_RU_BOTH_SIDES)
+    reference = re.compile(r"\b(?:them|those\s+(?:sides|halves)|these\s+(?:sides|halves))\b" if english else r"\b(?:их|ими|ними|эти\s+(?:сторон\w*|половин\w*))\b",re.I)
+    return any(link.search(c) and (sides.search(c) or (sides.search(answer) and reference.search(c))) for c in _CLAUSE_BOUNDARY.split(answer))
+
+# B is the link in this exercise, not the major connector itself.
+_B_WRONG_IDENTITY_EN = re.compile(r"\b(?:it|this\s+(?:part|component|element|link)|the\s+marked\s+(?:part|component))\s+(?:is|represents)\s+(?:the\s+|a\s+)?(?:major\s+connector|main\s+(?:bar|connector|arch))\b",re.I)
+_B_WRONG_IDENTITY_RU = re.compile(r"\b(?:это|является|представляет\s+собой)\s+" + _B_MAIN + r"\b",re.I)
+
+# C: even if tooth placement is mentioned, assigning vertical support to
+# the gums/mucosa rather than the marked rest contradicts the exercise.
+_C_TISSUE_RU = r"(?:десн\w*|слизист\w*|мягк\w*\s+ткан\w*)"
+_C_TISSUE_EN = r"(?:gums?|gingiva|mucosa|soft\s+tissues?)"
+_C_TISSUE_SUPPORT_RU = re.compile(r"\bвертикал\w*\s+опор\w*\b.{0,45}\b"+_C_TISSUE_RU+r"\b|\b"+_C_TISSUE_RU+r"\b.{0,45}\bвертикал\w*\s+опор\w*\b|\bопира\w*\s+по\s+вертикал\w*\s+на\s+"+_C_TISSUE_RU+r"\b",re.I)
+_C_TISSUE_SUPPORT_EN = re.compile(r"\b"+_C_TISSUE_EN+r"\b.{0,45}\b(?:provid\w*|giv\w*|suppl\w*|bear\w*)\b.{0,30}\b(?:vertical\s+(?:support|load)|support\s+vertically)\b|\b(?:vertical\s+(?:support|load)|support\s+vertically)\b.{0,45}\b(?:from|by|on)\s+(?:the\s+)?"+_C_TISSUE_EN+r"\b",re.I)
+
+_C_RU_DOWN_DENIAL = re.compile(
+    r"\bне\s+(?:препятству\w*|предотвраща\w*|останавлива\w*|сдержива\w*)\b.{0,70}\b(?:вниз|просед\w*|оседа\w*|погруж\w*|опуска\w*)\b",re.I)
+_C_EN_FUNCTION_DENIAL = re.compile(
+    r"\b(?:not|never|cannot|can't|doesn't|does\s+not)\s+(?:really\s+|actually\s+)?(?:support\w*|provid\w*|giv\w*|suppl\w*)\b.{0,60}\b(?:vertic\w*|up[- ]and[- ]down\s+support)\b"
+    r"|\b(?:not|never|cannot|can't|doesn't|does\s+not)\s+(?:prevent\w*|stop\w*|resist\w*)\b.{0,65}\b(?:sink\w*|settle\w*|drop\w*|downward\w*|mov\w*\s+down)\b"
+    r"|\b(?:nothing|no\s+relation)\s+to\s+do\s+with\s+vertical\s+support\b",re.I)
+
+def tissue_counterclaim(answer, english=False):
+    pattern=_C_TISSUE_SUPPORT_EN if english else _C_TISSUE_SUPPORT_RU
+    # This conservative veto deals with explicit alternative support sites.
+    # Do not turn a denial of that site into a positive counterclaim.
+    for clause in re.split(r"[;,.!?]|\b(?:but|however|но|однако)\b",answer,flags=re.I):
+        if pattern.search(clause) and not re.search(r"\b(?:not|never|не|нет)\b",clause,re.I):
+            return True
+    return False
+
+def source_entails(answer, lesson, alternatives=()):
+    return any(_strong(MODEL.score(answer,h)) for h in (lesson["criterion"], lesson["fact"], *alternatives))
 
 def link_denial_a(answer, english=False):
     denial, sides = (_EN_LINK_DENIAL,_EN_BOTH_SIDES) if english else (_RU_LINK_DENIAL,_RU_BOTH_SIDES)
-    return any(denial.search(clause) and sides.search(clause) for clause in _CLAUSE_BOUNDARY.split(answer))
-
-def link_denial_b_ru(answer):
-    return any(_RU_LINK_DENIAL.search(clause) and _B_RU_REST.search(clause) and _B_RU_BAR.search(clause)
+    reference = re.compile(r"\b(?:them|those\s+(?:sides|halves)|these\s+(?:sides|halves))\b" if english else r"\b(?:их|ими|ними|эти\s+(?:сторон\w*|половин\w*))\b",re.I)
+    has_sides=bool(sides.search(answer))
+    return any(denial.search(clause) and (sides.search(clause) or (has_sides and reference.search(clause)))
                for clause in _CLAUSE_BOUNDARY.split(answer))
+
+_B_RU_EXCLUDED_MAIN = re.compile(r"\b(?:не|вместо)\s+(?:с|со|к)\s+"+_B_MAIN+r"\b",re.I)
+_B_RU_NO_RELATION = re.compile(r"\bотношени\w*\s+(?:[а-яё-]+\s+){0,3}не\s+име\w*\b|\bне\s+име\w*\s+(?:[а-яё-]+\s+){0,3}отношени\w*\b",re.I)
+_B_RU_REFERENCE = re.compile(r"\b(?:с|со|к)\s+(?:ней|ним|нему|нею|ней|нему)\b",re.I)
+_B_EN_REFERENCE = re.compile(r"\b(?:to|with)\s+(?:it|them|that\s+(?:rest|connector|bar))\b", re.I)
+def link_denial_b_ru(answer):
+    if _B_RU_EXCLUDED_MAIN.search(answer):
+        return True
+    endpoints = _B_RU_REST.search(answer) and _B_RU_BAR.search(answer)
+    for clause in _CLAUSE_BOUNDARY.split(answer):
+        denial = _RU_LINK_DENIAL.search(clause) or _B_RU_NO_RELATION.search(clause)
+        if denial and endpoints and (
+            (_B_RU_REST.search(clause) and _B_RU_BAR.search(clause))
+            or _B_RU_REFERENCE.search(clause)
+            or (_B_RU_NO_RELATION.search(clause) and (_B_RU_REST.search(clause) or _B_RU_BAR.search(clause)))
+        ):
+            return True
+    return False
+
+def link_denial_b_en(answer):
+    endpoints = _EN_B_REST.search(answer) and _EN_B_MAIN.search(answer)
+    return bool(endpoints and any(_EN_LINK_DENIAL.search(c) and _B_EN_REFERENCE.search(c) for c in _CLAUSE_BOUNDARY.split(answer)))
 
 _C_RU_NO_SUPPORT = re.compile(
     r"\bвертикал\w*\s+опор\w*\s+(?:[а-яё-]+\s+){0,4}нет\b"
@@ -203,8 +295,8 @@ def c_match(answer, full):
 _EN_B_REST = re.compile(r"\b(?:rests?|pads?)\b")
 _EN_B_MAIN = re.compile(r"\b(?:major connector|main (?:bar|connector|arch)|large connector|(?:lingual|palatal) (?:bar|plate|strap))\b")
 _EN_B_LINK = re.compile(r"\b(?:connect\w*|join\w*|link\w*|bridg\w*|attach\w*)\b")
-_EN_C_PLACE = re.compile(r"\b(?:occlusal|chewing|biting) (?:surfaces?|faces?|areas?)\b|\b(?:surface|part) (?:you|used to) chew (?:on|with)\b")
-_EN_C_SUPPORT = re.compile(r"\bvertical (?:support|stability|loads?|forces?)\b|\bsupports?\b.{0,30}\bvertically\b|\b(?:supports?|holds?|keeps?)\b.{0,35}\b(?:height|level)\b|\b(?:prevent\w*|stop\w*|keep\w*)\b.{0,45}\b(?:sink\w*|settling|dropping|moving down\w*)\b")
+_EN_C_PLACE = re.compile(r"\b(?:occlusal|chewing|biting) (?:surfaces?|faces?|areas?)\b|\b(?:surface|part) (?:you|used to) chew (?:on|with)\b|\b(?:surface|part)\s+(?:used\s+for\s+chewing|that\s+chews)\b|\bpart\s+of\s+the\s+(?:abutment\s+)?tooth\s+that\s+chews\b")
+_EN_C_SUPPORT = re.compile(r"\b(?:vertical|up[- ]and[- ]down) (?:support|stability|loads?|forces?)\b|\bsupports?\b.{0,30}\bvertically\b|\b(?:supports?|holds?|keeps?)\b.{0,35}\b(?:height|level)\b|\b(?:prevent\w*|stop\w*|keep\w*)\b.{0,45}\b(?:sink\w*|settling|dropping|moving down\w*|downward\s+(?:movement|displacement))\b|\b(?:doesn\x27t|does not|cannot|can\x27t)\s+sink\w*\b")
 _EN_C_DENIAL = re.compile(r"\b(?:not|never|doesn't|isn't)\b.{0,29}\b(?:vertical support|sit\w* on\b|rest\w* on\b|(?:chewing|occlusal|biting) surfaces?)\b")
 _EN_B_DENIAL = re.compile(r"\b(?:not|never|doesn't|isn't)\b.{0,38}\b(?:major connector|main (?:bar|connector|arch))\b|\b(?:not|never|doesn't)\b.{0,18}\b(?:the |a |an )?(?:occlusal )?rest\b(?!\s+itself)|\b(?:two|2) (?:occlusal )?rests?\b.{0,25}\b(?:together|each other)\b")
 _NO_CYRILLIC = re.compile(r"[\u0400-\u052f]")
@@ -213,22 +305,26 @@ def _review_en(spot, answer, note):
     lesson = note["en"]
     a = answer.lower().replace("’", "'")
     base = {"noteId": note["id"]}
-    if spot == "A" and link_denial_a(answer,english=True):
+    if spot == "A" and (link_denial_a(answer,english=True) or a_counterclaim(answer,True)):
         return {**base, "status":"not_enough"}
-    if spot == "B" and (_EN_B_DENIAL.search(a) or not _EN_B_REST.search(a)):
+    if spot == "B" and (_EN_B_DENIAL.search(a) or link_denial_b_en(a) or _B_WRONG_IDENTITY_EN.search(a) or not _EN_B_REST.search(a)):
         return {**base, "status":"not_enough"}
-    if spot == "C" and (_EN_C_DENIAL.search(a) or _C_EN_WRONG_SURFACE.search(a) or _C_EN_EXCLUDED_TOOTH.search(a)):
+    if spot == "C" and (_EN_C_DENIAL.search(a) or _C_EN_WRONG_SURFACE.search(a) or _C_EN_EXCLUDED_TOOTH.search(a) or tissue_counterclaim(a,True) or _C_EN_FUNCTION_DENIAL.search(a)):
         return {**base, "status":"not_enough"}
     other = any(_strong(MODEL.score(answer, h)) for h in lesson["other"])
     if other:
         return {**base, "status":"not_enough"}
-    full = _strong(MODEL.score(answer, lesson["criterion"]))
-    if spot == "B":
+    full = source_entails(answer,lesson)
+    if spot == "A":
+        full = a_evidence(answer,True) and (full or source_entails(answer,lesson,_A_EN_HYPOTHESES))
+    elif spot == "B":
         evidence = any(_EN_B_MAIN.search(clause) and _EN_B_LINK.search(clause) and _EN_B_REST.search(clause)
                        for clause in _CLAUSE_BOUNDARY.split(a))
         full = evidence and (full or any(_strong(MODEL.score(answer, h)) for h in (
             "It links the rest to the main bar.",
             "The rest is connected to the main connector.",
+            "The minor connector links the major connector with occlusal rests.",
+            "The short connection runs between the rest and the major connector.",
         )))
     elif spot == "C":
         place, support = bool(_EN_C_PLACE.search(a)), bool(_EN_C_SUPPORT.search(a))
@@ -241,12 +337,17 @@ def _review_en(spot, answer, note):
                 "It rests on the occlusal surface of the tooth.",
                 "It sits on the chewing surface.",
                 "It touches the biting surface of a tooth.",
+                "It is placed on the tooth’s chewing surface.",
+                "The support is on the occlusal surface of a supporting tooth.",
             ))
             and any(_strong(MODEL.score(answer, h)) for h in (
                 "It provides vertical support.",
                 "It stops the denture from sinking.",
                 "It prevents downward movement of the denture.",
                 "It keeps the denture at the required height.",
+                "It supports the framework vertically.",
+                "It prevents downward displacement of the denture.",
+                "The denture is held up by the rest.",
             ))
         )
     if full:
@@ -264,16 +365,16 @@ def review(spot, answer):
             return _review_en(spot, answer, note)
         except Exception:
             return {"status":"unavailable", "noteId":None}
-    if ((spot == "A" and (_A_RU_NO_LINK.search(answer) or link_denial_a(answer)))
-            or (spot == "B" and (contradicts_b(answer) or _B_RU_NO_REST_LINK.search(answer) or link_denial_b_ru(answer)))
+    if ((spot == "A" and (_A_RU_NO_LINK.search(answer) or link_denial_a(answer) or a_counterclaim(answer)))
+            or (spot == "B" and (contradicts_b(answer) or _B_RU_NO_REST_LINK.search(answer) or link_denial_b_ru(answer) or _B_WRONG_IDENTITY_RU.search(answer)))
             or (spot == "C" and (_C_DENIAL.search(answer.lower()) or _C_RU_NO_SUPPORT.search(answer)
-                                or _C_RU_WRONG_SURFACE.search(answer) or _C_RU_EXCLUDED_TOOTH.search(answer)))):
+                                or _C_RU_WRONG_SURFACE.search(answer) or _C_RU_EXCLUDED_TOOTH.search(answer) or tissue_counterclaim(answer) or _C_RU_DOWN_DENIAL.search(answer)))):
         return {"status":"not_enough", "noteId":note["id"]}
     try:
-        full = _strong(MODEL.score(answer, note["criterion"]))
+        full = source_entails(answer,note)
         core = _strong(MODEL.score(answer, note["core"]))
-        if spot == "A" and not full and _A_RU_TWO_HALVES.search(answer) and _A_RU_AFFIRM.search(answer) and not _A_RU_NEGATIVE.search(answer):
-            full = _strong(MODEL.score(answer, "Соединяет две половины каркаса в одно целое."))
+        if spot == "A":
+            full = a_evidence(answer) and (full or source_entails(answer,note,_A_RU_HYPOTHESES))
         if spot == "C":
             full = c_match(answer, full)
         other = any(_strong(MODEL.score(answer, s)) for s in note["other"])

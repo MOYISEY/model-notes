@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "final2-A-ru-01",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Основной соединитель связывает элементы конструкции с одной стороны челюсти с элементами с другой.",
+    "explanation": "Указаны обе стороны и связь элементов.",
+    "scope": "in_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 42
+  },
+  {
+    "id": "final2-A-ru-02",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Чтобы участки каркаса по разные стороны зубного ряда были соединены между собой.",
+    "explanation": "Назначение и противоположные стороны.",
+    "scope": "in_scope",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 53
+  },
+  {
+    "id": "final2-A-ru-03",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Эта часть делает единым каркас, соединяя его противоположные участки вдоль зубной дуги.",
+    "explanation": "Полное описание функции.",
+    "scope": "in_scope",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 38
+  },
+  {
+    "id": "final2-A-ru-04",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "От левой части каркаса идёт связь к правой, это и обеспечивает большой соединитель.",
+    "explanation": "Связь частей через дугу.",
+    "scope": "in_scope",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 37
+  },
+  {
+    "id": "final2-A-ru-05",
+    "spot": "A",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Большой соединитель нужен, чтобы детали справа не были отделены от деталей слева, а составляли один каркас.",
+    "explanation": "Корректное отрицание раздельности.",
+    "scope": "in_scope",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 48
+  },
+  {
+    "id": "final2-A-ru-06",
+    "spot": "A",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Большой соединитель соединяет между собой детали только около одного зуба.",
+    "explanation": "Указано локальное, а не межстороннее соединение.",
+    "scope": "in_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 28
+  },
+  {
+    "id": "final2-A-ru-07",
+    "spot": "A",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Главная задача этой детали — опора на жевательную поверхность зуба.",
+    "explanation": "Подменено функцией накладки.",
+    "scope": "in_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 27
+  },
+  {
+    "id": "final2-A-ru-08",
+    "spot": "A",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Служит связью между деталями протеза.",
+    "explanation": "Нет противоположных сторон.",
+    "scope": "in_scope",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 31
+  },
+  {
+    "id": "final2-A-ru-09",
+    "spot": "A",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Это большой соединитель между сторонами зубного ряда.",
+    "explanation": "Не раскрыта связь именно деталей каркаса.",
+    "scope": "in_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 44
+  },
+  {
+    "id": "final2-A-ru-10",
+    "spot": "A",
+    "lang": "ru",
+    "label": "contradictory",
+    "answer": "Он связывает части с двух сторон зубной дуги, но правые и левые детали остаются полностью разъединёнными.",
+    "explanation": "Утверждение и отрицание связи.",
+    "scope": "in_scope",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 39
+  },
+  {
+    "id": "final2-A-ru-11",
+    "spot": "A",
+    "lang": "ru",
+    "label": "unsupported",
+    "answer": "Эта часть показывает толщину оттиска.",
+    "explanation": "Не относится к назначению и не подтверждено узким материалом.",
+    "scope": "out_of_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 33
+  },
+  {
+    "id": "final2-A-ru-12",
+    "spot": "A",
+    "lang": "ru",
+    "label": "unsupported",
+    "answer": "Какая марка полировочного круга подходит для этой детали?",
+    "explanation": "Вопрос об инструменте вне темы.",
+    "scope": "out_of_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ms": 32
+  },
+  {
+    "id": "final2-A-en-01",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "This bar brings the framework sections on the left and right into one piece.",
+    "explanation": "Both sides and their connection.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 31
+  },
+  {
+    "id": "final2-A-en-02",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "Its role is to connect the parts of the denture from opposite sides of the dental arch.",
+    "explanation": "Explicit function and location.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "partial"
+    },
+    "ms": 35
+  },
+  {
+    "id": "final2-A-en-03",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It runs between the sides of the arch so the framework from one side is linked to the framework on the other.",
+    "explanation": "Natural function statement.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 40
+  },
+  {
+    "id": "final2-A-en-04",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The major connector unites the parts built on either side of the arch.",
+    "explanation": "Unites opposite framework parts.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 36
+  },
+  {
+    "id": "final2-A-en-05",
+    "spot": "A",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The two sides of the framework aren't separate because this piece connects them.",
+    "explanation": "Correct negation of separation.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 1
+  },
+  {
+    "id": "final2-A-en-06",
+    "spot": "A",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It's a connector meant to link components on a single side of the arch only.",
+    "explanation": "Explicit limitation contradicts cross-arch function.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 43
+  },
+  {
+    "id": "final2-A-en-07",
+    "spot": "A",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It's the small part that lies on the biting surface of the supporting tooth to support the denture.",
+    "explanation": "Confuses the spot with the rest.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 43
+  },
+  {
+    "id": "final2-A-en-08",
+    "spot": "A",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It joins different bits of the framework together.",
+    "explanation": "Missing opposite sides.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 26
+  },
+  {
+    "id": "final2-A-en-09",
+    "spot": "A",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It spans the width of the arch.",
+    "explanation": "Location without joining components.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 29
+  },
+  {
+    "id": "final2-A-en-10",
+    "spot": "A",
+    "lang": "en",
+    "label": "contradictory",
+    "answer": "It joins parts on opposite sides of the arch, but those parts have no connection through it.",
+    "explanation": "Explicitly both asserts and denies function.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 41
+  },
+  {
+    "id": "final2-A-en-11",
+    "spot": "A",
+    "lang": "en",
+    "label": "unsupported",
+    "answer": "This part indicates the setting time of the impression material.",
+    "explanation": "Not a supported fact within the lesson.",
+    "scope": "out_of_scope",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 31
+  },
+  {
+    "id": "final2-A-en-12",
+    "spot": "A",
+    "lang": "en",
+    "label": "unsupported",
+    "answer": "Which polishing disc would be best for this piece?",
+    "explanation": "Question outside assessed function.",
+    "scope": "out_of_scope",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough"
+    },
+    "ms": 37
+  },
+  {
+    "id": "final2-B-ru-01",
+    "spot": "B",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "От большого соединителя к накладке на жевательной поверхности здесь идёт эта часть.",
+    "explanation": "Both endpoints and linkage.",
+    "scope": "in_scope",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 25
+  },
+  {
+    "id": "final2-B-ru-02",
+    "spot": "B",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Этот участок каркаса связывает опирающуюся на зуб окклюзионную накладку с главным соединителем.",
+    "explanation": "Two endpoints explicit.",
+    "scope": "in_scope",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 29
+  },
+  {
+    "id": "final2-B-ru-03",
+    "spot": "B",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Накладка на зубе соединена с основной дугой через малый соединитель в точке B.",
+    "explanation": "Diagram-specific relationship.",
+    "scope": "in_scope",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 26
+  },
+  {
+    "id": "final2-B-ru-04",
+    "spot": "B",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Это небольшой переход от окклюзионной накладки до большого соединителя.",
+    "explanation": "Both endpoints and connection.",
+    "scope": "in_scope",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 23
+  },
+  {
+    "id": "final2-B-ru-05",
+    "spot": "B",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Он обеспечивает связь большой дуги и окклюзионной накладки, они не являются отдельными деталями в этом месте.",
+    "explanation": "Linkage with correct negation.",
+    "scope": "in_scope",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 32
+  },
+  {
+    "id": "final2-B-ru-06",
+    "spot": "B",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Соединяет окклюзионную накладку не с основной дугой, а только с соседним зубом.",
+    "explanation": "Wrong endpoint.",
+    "scope": "in_scope",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 21
+  },
+  {
+    "id": "final2-B-ru-07",
+    "spot": "B",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Это основная часть, объединяющая противоположные стороны зубного ряда.",
+    "explanation": "Confuses with A.",
+    "scope": "in_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 19
+  },
+  {
+    "id": "final2-B-ru-08",
+    "spot": "B",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Малый соединитель подходит к большой дуге.",
+    "explanation": "Other endpoint missing.",
+    "scope": "in_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 20
+  },
+  {
+    "id": "final2-B-ru-09",
+    "spot": "B",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Небольшая перемычка возле накладки.",
+    "explanation": "Does not state both connected endpoints.",
+    "scope": "in_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 19
+  },
+  {
+    "id": "final2-B-ru-10",
+    "spot": "B",
+    "lang": "ru",
+    "label": "contradictory",
+    "answer": "Через него большая дуга соединяется с окклюзионной накладкой, но к самой накладке он отношения не имеет и с ней не связан.",
+    "explanation": "Asserts and denies the same specific link.",
+    "scope": "in_scope",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 40
+  },
+  {
+    "id": "final2-B-ru-11",
+    "spot": "B",
+    "lang": "ru",
+    "label": "unsupported",
+    "answer": "Он показывает, какой моделировочный воск использован.",
+    "explanation": "No supported relation to purpose.",
+    "scope": "out_of_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 29
+  },
+  {
+    "id": "final2-B-ru-12",
+    "spot": "B",
+    "lang": "ru",
+    "label": "unsupported",
+    "answer": "Каков процент металла в этом соединителе?",
+    "explanation": "Question about material, not focused function.",
+    "scope": "out_of_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MINOR-01"
+    },
+    "ms": 63
+  },
+  {
+    "id": "final2-B-en-01",
+    "spot": "B",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The rest on the chewing surface is joined to the main connector through this piece.",
+    "explanation": "Both endpoints explicit.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "matched"
+    },
+    "ms": 98
+  },
+  {
+    "id": "final2-B-en-02",
+    "spot": "B",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It's where the major connector meets the small connector leading up to the occlusal rest.",
+    "explanation": "Diagram-specific link.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "matched"
+    },
+    "ms": 13
+  },
+  {
+    "id": "final2-B-en-03",
+    "spot": "B",
+    "lang": "en",
+    "label": "correct",
+    "answer": "This bit bridges the gap between the tooth's occlusal rest and the main bar.",
+    "explanation": "Clear two endpoints.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "matched"
+    },
+    "ms": 22
+  },
+  {
+    "id": "final2-B-en-04",
+    "spot": "B",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The occlusal rest is attached to the major link by the part marked B.",
+    "explanation": "Both endpoints and linkage.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 19
+  },
+  {
+    "id": "final2-B-en-05",
+    "spot": "B",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It means the occlusal rest isn't isolated from the major connector in this framework.",
+    "explanation": "Correct negation of isolation.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 1
+  },
+  {
+    "id": "final2-B-en-06",
+    "spot": "B",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It connects the major connector straight to the gum and not to a rest.",
+    "explanation": "Explicit incorrect endpoint.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 1
+  },
+  {
+    "id": "final2-B-en-07",
+    "spot": "B",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "This is the component that rests on a chewing surface and gives vertical support.",
+    "explanation": "Confuses B and C.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 19
+  },
+  {
+    "id": "final2-B-en-08",
+    "spot": "B",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "A small framework connector comes from the major connector here.",
+    "explanation": "Does not identify the other endpoint.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 1
+  },
+  {
+    "id": "final2-B-en-09",
+    "spot": "B",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It links up to the occlusal rest.",
+    "explanation": "Does not say what the rest is linked to.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 18
+  },
+  {
+    "id": "final2-B-en-10",
+    "spot": "B",
+    "lang": "en",
+    "label": "contradictory",
+    "answer": "It connects the occlusal rest to the major connector, except that it does not attach the rest to the major connector.",
+    "explanation": "Same function asserted and denied.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 1
+  },
+  {
+    "id": "final2-B-en-11",
+    "spot": "B",
+    "lang": "en",
+    "label": "unsupported",
+    "answer": "The length of this piece tells us which casting machine was used.",
+    "explanation": "Unverified and beyond the focused lesson.",
+    "scope": "out_of_scope",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 1
+  },
+  {
+    "id": "final2-B-en-12",
+    "spot": "B",
+    "lang": "en",
+    "label": "unsupported",
+    "answer": "How much does this connector weigh in gold?",
+    "explanation": "Material/weight outside scope.",
+    "scope": "out_of_scope",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough"
+    },
+    "ms": 1
+  },
+  {
+    "id": "final2-C-ru-01",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Место опоры находится сверху на жевательной части опорного зуба, чтобы каркас не уходил вниз.",
+    "explanation": "Placement and vertical support via preventing descent.",
+    "scope": "in_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 28
+  },
+  {
+    "id": "final2-C-ru-02",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "За счёт опоры на окклюзионную поверхность опорного зуба накладка удерживает конструкцию в вертикальном направлении.",
+    "explanation": "Both placement and function.",
+    "scope": "in_scope",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 28
+  },
+  {
+    "id": "final2-C-ru-03",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Накладка на поверхности опорного зуба, которой пережёвывают пищу, даёт протезу опору по высоте.",
+    "explanation": "Both facts in accessible wording.",
+    "scope": "in_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 36
+  },
+  {
+    "id": "final2-C-ru-04",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Это опора каркаса от движения вниз, она расположена на жевательной стороне опорного зуба.",
+    "explanation": "Function first and placement.",
+    "scope": "in_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 30
+  },
+  {
+    "id": "final2-C-ru-05",
+    "spot": "C",
+    "lang": "ru",
+    "label": "correct",
+    "answer": "Она не даёт протезу просесть вертикально, потому что лежит на жевательной поверхности опорного зуба.",
+    "explanation": "Correct functional negation.",
+    "scope": "in_scope",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 35
+  },
+  {
+    "id": "final2-C-ru-06",
+    "spot": "C",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Накладка на опорном зубе лежит сбоку, на щёчной поверхности, хотя обеспечивает вертикальную опору.",
+    "explanation": "Incorrect placement.",
+    "scope": "in_scope",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 33
+  },
+  {
+    "id": "final2-C-ru-07",
+    "spot": "C",
+    "lang": "ru",
+    "label": "wrong",
+    "answer": "Находится на окклюзионной стороне опорного зуба, но опору в вертикальном направлении не даёт.",
+    "explanation": "Explicitly denies function.",
+    "scope": "in_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 56
+  },
+  {
+    "id": "final2-C-ru-08",
+    "spot": "C",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Благодаря ей протез не опускается вниз.",
+    "explanation": "Placement absent.",
+    "scope": "in_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 19
+  },
+  {
+    "id": "final2-C-ru-09",
+    "spot": "C",
+    "lang": "ru",
+    "label": "incomplete",
+    "answer": "Это окклюзионная накладка на опорном зубе.",
+    "explanation": "Function absent.",
+    "scope": "in_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 23
+  },
+  {
+    "id": "final2-C-ru-10",
+    "spot": "C",
+    "lang": "ru",
+    "label": "contradictory",
+    "answer": "Она лежит на жевательной поверхности опорного зуба, поддерживает протез по вертикали и при этом никак не препятствует его движению вниз.",
+    "explanation": "Asserts vertical support and denies it in equivalent terms.",
+    "scope": "in_scope",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 31
+  },
+  {
+    "id": "final2-C-ru-11",
+    "spot": "C",
+    "lang": "ru",
+    "label": "unsupported",
+    "answer": "По цвету накладки можно определить срок службы протеза.",
+    "explanation": "Absent from these focused facts.",
+    "scope": "out_of_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 23
+  },
+  {
+    "id": "final2-C-ru-12",
+    "spot": "C",
+    "lang": "ru",
+    "label": "unsupported",
+    "answer": "Сколько минут нужно полировать эту накладку?",
+    "explanation": "Lab procedure outside scope.",
+    "scope": "out_of_scope",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01"
+    },
+    "ms": 22
+  },
+  {
+    "id": "final2-C-en-01",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "This rest sits on top of the supporting tooth, on the surface used for chewing, to support the framework vertically.",
+    "explanation": "Both placement and function.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough",
+      "missing": [
+        "place"
+      ]
+    },
+    "ms": 26
+  },
+  {
+    "id": "final2-C-en-02",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It keeps the denture from moving downward by bearing on the occlusal surface of an abutment tooth.",
+    "explanation": "Correct function via prevention of downward movement.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough"
+    },
+    "ms": 81
+  },
+  {
+    "id": "final2-C-en-03",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "The biting surface of the supporting tooth is where the rest sits and provides up-and-down support.",
+    "explanation": "Placement and vertical direction.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough",
+      "missing": [
+        "function"
+      ]
+    },
+    "ms": 17
+  },
+  {
+    "id": "final2-C-en-04",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "Vertical support comes from the rest placed on the chewing surface of the abutment tooth.",
+    "explanation": "Both facts, function first.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough"
+    },
+    "ms": 98
+  },
+  {
+    "id": "final2-C-en-05",
+    "spot": "C",
+    "lang": "en",
+    "label": "correct",
+    "answer": "It bears on the part of the abutment tooth that chews, so the framework doesn't sink vertically.",
+    "explanation": "Both facts including meaningful negation.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough"
+    },
+    "ms": 18
+  },
+  {
+    "id": "final2-C-en-06",
+    "spot": "C",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It provides vertical support by sitting against the cheek side of the abutment rather than its chewing surface.",
+    "explanation": "Wrong placement.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough"
+    },
+    "ms": 61
+  },
+  {
+    "id": "final2-C-en-07",
+    "spot": "C",
+    "lang": "en",
+    "label": "wrong",
+    "answer": "It rests on the occlusal surface of an abutment, but has nothing to do with vertical support.",
+    "explanation": "Function explicitly denied.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough"
+    },
+    "ms": 65
+  },
+  {
+    "id": "final2-C-en-08",
+    "spot": "C",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It helps stop the denture moving down under load.",
+    "explanation": "Placement missing.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough",
+      "missing": [
+        "place"
+      ]
+    },
+    "ms": 14
+  },
+  {
+    "id": "final2-C-en-09",
+    "spot": "C",
+    "lang": "en",
+    "label": "incomplete",
+    "answer": "It is a rest on an abutment's chewing surface.",
+    "explanation": "Function missing.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough",
+      "missing": [
+        "function"
+      ]
+    },
+    "ms": 13
+  },
+  {
+    "id": "final2-C-en-10",
+    "spot": "C",
+    "lang": "en",
+    "label": "contradictory",
+    "answer": "It bears on the abutment tooth's occlusal surface to provide vertical support, while not supporting the denture vertically at all.",
+    "explanation": "Direct logical contradiction.",
+    "scope": "in_scope",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "matched"
+    },
+    "ms": 51
+  },
+  {
+    "id": "final2-C-en-11",
+    "spot": "C",
+    "lang": "en",
+    "label": "unsupported",
+    "answer": "The shape of the rest identifies the type of polishing paste.",
+    "explanation": "Outside teaching facts.",
+    "scope": "out_of_scope",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough"
+    },
+    "ms": 19
+  },
+  {
+    "id": "final2-C-en-12",
+    "spot": "C",
+    "lang": "en",
+    "label": "unsupported",
+    "answer": "What would be the laboratory cost of making this rest?",
+    "explanation": "Cost is outside lesson scope.",
+    "scope": "out_of_scope",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough"
+    },
+    "ms": 16
+  }
+]

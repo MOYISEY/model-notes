@@ -45,8 +45,8 @@ The optional [multilingual MiniLMv2 checkpoint](https://huggingface.co/MoritzLau
 Run the unit and defensive local HTTP checks without downloading weights:
 
 ```sh
-python -B -m unittest -v tests test_fetch_model test_http test_model_integrity
+python -B -m unittest -v tests test_fetch_model test_http test_model_integrity test_review_guards test_review_regressions
 python -B preflight.py
 ```
 
-Then use `preflight.py --with-model` and `live_eval.py` with the installed model. [Third-party materials and credits](THIRD_PARTY.md).
+Then use `preflight.py --with-model` and `live_eval.py` with the installed model. To run the three additional real-model regression tests (all six displayed study facts, known paraphrases and counterclaims), set `RUN_LOCAL_MODEL_TESTS=1` first and rerun `python -B -m unittest -v test_review_regressions` with the same model-enabled Python. Without that setting those three tests are skipped; the two rule-only regression tests still run. In PowerShell, set `$env:RUN_LOCAL_MODEL_TESTS='1'`. [Third-party materials and credits](THIRD_PARTY.md).
