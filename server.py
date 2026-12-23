@@ -14,6 +14,7 @@ FILES = {
     "style.css": "text/css",
     "favicon.svg": "image/svg+xml",
     "app.js": "text/javascript",
+    "feedback.mjs": "text/javascript",
     "notes.json": "application/json",
     "view.js": "text/javascript",
     "mesh.js": "text/javascript",
@@ -799,7 +800,7 @@ def _coverage_one(spot,a):
             first=bool(_A_EN_LINK.search(a) or _A_EN_BRIDGE.search(a) or re.search(r"\b(?:continuous|connected|connection|links?|ties?|together|unit(?:e|es|ed)|attach\w*|single\s+(?:framework|structure|assembly)|one\s+(?:framework|structure|assembly|unit))\b",a))
             second=bool(_EN_BOTH_SIDES.search(a) or re.search(r"\b(?:cross[- ]arch|two\s+outer\s+sides|(?:opposite|opposing)\s+(?:ends|portions|groups|sections|sides|halves)|(?:either|each)\s+sides?|all\s+the\s+way\s+across|across\s+(?:it|the\s+arch))\b",a))
         else:
-            first=bool(_A_RU_AFFIRM.search(a) or _A_RU_BRIDGE.search(a) or re.search(r"\b(?:сцеп\w*|связ\w*|соедин\w*|скреп\w*|общ\w*\s+(?:каркас\w*|конструкци\w*|связ\w*)|един\w*\s+(?:целое|каркас\w*))\b",a))
+            first=bool(_A_RU_AFFIRM.search(a) or _A_RU_BRIDGE.search(a) or re.search(r"\b(?:сцеп\w*|связ\w*|соедин\w*|скреп\w*|общ\w*\s+(?:каркас\w*|конструкци\w*|связ\w*)|един\w*\s+(?:цел\w*|каркас\w*))\b",a))
             second=bool(_RU_BOTH_SIDES.search(a) or _A_RU_SIDE_ALT.search(a) or re.search(r"\b(?:по\s+разн\w*\s+сторон\w*|разн\w*\s+(?:кра\w*|конц\w*|участк\w*)|двух\s+противоположн\w*\s+участк\w*|с\s+одн\w*\s+сторон\w*|левой\s+и\s+правой|одн\w*\s+половин\w*\b.{0,70}\bдруг\w*)\b",a))
         return first,second
     if spot=="B":
@@ -824,8 +825,28 @@ def coverage(spot,answer):
     corrected=_coverage_one(spot,normalize_concepts(answer))
     return tuple(x or y for x,y in zip(raw,corrected))
 
+def explicit_conflict(spot,answer):
+    """Narrow explanation for a directly stated competing concept. Not a general grading rule."""
+    a=answer.lower()
+    if spot=="B" and re.search(r"\b(?:instead of|rather than)\s+(?:the\s+)?(?:main|major|principal|primary)\s+(?:connector|bar)\b|\bвместо\s+(?:больш\w*|главн\w*|основн\w*)\s+(?:соединител\w*|дуг\w*)\b",a):
+        # Don't guess the meaning of a negated or multi-clause correction.
+        if not re.search(r"\b(?:not|never|no|не|нет)\b",a):return "b_conflict"
+    if spot=="A":
+        # "Both sides" does not mean joined across the arch if the answer
+        # expressly says the two groups are not linked to one another.
+        if re.search(r"\b(?:not|never)\s+(?:to|with)\s+(?:each other|one another)\b|\b(?:independently|separately)\b.{0,45}\b(?:not|never)\s+(?:linked|joined|connected|to|with)\b|\bне\s+(?:соедин\w*|связ\w*)\s+(?:их\s+)?(?:между\s+собой|друг\s+с\s+другом)\b",a):
+            return "a_conflict"
+    if spot=="A" and re.search(r"\b(?:only|solely|exclusively)\b.{0,40}\b(?:on|within|of|in)\s+(?:the\s+)?(?:left|right|one|same)\s+(?:side|half)\b|\b(?:только|исключительно|лишь)\b.{0,40}\b(?:одн\w*|лев\w*|прав\w*)\s+(?:сторон\w*|половин\w*)\b",a):
+        if not re.search(r"\b(?:not|never|no|не|нет)\b",a):return "a_conflict"
+    if spot=="C" and re.search(r"\b(?:only|solely)\s+(?:horizontal|lateral|sideways)\s+support\b|\b(?:только|лишь)\s+(?:горизонтальн\w*|боков\w*)\s+опор\w*\b",a):
+        if not re.search(r"\b(?:not|never|no|не|нет)\b",a):return "c_conflict"
+    return None
+
 def coverage_result(spot,answer,result):
     if result["status"] not in ("matched","partial","not_enough") or result.get("uncheckedClaim") or result.get("feedbackCode")=="secondary_unavailable":return result
+    conflict=explicit_conflict(spot,answer)
+    if conflict:
+        return {"status":"not_enough","noteId":result["noteId"],"feedbackCode":conflict}
     first,second=coverage(spot,answer)
     if first and second:
         # Don't say a required concept was absent when the learner expressed it.
@@ -838,10 +859,33 @@ def coverage_result(spot,answer,result):
         return {"status":"partial","noteId":result["noteId"],"feedbackCode":code}
     return {"status":"not_enough","noteId":result["noteId"],"feedbackCode":"compare_criterion"}
 
+def context_a_recovery(spot,answer,result):
+    """Contextual entailment for a short cross-arch explanation.
+    The exercise supplies the framework context; exact wording is not required.
+    Never promote a denied, additional or competing claim.
+    """
+    if spot!="A" or result.get("feedbackCode")!="both_terms_unconfirmed" or result.get("uncheckedClaim"):
+        return result
+    english=not _NO_CYRILLIC.search(answer)
+    if not _positive_only(spot,answer,english) or hard_veto({"spot":spot,"answer":answer}):
+        return result
+    normalized=normalize_concepts(answer)
+    # Require an explicit relation and a framework reference in the answer.
+    if english:
+        if not re.search(r"\b(?:connect\w*|join\w*|link\w*|attach\w*|unit\w*)\b",normalized) or not re.search(r"\b(?:framework|denture|metalwork|arch)\b",normalized):return result
+        hypotheses=("It connects the opposite sides of the framework.","It joins the left and right parts of the framework.")
+    else:
+        if not re.search(r"\b(?:соедин\w*|объедин\w*|связ\w*|скреп\w*)\b",normalized) or not re.search(r"\b(?:каркас\w*|протез\w*|дуг\w*|конструкци\w*)\b",normalized):return result
+        hypotheses=("Детали на противоположных сторонах каркаса соединяются.","Правая и левая части каркаса объединены.")
+    scores=MODEL.score_many([(answer,h) for h in hypotheses])
+    if any(s["entailment"]>=.78 and s["contradiction"]<=.08 for s in scores):
+        return {"status":"matched","noteId":result["noteId"]}
+    return result
+
 def review(spot,answer):
     initial=_review_v3(spot,answer)
     try:
-        return coverage_result(spot,answer,_review_v4(spot,answer,initial))
+        return context_a_recovery(spot,answer,coverage_result(spot,answer,_review_v4(spot,answer,initial)))
     except Exception:
         if initial["status"]=="matched" and hard_veto({"spot":spot,"answer":answer}):
             return {"status":"not_enough","noteId":NOTES[spot]["id"],"feedbackCode":"compare_criterion"}

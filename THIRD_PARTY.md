@@ -2,7 +2,7 @@
 
 ## Language model and Python packages
 
-The optional local answer checker uses the following packages and checkpoint. They are downloaded from their respective upstream projects, not copied into this repository.
+The optional local answer checker uses the following packages; the earlier MiniLM checkpoint is historical. They are downloaded from their respective upstream projects, not copied into this repository.
 
 | Component | Upstream source and published license |
 | --- | --- |
@@ -29,4 +29,4 @@ The prepared English demo uses synthesized narration from [Piper's en_US-ljspeec
 
 This attribution list describes third-party materials only; it does not grant a license for the project's own code or assets.
 
-Experimental v4 also uses [mDeBERTa 2mil7](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7) (MIT), ONNX revision `b5113eb38ab63efdd7f280f8c144ea8b13f978ce`, and [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT) with [Xenova ONNX conversion](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78). No model weights are redistributed.
+The current checker uses [mDeBERTa 2mil7](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7) (MIT), ONNX revision `b5113eb38ab63efdd7f280f8c144ea8b13f978ce`, and [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT) with [Xenova ONNX conversion](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78). No model weights are redistributed.

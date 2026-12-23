@@ -1,0 +1,51 @@
+test_correct_paraphrases_and_typos_still_have_both_required_concepts (test_coverage.CoverageGate.test_correct_paraphrases_and_typos_still_have_both_required_concepts) ... ok
+test_explicit_conflicts_do_not_get_full_confirmation (test_coverage.CoverageGate.test_explicit_conflicts_do_not_get_full_confirmation) ... ok
+test_incomplete_cannot_be_fully_confirmed_even_when_model_accepts (test_coverage.CoverageGate.test_incomplete_cannot_be_fully_confirmed_even_when_model_accepts) ... ok
+test_exhausted_retry_leaves_previous_file_untouched (test_fetch_model.ModelDownloadTest.test_exhausted_retry_leaves_previous_file_untouched) ... ok
+test_overlong_response_is_not_installed (test_fetch_model.ModelDownloadTest.test_overlong_response_is_not_installed) ... ok
+test_retries_incomplete_http_read_and_replaces_corrupt_cache (test_fetch_model.ModelDownloadTest.test_retries_incomplete_http_read_and_replaces_corrupt_cache) ... ok
+test_same_size_corruption_rejected_and_retried (test_fetch_model.ModelDownloadTest.test_same_size_corruption_rejected_and_retried) ... ok
+test_short_response_never_becomes_the_model (test_fetch_model.ModelDownloadTest.test_short_response_never_becomes_the_model) ... ok
+test_valid_cached_file_does_not_use_network (test_fetch_model.ModelDownloadTest.test_valid_cached_file_does_not_use_network) ... ok
+test_invalid_json_and_shape_are_rejected_before_inference (test_http.LocalHTTPTest.test_invalid_json_and_shape_are_rejected_before_inference) ... ok
+test_invalid_message_framing_is_rejected_before_inference (test_http.LocalHTTPTest.test_invalid_message_framing_is_rejected_before_inference) ... ok
+test_local_browser_and_cli (test_http.LocalHTTPTest.test_local_browser_and_cli) ... ok
+test_static_allowlist_and_response_headers (test_http.LocalHTTPTest.test_static_allowlist_and_response_headers) ... ok
+test_untrusted_origin_is_rejected_before_inference (test_http.LocalHTTPTest.test_untrusted_origin_is_rejected_before_inference) ... ok
+test_wrong_missing_duplicate_host_is_forbidden (test_http.LocalHTTPTest.test_wrong_missing_duplicate_host_is_forbidden) ... ok
+test_counterclaims_do_not_get_full_confirmation (test_hybrid_guards.HybridGuard.test_counterclaims_do_not_get_full_confirmation) ... ok
+test_dangling_adjective_gets_hint (test_hybrid_guards.HybridGuard.test_dangling_adjective_gets_hint) ... ok
+test_secondary_failure_preserves_primary_and_explains_uncertainty (test_hybrid_guards.SecondaryFailure.test_secondary_failure_preserves_primary_and_explains_uncertainty) ... [0;93m2026-12-24 02:23:49.265957221 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+ok
+test_missing_asset_fails_closed_and_drops_stale_model (test_model_integrity.ModelIntegrityTest.test_missing_asset_fails_closed_and_drops_stale_model) ... ok
+test_same_size_corruption_prevents_loading (test_model_integrity.ModelIntegrityTest.test_same_size_corruption_prevents_loading) ... ok
+test_valid_fixture_is_passed_to_loader (test_model_integrity.ModelIntegrityTest.test_valid_fixture_is_passed_to_loader) ... ok
+test_false_confirmations_from_development_rejected (test_review_guards.GuardTests.test_false_confirmations_from_development_rejected) ... ok
+test_relevant_denials_and_competing_endpoints (test_review_guards.GuardTests.test_relevant_denials_and_competing_endpoints) ... ok
+test_supported_answers_and_denial_of_irrelevant_function_not_banned (test_review_guards.GuardTests.test_supported_answers_and_denial_of_irrelevant_function_not_banned) ... ok
+test_all_six_displayed_facts (test_review_regressions.RealReviewRegressions.test_all_six_displayed_facts) ... ok
+test_extra_claims_on_real_model (test_review_regressions.RealReviewRegressions.test_extra_claims_on_real_model) ... ok
+test_known_counterclaims (test_review_regressions.RealReviewRegressions.test_known_counterclaims) ... ok
+test_known_valid_paraphrases (test_review_regressions.RealReviewRegressions.test_known_valid_paraphrases) ... ok
+test_counterclaims_override_entailment (test_review_regressions.ReviewGuardRegressions.test_counterclaims_override_entailment) ... ok
+test_extra_claims_do_not_receive_full_confirmation (test_review_regressions.ReviewGuardRegressions.test_extra_claims_do_not_receive_full_confirmation) ... ok
+test_lexical_match_cannot_bypass_nli (test_review_regressions.ReviewGuardRegressions.test_lexical_match_cannot_bypass_nli) ... ok
+test_specific_hints_without_guessing (test_semantic_feedback.Feedback.test_specific_hints_without_guessing) ... ok
+test_incomplete_user_example (test_semantic_feedback.RealFeedback.test_incomplete_user_example) ... ok
+test_paraphrases (test_semantic_feedback.RealFeedback.test_paraphrases) ... ok
+test_same_side_denial (test_semantic_feedback.RealFeedback.test_same_side_denial) ... ok
+test_en_rules_allow_supported_phrasing (tests.ReviewTest.test_en_rules_allow_supported_phrasing) ... ok
+test_en_rules_dont_promote_negations_or_incomplete_answers (tests.ReviewTest.test_en_rules_dont_promote_negations_or_incomplete_answers) ... ok
+test_exception (tests.ReviewTest.test_exception) ... ok
+test_explicit_clinical_and_measurement_requests_stay_out_of_scope (tests.ReviewTest.test_explicit_clinical_and_measurement_requests_stay_out_of_scope) ... ok
+test_normal_punctuation_and_words_reach_model (tests.ReviewTest.test_normal_punctuation_and_words_reach_model) ... ok
+test_ordinary_context_does_not_block_answers (tests.ReviewTest.test_ordinary_context_does_not_block_answers) ... ok
+test_own_id (tests.ReviewTest.test_own_id) ... ok
+test_substring_is_not_scope_guard (tests.ReviewTest.test_substring_is_not_scope_guard) ... ok
+test_unsupported (tests.ReviewTest.test_unsupported) ... ok
+test_without_model (tests.ReviewTest.test_without_model) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 28.938s
+
+OK

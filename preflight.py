@@ -63,7 +63,7 @@ def main():
         for literal in ("Разбери каркас", 'data-spot="A"', 'data-spot="B"', 'data-spot="C"', "Открыть 3D-вид"):
             if literal not in page:
                 raise RuntimeError(f"на стартовой странице нет {literal}")
-        for path in ("/style.css","/app.js","/view.js","/mesh.js","/framework.js","/favicon.svg"):
+        for path in ("/style.css","/app.js","/feedback.mjs","/view.js","/mesh.js","/framework.js","/favicon.svg"):
             if not call(path).strip():
                 raise RuntimeError(f"пустой ресурс {path}")
         with opener.open(url + "/model-notes-framework.glb", timeout=5) as response:

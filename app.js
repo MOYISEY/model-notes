@@ -1,3 +1,4 @@
+import {spellingSuggestions} from './feedback.mjs';
 const $=id=>document.getElementById(id);
 const initial={A:'RPD-MAJOR-01',B:'RPD-MINOR-01',C:'RPD-REST-01'};
 const answers={};
@@ -46,18 +47,21 @@ const strings={
     sessionStatus:{matched:'Основная мысль распознана',partial:'Частично распознано',not_enough:'Смысл не подтверждён',unsupported:'Вне упражнения',unavailable:'Проверка недоступна'},
     reading:'Режим чтения откроет название и ответ без проверки.', noteError:'Не удалось загрузить заметки.',
     checking:'Проверяю смысл ответа…', changed:'Ответ изменился. Проверь его ещё раз.',
-    sourceFact:'Источник заметки', sourceHint:'Источник подсказки', noteInRu:'Пока эта заметка доступна только на русском.',
+    spelling:'Возможные опечатки (отдельно от проверки смысла)', applySpelling:'Внести исправления в ответ', sourceFact:'Источник заметки', sourceHint:'Источник подсказки', noteInRu:'Пока эта заметка доступна только на русском.',
     uncheckedClaim:'Основная мысль распознана, но весь ответ не подтверждён. Сверь дополнительное утверждение с заметкой.',
     diagnostic:{
-      a_sides:'Ты упомянул соединение. Уточни, что дуга объединяет правую и левую стороны каркаса.',
-      a_link:'Ты упомянул стороны каркаса. Объясни, как их связывает выделенная дуга.',
-      b_main:'В ответе есть накладка. Уточни второй конец связи: большой соединитель (основная дуга).',
-      b_rest:'В ответе есть большой соединитель. Уточни, что к нему примыкает окклюзионная накладка.',
-      c_support:'Ты упомянул поверхность зуба. Добавь, что накладка обеспечивает вертикальную опору и препятствует проседанию.',
-      c_place:'Ты упомянул опору. Уточни, что накладка лежит на жевательной поверхности зуба.',
-      both_terms_unconfirmed:'Ты упомянул ключевые понятия. ИИ не смог подтвердить, что они правильно связаны. Это не означает, что ответ неверен. Сверь формулировку с критерием ниже.',
-      secondary_unavailable:'Дополнительная проверка формулировки недоступна. Это не означает, что ответ неверен. Сверь его с критерием ниже или повтори попытку.',
-      compare_criterion:'Не удалось подтвердить смысл автоматически. Это не означает, что ответ неверен. Сверь его с критерием ниже.'
+      a_conflict:'Проверь связь между двумя сторонами: проследи длинную дугу от одного конца к другому.',
+      b_conflict:'Ты исключил основной соединитель. Проследи короткую перемычку от накладки: где находится её другой конец?',
+      c_conflict:'Ты указал только горизонтальную опору. Подумай, что происходит с протезом при вертикальной нагрузке.',
+      a_sides:'Связь между деталями описана не полностью. Проследи длинную дугу: какие две стороны каркаса она объединяет?',
+      a_link:'Уточни действие выделенной дуги: она объединяет или разделяет эти стороны?',
+      b_main:'Проследи перемычку от накладки. К какому элементу каркаса ведёт другой конец?',
+      b_rest:'Проследи перемычку от основной дуги к зубу. Какую деталь она соединяет с дугой?',
+      c_support:'Уточни функцию накладки: какое движение протеза она ограничивает при нагрузке?',
+      c_place:'Уточни расположение: на какой поверхности зуба находится накладка?',
+      both_terms_unconfirmed:'Ты упомянул ключевые понятия. ИИ не смог подтвердить, что они правильно связаны. Это не означает, что ответ неверен. При желании раскрой критерий под ответом.',
+      secondary_unavailable:'Дополнительная проверка формулировки недоступна. Это не означает, что ответ неверен. Раскрой критерий под ответом или повтори попытку.',
+      compare_criterion:'Не удалось подтвердить смысл автоматически. Это не означает, что ответ неверен. Раскрой критерий под ответом.'
     },
     missing:{place:'Добавь, где находится выделенная деталь.', function:'Добавь, что делает выделенная деталь.'},
     result:{
@@ -90,18 +94,21 @@ const strings={
     sessionStatus:{matched:'Key idea recognized',partial:'Partly recognized',not_enough:'Meaning unconfirmed',unsupported:'Outside exercise',unavailable:'Checker unavailable'},
     reading:'Reading mode shows the part’s name and answer without checking yours.', noteError:'The study notes could not be loaded.',
     checking:'Checking the meaning of your answer…', changed:'Your answer changed. Check it again.',
-    sourceFact:'Source for this note', sourceHint:'Source for this hint', noteInRu:'This note is currently available in Russian only.',
+    spelling:'Possible spelling slips (separate from meaning)', applySpelling:'Apply spelling suggestions', sourceFact:'Source for this note', sourceHint:'Source for this hint', noteInRu:'This note is currently available in Russian only.',
     uncheckedClaim:'The key idea was recognized, but the full answer is unconfirmed. Compare the additional claim with the note.',
     diagnostic:{
-      a_sides:'You mentioned a connection. Specify that the bar joins the left and right sides of the framework.',
-      a_link:'You mentioned the sides. Explain how the highlighted bar links them.',
-      b_main:'You mentioned the rest. Specify the other end of the link: the major connector (main bar).',
-      b_rest:'You mentioned the major connector. Specify that the occlusal rest connects to it.',
-      c_support:'You mentioned the tooth surface. Add what the highlighted part does: it provides vertical support and resists downward movement.',
-      c_place:'You mentioned support. Add where the highlighted part sits: on the chewing surface of a tooth.',
-      both_terms_unconfirmed:'You mentioned the key concepts. The checker could not confirm how they are related. That does not mean your answer is wrong. Compare your explanation with the criterion below.',
-      secondary_unavailable:'The additional wording check is unavailable. This does not mean your answer is wrong. Compare it with the criterion below or try again.',
-      compare_criterion:'The meaning could not be confirmed automatically. This does not mean your answer is wrong. Compare it with the criterion below.'
+      a_conflict:'Check the connection between the two sides. Trace the long bar from one end to the other.',
+      b_conflict:'You excluded the main connector. Follow the short link from the rest to its other end.',
+      c_conflict:'You described only horizontal support. What happens under vertical load?',
+      a_sides:'Follow the long bar. Which two sides of the framework does it join?',
+      a_link:'What does the highlighted bar do to those sides: join them or separate them?',
+      b_main:'Follow the link from the rest. Which framework component sits at its other end?',
+      b_rest:'Follow the link from the main bar toward the tooth. Which component does it connect to?',
+      c_support:'Which movement of the denture does the rest resist under load?',
+      c_place:'Which surface of the tooth does the highlighted rest sit on?',
+      both_terms_unconfirmed:'You mentioned the key concepts. The checker could not confirm how they are related. That does not mean your answer is wrong. Open the criterion below if you want to compare.',
+      secondary_unavailable:'The additional wording check is unavailable. This does not mean your answer is wrong. Open the criterion below or try again.',
+      compare_criterion:'The meaning could not be confirmed automatically. This does not mean your answer is wrong. Open the criterion below to compare.'
     },
     missing:{place:'Add where the highlighted part sits.', function:'Add what the highlighted part does.'},
     result:{
@@ -280,13 +287,37 @@ function renderFeedback(){
   if(status==='matched') p.className='match-status';
   box.append(p);
   if(!['matched','partial','not_enough'].includes(status))return;
+  const slips=spellingSuggestions(feedback.answer??'');
+  if(slips.length){
+    const section=document.createElement('div');section.className='spelling-feedback';
+    appendText(section,'p',copy().spelling,'lesson-caption');
+    const list=document.createElement('ul');
+    for(const {from,to} of slips)appendText(list,'li',from+' → '+to);
+    section.append(list);
+    const apply=appendText(section,'button',copy().applySpelling,'plain');apply.type='button';
+    const reviewedAnswer=feedback.answer;
+    apply.addEventListener('click',()=>{
+      const field=$('answer');
+      if(field.value.trim()!==reviewedAnswer)return;
+      const replacements=new Map(slips.map(({from,to})=>[from,to]));
+      field.value=field.value.replace(/[\p{L}]+/gu,word=>replacements.get(word)??word);
+      field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();
+    });
+    box.append(section);
+  }
   const note=notes?.[active]; if(!note)return;
   const {data,lang}=localized(note);
   const explanation=document.createElement('p');
   explanation.lang=lang; explanation.className='source-copy';
-  explanation.textContent=feedbackCode ? data.criterion : missing ? copy().missing[missing] : data[status==='matched'||uncheckedClaim?'fact':'hint'];
-  if(missing&&!feedbackCode)explanation.lang=language;
-  box.append(explanation,sourceLink(note,copy()[status==='matched'||uncheckedClaim?'sourceFact':'sourceHint']));
+  // Guided diagnostic already supplies the next step. The complete source
+  // criterion remains in an explicit disclosure rather than being forced on
+  // the learner after their first incomplete attempt.
+  if(!feedbackCode || status==='matched' || uncheckedClaim){
+    explanation.textContent=missing ? copy().missing[missing] : data[status==='matched'||uncheckedClaim?'fact':'hint'];
+    if(missing)explanation.lang=language;
+    box.append(explanation);
+  }
+  box.append(sourceLink(note,copy()[status==='matched'||uncheckedClaim?'sourceFact':'sourceHint']));
 }
 function renderNote(){
   const note=notes?.[active];
@@ -329,7 +360,7 @@ $('review').addEventListener('submit',async e=>{
     const missing=spot==='C' && ['partial','not_enough'].includes(status) &&
       Array.isArray(result.missing) && result.missing.length===1 && Object.hasOwn(copy().missing,result.missing[0]) ? result.missing[0] : null;
     const uncheckedClaim=status==='partial' && result.uncheckedClaim===true;
-    const allowed={A:['a_link','a_sides'],B:['b_rest','b_main'],C:['c_place','c_support']}[spot];
+    const allowed={A:['a_link','a_sides','a_conflict'],B:['b_rest','b_main','b_conflict'],C:['c_place','c_support','c_conflict']}[spot];
     const feedbackCode=!uncheckedClaim&&['partial','not_enough'].includes(status)&&[...allowed,'compare_criterion','secondary_unavailable','both_terms_unconfirmed'].includes(result.feedbackCode)?result.feedbackCode:null;
     feedback={answer,status,missing,uncheckedClaim,feedbackCode};
     updateHistory(spot,status);

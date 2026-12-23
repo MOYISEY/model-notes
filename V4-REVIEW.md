@@ -1,4 +1,4 @@
-# Private candidate: the answer checker, not the design
+# Answer checker: model comparison, feedback and limitations
 
 The learner should be able to explain a part in their own words. For the original incomplete B example, the checker now points to the missing endpoint instead of asking the student to repeat the textbook.
 
@@ -12,7 +12,7 @@ The browser loads the NLI model and runtime (roughly 383 MB) first; harder answe
 
 ## Results
 
-| Dataset | Previous PR #5: correct accepted | Private v4: correct accepted | Non-correct matched by v4 |
+| Dataset | Previous PR #5: correct accepted | v4: correct accepted | Non-correct matched by v4 |
 |---|---:|---:|---:|
 | historical diagnostic replay (460) | 135/174 | 163/174 | 0/286 |
 | 48-case first independent comparison, later opened for corrections | 11/24 | 20/24 | 0/24 after guards |
@@ -32,7 +32,7 @@ python -B preflight.py --with-model
 python -B live_eval.py
 ```
 
-The separately packaged browser build was tested using the exact hash-verified model files served from a same-origin fixture, not a public rollout. The currently published site remains the previous version. No submission has been sent.
+The separately packaged browser build was tested using the exact hash-verified model files served from a same-origin fixture, not a measurement of the public rollout. The live site is linked in README.
 
 ## Follow-up download and recovery check
 
@@ -44,7 +44,7 @@ A primary fetch outage, a truncated response and a same-length corrupted file al
 
 90 balanced synthetic questions plus 12 focused B cases were exercised through the actual HTTP endpoint. Categories deliberately include fully correct, equivalent paraphrases, correct answers with spelling mistakes, missing one required element, and explicit wrong answers. The first 60-case run exposed four incomplete explanations wrongly confirmed; a second set exposed two further vague B answers. We added a bounded completeness gate with spelling-tolerant concept detection: the model cannot fully confirm a statement missing either required concept. It does not replace the answer before model inference. When both concepts are mentioned but the models remain uncertain, the interface says so without calling the answer wrong. The cases were replayed after fixes, so these results are diagnostic rather than independent accuracy.
 
-Use `python -B qa/v4_stress_http.py qa/v4-stress-60.json qa/v4-stress-30.json qa/v4-stress-B12.json`. All inputs and category-level outputs are included in the private review evidence. No public update or submission has occurred.
+Use `python -B qa/v4_stress_http.py qa/v4-stress-60.json qa/v4-stress-30.json qa/v4-stress-B12.json`. Inputs are in the QA directory. See the final checks for the most recent verification.
 
 After the coverage and endpoint refinements, the actual local HTTP replay reports:
 - exact: 18/18 matched;

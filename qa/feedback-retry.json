@@ -1,0 +1,11 @@
+[
+ ["A","ru","typo_retry","Соединяет детали на противоположных сторонах каркаса.","matched"],
+ ["A","en","typo_retry","It connects the opposite sides of the framework.","matched"],
+ ["A","ru","paraphrase","Благодаря длинной дуге обе половины металлической конструкции становятся единым целым.","matched"],
+ ["B","en","contrast","It connects the occlusal rest to a resin denture base rather than the major connector.","not_matched"],
+ ["B","ru","contrast","Ведёт от накладки к пластмассовой части вместо большого соединителя.","not_matched"],
+ ["B","en","right_contrast","It connects the tooth rest to the major connector rather than the acrylic base.","matched"],
+ ["A","en","contrast","It joins framework parts solely within the left half.","not_matched"],
+ ["C","ru","contrast","Лежит на зубе, обеспечивает только горизонтальную опору.","not_matched"],
+ ["C","en","contrast","It gives only horizontal support along the chewing surface.","not_matched"]
+]

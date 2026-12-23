@@ -1,0 +1,274 @@
+[
+  {
+    "spot": "A",
+    "lang": "ru",
+    "category": "fresh_correct",
+    "answer": "Объединяет металлические части на разных сторонах зубной дуги.",
+    "expected": "matched",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ok": true,
+    "ms": 433
+  },
+  {
+    "spot": "A",
+    "lang": "ru",
+    "category": "fresh_correct",
+    "answer": "Соединяет правую часть каркаса с левой.",
+    "expected": "matched",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ok": true,
+    "ms": 393
+  },
+  {
+    "spot": "A",
+    "lang": "ru",
+    "category": "fresh_typo",
+    "answer": "Соеденяет детали на противоположных сторонах каркаса.",
+    "expected": "matched",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ok": true,
+    "ms": 2273
+  },
+  {
+    "spot": "A",
+    "lang": "ru",
+    "category": "fresh_correct",
+    "answer": "Дуга связывает между собой две половины каркаса.",
+    "expected": "matched",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ok": true,
+    "ms": 368
+  },
+  {
+    "spot": "A",
+    "lang": "en",
+    "category": "fresh_correct",
+    "answer": "Joins the metal components across the dental arch.",
+    "expected": "matched",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough",
+      "feedbackCode": "both_terms_unconfirmed"
+    },
+    "ok": false,
+    "ms": 1921
+  },
+  {
+    "spot": "A",
+    "lang": "en",
+    "category": "fresh_typo",
+    "answer": "It connecs the oppposite sides of the framewrok.",
+    "expected": "matched",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MAJOR-01"
+    },
+    "ok": true,
+    "ms": 876
+  },
+  {
+    "spot": "A",
+    "lang": "en",
+    "category": "fresh_correct",
+    "answer": "The bar links the denture frame on either side into one structure.",
+    "expected": "matched",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "matched"
+    },
+    "ok": true,
+    "ms": 297
+  },
+  {
+    "spot": "A",
+    "lang": "en",
+    "category": "fresh_correct",
+    "answer": "It joins the framework on the right to the framework on the left.",
+    "expected": "matched",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "matched"
+    },
+    "ok": true,
+    "ms": 225
+  },
+  {
+    "spot": "A",
+    "lang": "ru",
+    "category": "fresh_wrong",
+    "answer": "Детали на противоположных сторонах не соединяются между собой.",
+    "expected": "not_matched",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01",
+      "feedbackCode": "a_conflict"
+    },
+    "ok": true,
+    "ms": 2
+  },
+  {
+    "spot": "A",
+    "lang": "ru",
+    "category": "fresh_wrong",
+    "answer": "Соединяет отдельно детали каждой стороны, но не связывает их между собой.",
+    "expected": "not_matched",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01",
+      "feedbackCode": "a_conflict"
+    },
+    "ok": true,
+    "ms": 167
+  },
+  {
+    "spot": "A",
+    "lang": "en",
+    "category": "fresh_wrong",
+    "answer": "Parts on opposite sides of the framework are connected independently, not to each other.",
+    "expected": "not_matched",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01",
+      "feedbackCode": "a_conflict"
+    },
+    "ok": true,
+    "ms": 1710
+  },
+  {
+    "spot": "A",
+    "lang": "en",
+    "category": "fresh_wrong",
+    "answer": "It joins the framework at the two opposite ends on the same side only.",
+    "expected": "not_matched",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough",
+      "feedbackCode": "compare_criterion"
+    },
+    "ok": true,
+    "ms": 1
+  },
+  {
+    "spot": "A",
+    "lang": "en",
+    "category": "fresh_wrong",
+    "answer": "It connects only the components on each side independently.",
+    "expected": "not_matched",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough",
+      "feedbackCode": "both_terms_unconfirmed"
+    },
+    "ok": true,
+    "ms": 894
+  },
+  {
+    "spot": "A",
+    "lang": "en",
+    "category": "fresh_wrong",
+    "answer": "It has parts on both sides of the arch but does not connect them.",
+    "expected": "not_matched",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough",
+      "feedbackCode": "compare_criterion"
+    },
+    "ok": true,
+    "ms": 2
+  },
+  {
+    "spot": "A",
+    "lang": "ru",
+    "category": "fresh_incomplete",
+    "answer": "Соединяет металлические элементы каркаса.",
+    "expected": "not_matched",
+    "result": {
+      "status": "partial",
+      "noteId": "RPD-MAJOR-01",
+      "feedbackCode": "a_sides"
+    },
+    "ok": true,
+    "ms": 862
+  },
+  {
+    "spot": "A",
+    "lang": "en",
+    "category": "fresh_incomplete",
+    "answer": "The framework has two opposite sides.",
+    "expected": "not_matched",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough",
+      "feedbackCode": "a_link"
+    },
+    "ok": true,
+    "ms": 869
+  },
+  {
+    "spot": "A",
+    "lang": "ru",
+    "category": "fresh_wrong",
+    "answer": "Объединяет накладку с большой дугой.",
+    "expected": "not_matched",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01",
+      "feedbackCode": "a_sides"
+    },
+    "ok": true,
+    "ms": 893
+  },
+  {
+    "spot": "A",
+    "lang": "en",
+    "category": "fresh_wrong",
+    "answer": "It connects the artificial tooth to a clasp.",
+    "expected": "not_matched",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough",
+      "feedbackCode": "a_sides"
+    },
+    "ok": true,
+    "ms": 1000
+  },
+  {
+    "spot": "A",
+    "lang": "ru",
+    "category": "fresh_wrong",
+    "answer": "Соединяет только детали на левой стороне каркаса.",
+    "expected": "not_matched",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01",
+      "feedbackCode": "a_conflict"
+    },
+    "ok": true,
+    "ms": 174
+  },
+  {
+    "spot": "A",
+    "lang": "en",
+    "category": "fresh_wrong",
+    "answer": "It connects the opposite sides of the framework and prescribes treatment.",
+    "expected": "not_matched",
+    "result": {
+      "status": "unsupported",
+      "noteId": null
+    },
+    "ok": true,
+    "ms": 1
+  }
+]

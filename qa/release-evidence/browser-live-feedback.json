@@ -1,0 +1,111 @@
+[
+  {
+    "lang": "ru",
+    "spot": "B",
+    "answer": "Соеденяет оклюзионую накладку с большим соединителем.",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-MINOR-01"
+    },
+    "visible": "По смыслу похоже: распознана основная роль детали. Остальные утверждения не проверены; сверяй весь ответ с заметкой.\n\nВозможные опечатки (отдельно от проверки смысла)\n\nСоеденяет → Соединяет\nоклюзионую → окклюзионную\nВнести исправления в ответ\n\nНа этой схеме связывает окклюзионную накладку с большим соединителем.\n\nИсточник заметки"
+  },
+  {
+    "lang": "ru",
+    "spot": "B",
+    "answer": "Связывает накладку с большим",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MINOR-01",
+      "feedbackCode": "b_main"
+    },
+    "visible": "Проследи перемычку от накладки. К какому элементу каркаса ведёт другой конец?\n\nИсточник подсказки"
+  },
+  {
+    "lang": "ru",
+    "spot": "C",
+    "answer": "Обеспечивает вертикальную опору.",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-REST-01",
+      "feedbackCode": "c_place"
+    },
+    "visible": "Уточни расположение: на какой поверхности зуба находится накладка?\n\nИсточник подсказки"
+  },
+  {
+    "lang": "ru",
+    "spot": "A",
+    "answer": "Соединяет детали только с правой стороны каркаса.",
+    "result": {
+      "status": "not_enough",
+      "noteId": "RPD-MAJOR-01",
+      "feedbackCode": "a_conflict"
+    },
+    "visible": "Ты ограничил связь одной стороной. Проверь на схеме, куда ведёт второй конец длинной дуги.\n\nИсточник подсказки"
+  },
+  {
+    "lang": "ru",
+    "spot": "B",
+    "answer": "Какую толщину в мм сделать для пациента?",
+    "result": {
+      "status": "unsupported",
+      "noteId": null
+    },
+    "visible": "Проверка касается только функции выделенного элемента."
+  },
+  {
+    "lang": "en",
+    "spot": "C",
+    "answer": "It rests on the chewng surface of the abutmnt tooth and provides vertcal support.",
+    "result": {
+      "status": "matched",
+      "noteId": "RPD-REST-01"
+    },
+    "visible": "Key idea recognized. Other claims are not verified. Compare the whole answer with the note.\n\nPossible spelling slips (separate from meaning)\n\nchewng → chewing\nabutmnt → abutment\nvertcal → vertical\nApply spelling suggestions\n\nIt sits on the chewing surface of a tooth and provides vertical support for the denture.\n\nSource for this note"
+  },
+  {
+    "lang": "en",
+    "spot": "C",
+    "answer": "It sits on the chewing surface.",
+    "result": {
+      "noteId": "RPD-REST-01",
+      "status": "not_enough",
+      "missing": [
+        "function"
+      ],
+      "feedbackCode": "c_support"
+    },
+    "visible": "Which movement of the denture does the rest resist under load?\n\nSource for this hint"
+  },
+  {
+    "lang": "en",
+    "spot": "B",
+    "answer": "The short link reaches the tooth rest.",
+    "result": {
+      "noteId": "RPD-MINOR-01",
+      "status": "not_enough",
+      "feedbackCode": "b_main"
+    },
+    "visible": "Follow the link from the rest. Which framework component sits at its other end?\n\nSource for this hint"
+  },
+  {
+    "lang": "en",
+    "spot": "A",
+    "answer": "It separates the left and right sides of the framework.",
+    "result": {
+      "noteId": "RPD-MAJOR-01",
+      "status": "not_enough",
+      "feedbackCode": "compare_criterion"
+    },
+    "visible": "The meaning could not be confirmed automatically. This does not mean your answer is wrong. Open the criterion below to compare.\n\nSource for this hint"
+  },
+  {
+    "lang": "en",
+    "spot": "C",
+    "answer": "What thickness should I use for my patient?",
+    "result": {
+      "status": "unsupported",
+      "noteId": null
+    },
+    "visible": "The checker only covers the highlighted part."
+  }
+]

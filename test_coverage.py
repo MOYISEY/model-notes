@@ -28,3 +28,22 @@ class CoverageGate(unittest.TestCase):
         )
         for spot,answer in examples:
             with self.subTest(answer=answer): self.assertEqual(server.coverage(spot,answer),(True,True))
+    def test_explicit_conflicts_do_not_get_full_confirmation(self):
+        for spot,answer,code in [
+            ("B","It joins the rest to the acrylic denture base instead of the main connector.","b_conflict"),
+            ("B","Соединяет накладку с пластмассовым базисом вместо главной дуги.","b_conflict"),
+            ("A","Соединяет детали только с правой стороны каркаса.","a_conflict"),
+            ("A","Parts on opposite sides of the framework are connected independently, not to each other.","a_conflict"),
+            ("A","Детали на противоположных сторонах не соединяются между собой.","a_conflict"),
+            ("C","It sits on the gum and provides only horizontal support.","c_conflict"),
+        ]:
+            with self.subTest(answer=answer):
+                result=server.coverage_result(spot,answer,{"status":"matched","noteId":server.NOTES[spot]["id"]})
+                self.assertEqual((result["status"],result["feedbackCode"]),("not_enough",code))
+        for spot,answer in [
+            ("B","It connects the rest to the main connector rather than the denture base."),
+            ("B","It does not connect the rest to the base instead of the main connector."),
+            ("A","Not only on the right side; it joins the left and right sides."),
+            ("C","It provides vertical support, not only horizontal support.")
+        ]:
+            self.assertIsNone(server.explicit_conflict(spot,answer))

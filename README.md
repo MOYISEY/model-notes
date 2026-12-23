@@ -19,9 +19,9 @@ python -B server.py
 
 Open http://127.0.0.1:8765/ in a browser on the same machine. Choose **English** or **RU**. On Windows, use `py -3` if `python` is not available.
 
-**To enable the answer checker:** use CPython 3.11+ and follow the [verified model installation for Windows, macOS and Linux](RUN.md#enable-the-local-model). This private experimental revision downloads about 490 MB of model assets on the first setup. No account or API key is needed. After installation, the exercise runs without internet; only the original lecture links need it.
+**To enable the answer checker:** use CPython 3.11+ and follow the [verified model installation for Windows, macOS and Linux](RUN.md#enable-the-local-model). The current checker downloads about 490 MB of model assets on the first setup. No account or API key is needed. After installation, the exercise runs without internet; only the original lecture links need it.
 
-The public [browser version](https://model-notes-moyisey.givingcouch64.chatgpt.site/) still uses the previous checker. The separate private v4 build downloads approximately 383 MB for the NLI model and runtime; difficult answers can require another 135 MB. The diagram, 3D view and recorded examples require neither model.
+The public [browser version](https://model-notes-moyisey.givingcouch64.chatgpt.site/) downloads approximately 383 MB for the NLI model and runtime; difficult answers can require another 135 MB. The diagram, 3D view and recorded examples require neither model.
 
 ## Explore the 3D framework
 
@@ -37,15 +37,17 @@ Drag to rotate, scroll or pinch to zoom, and tap a marked component or A/B/C to 
 
 ## What the check does
 
-The browser sends the current answer to the local Python server. In this experimental revision, multilingual mDeBERTa compares the answer with authored propositions. A small multilingual E5 encoder and three trained linear classifiers assist with difficult paraphrases only when the NLI evidence is compatible. Explicit contradictory relationships cannot receive full confirmation. No answer text is sent to a remote model. The app shows a written fact or hint, never model-generated dental text. If it can't evaluate an answer, the notes are still available.
+The browser sends the current answer to the local Python server. Multilingual mDeBERTa compares the answer with authored propositions. A small multilingual E5 encoder and three trained linear classifiers assist with difficult paraphrases only when the NLI evidence is compatible. Additional checks guard explicit contradictions and incomplete claims; no model is guaranteed to catch every error. No answer text is sent to a remote model. The app shows a written fact or hint, never model-generated dental text. If it can't evaluate an answer, the notes are still available.
 
 The drawing and 3D model are simplified teaching illustrations, not to scale. The bar, rests, clasps and tooth contours are not anatomically exact and have not been reviewed by a dental instructor. They do not demonstrate clinical fit, treatment, fabrication or a real insertion path. The check does not assign a grade.
 
 ## Practice, not a grade
 
-After checking an answer, open the comparison criterion to see the authored sentence and its source. The practice summary distinguishes a first and latest answer status from simply opening a note. Retry an unconfirmed point, or start a second recall pass after reviewing all three. A recorded example is available without loading the model; it shows actual fixed test answers and is labelled as a recording, not live inference. Answers and practice history are cleared on reload.
+Possible spelling slips appear separately from the meaning check; applying them edits the answer but does not award a match. Missing concepts receive targeted questions instead of an immediate full answer. After checking an answer, open the comparison criterion to see the authored sentence and its source. The practice summary distinguishes a first and latest answer status from simply opening a note. Retry an unconfirmed point, or start a second recall pass after reviewing all three. A recorded example is available without loading the model; it shows actual fixed test answers and is labelled as a recording, not live inference. Answers and practice history are cleared on reload.
 
 ## What we tested
+
+**Current release:** 18/18 correct explanations, 0/12 incomplete or wrong confirmations, 6/6 outside-scope rejections on an opened 36-case diagnostic replay. Previous 102: 55/60 and 0/42; fresh 20 focused A cases: 7/8 valid, 0/12 non-valid. These are synthetic diagnostics, not grades or clinical accuracy. [Full final results and reproducibility](docs/final-checks.md).
 
 Earlier revisions tested the local server, model integrity, bilingual navigation, 3D loading and failure recovery, and the real pinned MiniLM model over the HTTP endpoint. Their results below are historical. The latest revision fixes a concrete failure: the checker previously missed even its own English note about the major connector. All six displayed facts now match with the installed model.
 
@@ -67,7 +69,7 @@ Two additional fixed sets were authored by separate reviewers on December 24 wit
 
 **Answer feedback, December 24:** the checker now points out which part of an explanation needs clarification and attempts bounded paraphrase recovery. On a final 24-case synthetic holdout, 6/12 correct answers matched (previously 5/12), and 0/12 incomplete or incorrect answers matched. The remaining six correct explanations were still unconfirmed. [Method and cases](docs/evaluation/semantic-feedback-dec24.md).
 
-**Private v4 experimental build:** see [model comparison and limitations](V4-REVIEW.md) for the new checker. The public version and submission have not been changed.
+See [current answer checker, feedback and limitations](V4-REVIEW.md) and [final checks](docs/final-checks.md).
 
 ## Built during ForgeHacks
 
