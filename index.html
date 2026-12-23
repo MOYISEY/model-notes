@@ -79,12 +79,16 @@
 <p>Схема доступна без JavaScript. Чтобы выбрать деталь, открыть заметку, проверить ответ или повернуть модель, включи JavaScript.</p>
 <p lang="en">The diagram is available without JavaScript. Enable JavaScript to select parts, read study notes, check answers, or open 3D.</p>
 </div></noscript>
+<details id="walkthrough" class="lesson-disclosure" hidden><summary data-copy="demoTitle">Пример проверки без загрузки модели</summary><p class="lesson-caption" data-copy="demoDescription"></p><ol id="demo-cases"></ol></details>
+<p id="recall-notice" class="lesson-caption" hidden data-copy="recallNotice"></p>
 <p class="eyebrow" id="step">Точка A из 3</p><h2 id="prompt">Что делает выделенный элемент?</h2>
 <form id="review" hidden><label for="answer" data-copy="answer">Твой ответ</label><textarea id="answer" required maxlength="220" rows="3" placeholder="Опиши, что делает эта деталь."></textarea><p class="help" data-copy="help">Одна короткая фраза без личных данных. ИИ может ошибиться — сверяй ответ с заметкой.</p><button id="submit" type="submit" data-copy="submit">Проверить ответ</button></form>
 <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+<details id="evidence" class="lesson-disclosure" hidden><summary data-copy="evidenceTitle"></summary><p class="lesson-caption" data-copy="evidenceDescription"></p><p id="evidence-fact" class="source-copy"></p><a id="evidence-source" target="_blank" rel="noopener noreferrer"></a></details>
 <button id="manual" class="plain" hidden type="button" aria-expanded="false" aria-controls="note">Открыть учебную заметку без проверки</button>
 <div id="note" hidden><p id="note-language" hidden></p><h3 id="note-title"></h3><p id="note-fact"></p><a id="note-src" target="_blank" rel="noopener noreferrer">Источник</a></div>
 <div id="progress" hidden><p id="study-count" aria-live="polite"></p><button id="next-point" type="button" class="plain" hidden></button></div>
+<section id="session-review" hidden aria-labelledby="session-heading"><h3 id="session-heading" data-copy="sessionTitle"></h3><p class="lesson-caption" data-copy="sessionDescription"></p><ol id="session-list"></ol><div id="recall-action" hidden><p class="lesson-caption" data-copy="recallOffer"></p><button id="recall-start" type="button" class="plain" data-copy="recallStart"></button></div></section>
 </section><section class="model-instructions" aria-label="Справка по модели"><div class="model-caption"><p id="fdi-orientation" data-copy="orientation">Исходный вид: слева левая сторона пациента (3), справа правая (4). Номера FDI.</p>
 <p class="legend" data-copy="legend">Схема упрощена, не в масштабе.</p><span class="atlas-count" aria-live="polite" hidden></span></div>
 <p id="case-info">На розовых базисах — искусственные 6-е (36 и 46). Свои 5-е и 7-е остаются на месте.</p>

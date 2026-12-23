@@ -21,6 +21,8 @@ Open http://127.0.0.1:8765/ in a browser on the same machine. Choose **English**
 
 **To enable the answer checker:** use CPython 3.11+ and follow the [verified model installation for Windows, macOS and Linux](RUN.md#enable-the-local-model). It downloads roughly 425 MiB of model assets on the first run. No account or API key is needed. After installation, the exercise runs without internet; only the original lecture links need it.
 
+The [optional browser version](https://model-notes-moyisey.givingcouch64.chatgpt.site/) downloads roughly 475 MB on its first live answer check. The recorded walkthrough, diagram and 3D view do not require that download. The browser version runs the same pinned model locally.
+
 ## Explore the 3D framework
 
 Choose **3D** to load the lower arch. In this example both first molars (36 and 46) are missing. **Teeth only** shows each gap between teeth 5 and 7. **Framework** shows the lingual bar, the four clasp assemblies with rests on 35, 37, 45 and 47, and a metal grid in each space. **Denture** adds the pink bases and artificial first molars. Choose **№** for full FDI labels. In the default orientation, the patient’s left (31–37) is at viewer left and their right (41–47) is at viewer right; the labels move with their teeth when you rotate. Hidden or crowded labels may be omitted. The grids retain the pink bases; in this exercise B marks the smaller link between the rest and the main connector, not a grid.
@@ -39,6 +41,10 @@ The browser sends the current answer to the local Python server. MiniLM compares
 
 The drawing and 3D model are simplified teaching illustrations, not to scale. The bar, rests, clasps and tooth contours are not anatomically exact and have not been reviewed by a dental instructor. They do not demonstrate clinical fit, treatment, fabrication or a real insertion path. The check does not assign a grade.
 
+## Practice, not a grade
+
+After checking an answer, open the comparison criterion to see the authored sentence and its source. The practice summary distinguishes a first and latest answer status from simply opening a note. Retry an unconfirmed point, or start a second recall pass after reviewing all three. A recorded example is available without loading the model; it shows actual fixed test answers and is labelled as a recording, not live inference. Answers and practice history are cleared on reload.
+
 ## What we tested
 
 We tested the local server, model integrity, bilingual navigation, 3D loading and failure recovery, and the real pinned MiniLM model over the HTTP endpoint. The latest revision fixes a concrete failure: the checker previously missed even its own English note about the major connector. All six displayed facts now match with the installed model.
@@ -56,6 +62,8 @@ A 34-case targeted regression suite checks the narrower risks found by the two e
 **The checker is a revision aid, not a grader.** Compare your explanation with the cited teaching note. For a supported example on A, try “It joins the right and left sides of the framework.”
 
 See [test cases and reproduction commands](qa/README.md), [the evaluation history and limitations](docs/testing.md), and [the 3D revision and geometry sweep](docs/model-provenance.md). The shortened notes and model references are in the [technical overview](docs/how-it-works.md).
+
+Two additional fixed sets were authored by separate reviewers on December 24 with the same unchanged answer checker. The 36-case replay recognized 8/12 valid explanations and the sealed 30-case replay 6/12; neither fully confirmed a wrong, incomplete or contradictory answer (0/18 and 0/12). Neither matched unrelated requests (0/6 each); only one of twelve was explicitly classified outside the exercise. [Full method, failures and reproduction](docs/evaluation/dec24-fresh-review.md).
 
 ## Built during ForgeHacks
 

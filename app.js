@@ -5,6 +5,22 @@ const reviews={};
 const studied = new Set();
 const named = new Set();
 const order = ['A', 'B', 'C'];
+const session = {};
+let earlierPass = null;
+const sampleCases = {
+  ru:[
+    ['A','Объединяет элементы протеза на правой и левой сторонах зубной дуги.','matched'],
+    ['B','Связывает окклюзионную накладку с большим соединителем.','matched'],
+    ['C','Располагается на жевательной поверхности зуба.','not_enough'],
+    ['C','Располагается на жевательной поверхности зуба и обеспечивает вертикальную опору протеза.','matched'],
+  ],
+  en:[
+    ['A','It joins the parts of the denture framework on opposite sides of the dental arch.','matched'],
+    ['B','It links the occlusal rest back to the main bar.','matched'],
+    ['C','It rests on the chewing surface.','not_enough'],
+    ['C','It rests on the occlusal surface of the tooth and provides vertical support.','matched'],
+  ],
+};
 let active='A', request=0, notes, notesRequest;
 let examined=false, feedback=null, language='ru';
 const strings={
@@ -16,6 +32,18 @@ const strings={
     answer:'Твой ответ', placeholder:'Опиши, что делает эта деталь.', help:'Одна короткая фраза без личных данных. ИИ может ошибиться — сверяй ответ с заметкой.', submit:'Проверить ответ',
     disclaimer:'Учебное упражнение по терминологии. Не руководство по лечению или изготовлению протезов.',
     open:'Открыть учебную заметку без проверки', preview:'Показать ответ в режиме чтения', close:'Скрыть учебную заметку',
+    demoTitle:'Пример проверки без загрузки модели',
+    demoDescription:'Записанные результаты реальных проверок этой версии MiniLM. Это пример, а не запуск ИИ и не оценка твоего ответа.',
+    evidenceTitle:'С чем сравнивался ответ',
+    evidenceDescription:'Критерий задан учебной заметкой. Модель проверяет сходство смысла, но не подтверждает все отдельные утверждения.',
+    sessionTitle:'Итог тренировки',
+    sessionDescription:'Первый и последний полученные ответы проверки; не оценка знаний. Наброски и ответы не сохраняются после перезагрузки.',
+    recallOffer:'Все точки разобраны. Попробуй вспомнить их ещё раз без раскрытых названий и прошлых ответов.',
+    recallStart:'Повторить по памяти',
+    recallNotice:'Второй проход: сначала вспомни, затем проверь себя.',
+    firstLabel:'Первая проверка',lastLabel:'Последняя',earlierLabel:'Предыдущий проход',readLabel:'Заметка прочитана',noAttempt:'Нет проверки',
+    retry:'Повторить точку', attempts:'Проверок',
+    sessionStatus:{matched:'Основная мысль распознана',partial:'Частично распознано',not_enough:'Смысл не подтверждён',unsupported:'Вне упражнения',unavailable:'Проверка недоступна'},
     reading:'Режим чтения откроет название и ответ без проверки.', noteError:'Не удалось загрузить заметки.',
     checking:'Проверяю смысл ответа…', changed:'Ответ изменился. Проверь его ещё раз.',
     sourceFact:'Источник заметки', sourceHint:'Источник подсказки', noteInRu:'Пока эта заметка доступна только на русском.',
@@ -37,6 +65,18 @@ const strings={
     answer:'Your answer', placeholder:'Describe what this part does.', help:'One short sentence, no personal details. The checker can be wrong; compare with the note.', submit:'Check answer',
     disclaimer:'A terminology exercise, not a guide to treatment or denture fabrication.',
     open:'Open the study note without checking', preview:'Show the answer in reading mode', close:'Hide study note',
+    demoTitle:'See an example without loading the model',
+    demoDescription:'Recorded results from real checks with this MiniLM version. These examples are not live inference or an assessment of your answer.',
+    evidenceTitle:'What the answer was compared with',
+    evidenceDescription:'The study note provides the comparison criterion. The model checks similarity of meaning; it cannot verify every individual claim.',
+    sessionTitle:'Practice review',
+    sessionDescription:'First and latest checker responses, not a grade. Drafts and practice history disappear when you reload.',
+    recallOffer:'All points reviewed. Try recalling them again, without the revealed names or previous answers.',
+    recallStart:'Recall from memory',
+    recallNotice:'Second pass: recall each part before checking.',
+    firstLabel:'First check',lastLabel:'Last check',earlierLabel:'Previous pass',readLabel:'Note opened',noAttempt:'No check',
+    retry:'Retry point',attempts:'Checks',
+    sessionStatus:{matched:'Key idea recognized',partial:'Partly recognized',not_enough:'Meaning unconfirmed',unsupported:'Outside exercise',unavailable:'Checker unavailable'},
     reading:'Reading mode shows the part’s name and answer without checking yours.', noteError:'The study notes could not be loaded.',
     checking:'Checking the meaning of your answer…', changed:'Your answer changed. Check it again.',
     sourceFact:'Source for this note', sourceHint:'Source for this hint', noteInRu:'This note is currently available in Russian only.',
@@ -52,6 +92,56 @@ const strings={
   },
 };
 const copy=()=>strings[language];
+function appendText(parent,tag,text,className){
+  const el=document.createElement(tag);el.textContent=text;if(className)el.className=className;parent.append(el);return el;
+}
+function renderDemo(){
+  const box=$('demo-cases');box.replaceChildren();
+  for(const [spot,answer,status] of sampleCases[language]){
+    const row=appendText(box,'li','');appendText(row,'strong',spot);
+    const body=appendText(row,'div','');appendText(body,'p',answer);
+    appendText(body,'p',copy().sessionStatus[status],'lesson-caption');
+  }
+}
+function updateHistory(spot,status){
+  const item=session[spot]??=( {count:0,first:null,last:null,read:false} );
+  item.count++;if(!item.first)item.first=status;item.last=status;
+}
+function historyText(status){return status ? copy().sessionStatus[status] : copy().noAttempt;}
+function renderSession(){
+  const box=$('session-list');box.replaceChildren();
+  $('session-review').hidden=!Object.keys(session).length&&!earlierPass;
+  $('recall-notice').hidden=!earlierPass;
+  $('recall-action').hidden=!!earlierPass||studied.size!==order.length;
+  for(const key of order){
+    const row=appendText(box,'li','');appendText(row,'strong',key);
+    const body=appendText(row,'div','');const item=session[key];const old=earlierPass?.[key];
+    if(old)appendText(body,'p',copy().earlierLabel+': '+(old.last?historyText(old.last):old.read?copy().readLabel:copy().noAttempt),'lesson-caption');
+    if(item?.count){
+      appendText(body,'p',copy().firstLabel+': '+historyText(item.first),'lesson-caption');
+      appendText(body,'p',copy().lastLabel+': '+historyText(item.last));
+      appendText(body,'p',copy().attempts+': '+item.count+(item.read?' · '+copy().readLabel:''),'lesson-caption');
+    }else appendText(body,'p',item?.read?copy().readLabel:copy().noAttempt,'lesson-caption');
+    if(item?.last&&item.last!=='matched'){
+      const b=appendText(body,'button',copy().retry+' '+key,'plain');b.type='button';b.dataset.retry=key;
+      b.addEventListener('click',()=>retryPoint(key));
+    }
+  }
+}
+function retryPoint(key){
+  setSpot(key);++request;delete reviews[key];delete answers[key];
+  $('answer').value='';$('submit').disabled=false;
+  feedback=null;examined=false;closeNote();$('evidence').open=false;
+  renderFeedback();renderProgress();$('answer').focus();
+}
+$('recall-start').addEventListener('click',()=>{
+  if(earlierPass||studied.size!==order.length)return;
+  earlierPass=Object.fromEntries(Object.entries(session).map(([k,v])=>[k,{...v}]));
+  setSpot('A');
+  for(const key of order){delete session[key];delete answers[key];delete reviews[key];}
+  studied.clear();named.clear();
+  $('walkthrough').open=false;$('walkthrough').hidden=true;retryPoint('A');
+});
 function renderAtlas(){
   const key=document.querySelector('.atlas-key');
   key.setAttribute('aria-label',copy().atlas);
@@ -71,7 +161,7 @@ function renderAtlas(){
   caption.hidden=false;
 }
 function renderProgress(){
-  renderAtlas();
+  renderAtlas(); renderSession();
   $('progress').hidden=false;
   const n=studied.size;
   $('study-count').textContent=language==='en'
@@ -108,7 +198,7 @@ function setLanguage(lang,updateUrl=false){
   $('locale').setAttribute('aria-label',copy().language);
   $('answer').placeholder=copy().placeholder;
   document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===lang)));
-  renderPrompt(); renderFeedback(); renderNote(); renderManual(); renderProgress();
+  renderPrompt(); renderFeedback(); renderNote(); renderManual(); renderProgress(); renderDemo();
   if(updateUrl){
     const url=new URL(location.href);
     if(lang==='en')url.hash='en';
@@ -134,7 +224,7 @@ function setSpot(key){
   $('answer').value=answers[key]??'';
   $('submit').disabled=false;
   const review=reviews[key];
-  examined=false; closeNote(); feedback=null;
+  examined=false; closeNote(); feedback=null; $('evidence').open=false;
   if(review && review.answer===$('answer').value.trim()){
     examined=true; feedback=review;
   }
@@ -152,6 +242,14 @@ function localized(note){
 }
 function renderFeedback(){
   const box=$('feedback'); box.replaceChildren();
+  const evidence=$('evidence');evidence.hidden=true;
+  const relevant=feedback?.status&&['matched','partial','not_enough'].includes(feedback.status)&&notes?.[active];
+  if(relevant){
+    const {data,lang}=localized(notes[active]);
+    $('evidence-fact').textContent=data.criterion;$('evidence-fact').lang=lang;
+    $('evidence-source').href=notes[active].source;$('evidence-source').textContent=data.sourceName;$('evidence-source').lang=lang;
+    evidence.hidden=false;
+  }else evidence.open=false;
   if(!feedback)return;
   if(feedback.message){box.textContent=copy()[feedback.message];return;}
   const {status,missing,uncheckedClaim}=feedback;
@@ -210,11 +308,12 @@ $('review').addEventListener('submit',async e=>{
       Array.isArray(result.missing) && result.missing.length===1 && Object.hasOwn(copy().missing,result.missing[0]) ? result.missing[0] : null;
     const uncheckedClaim=status==='partial' && result.uncheckedClaim===true;
     feedback={answer,status,missing,uncheckedClaim};
+    updateHistory(spot,status);
     if(status==='unavailable')delete reviews[spot];
     else reviews[spot]=feedback;
     if(status==='matched'){studied.add(spot);named.add(spot);}
     renderFeedback(); renderProgress();
-  }catch{if(id===request){delete reviews[spot];feedback={answer,status:'unavailable'};renderFeedback();}}
+  }catch{if(id===request){delete reviews[spot];feedback={answer,status:'unavailable'};updateHistory(spot,'unavailable');renderFeedback();renderProgress();}}
   finally{if(id===request)$('submit').disabled=false;}
 });
 $('manual').addEventListener('click',async ()=>{
@@ -222,7 +321,7 @@ $('manual').addEventListener('click',async ()=>{
   const spot=active, id=request;
   const n=await readNotes().catch(()=>null); if(spot!==active||id!==request)return;
   if(!n?.[spot]){feedback={message:'noteError'};renderFeedback();return;}
-  $('note').hidden=false; studied.add(spot); renderNote(); renderManual(); renderProgress();
+  $('note').hidden=false; studied.add(spot); (session[spot]??={count:0,first:null,last:null,read:false}).read=true; renderNote(); renderManual(); renderProgress();
 });
 document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.language,true)));
 $('locale').hidden=false;
@@ -230,4 +329,4 @@ setLanguage(location.hash==='#en'?'en':'ru');
 window.addEventListener('hashchange',()=>setLanguage(location.hash==='#en'?'en':'ru'));
 // Keep the static diagram usable without offering controls that cannot respond.
 document.querySelectorAll('[data-spot]').forEach(b=>{ b.disabled=false; });
-$('review').hidden=$('manual').hidden=false;
+$('review').hidden=$('manual').hidden=$('walkthrough').hidden=false;

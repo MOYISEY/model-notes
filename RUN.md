@@ -56,3 +56,5 @@ The optional Chromium browser suites use Playwright. After installing Playwright
 ```sh
 python -B browser_mixed.py http://127.0.0.1:8765/ /path/to/chromium
 ```
+
+For the December 24 study workflow, run `browser_practice_review.py` with the local model-enabled server and Chromium. It tests the recorded walkthrough, comparison criterion, retry, recall, language and viewport behavior, and stale feedback. For the two additional frozen sets, run `python -B qa/dec24_replay.py`.
