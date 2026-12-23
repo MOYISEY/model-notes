@@ -39,3 +39,18 @@ The separately packaged browser build was tested using the exact hash-verified m
 A clean isolated Chromium run fetched both pinned models from their actual Hugging Face/CDN URLs over HTTPS; no certificate validation was disabled. The primary first answer completed after approximately 66 seconds with the cloud connection, and the first difficult answer requiring the secondary download took another 26 seconds. A subsequent ordinary check took 0.5 seconds. All external requests were GETs for model assets, no request had an answer body. Other networks and laptop performance may differ.
 
 A primary fetch outage, a truncated response and a same-length corrupted file all failed closed, and the original study note remained accessible. Retrying with valid assets worked. The follow-up revision also preserves the primary model if the optional E5 download fails: it displays that the additional wording check is unavailable and offers the source criterion; ordinary answers remain checkable and the user can retry. In an actual browser fault test the primary weight file was requested once, not downloaded again after the second model failed. No new model weights, user storage or server endpoints were added.
+
+## Learner-requested stress test
+
+90 balanced synthetic questions plus 12 focused B cases were exercised through the actual HTTP endpoint. Categories deliberately include fully correct, equivalent paraphrases, correct answers with spelling mistakes, missing one required element, and explicit wrong answers. The first 60-case run exposed four incomplete explanations wrongly confirmed; a second set exposed two further vague B answers. We added a bounded completeness gate with spelling-tolerant concept detection: the model cannot fully confirm a statement missing either required concept. It does not replace the answer before model inference. When both concepts are mentioned but the models remain uncertain, the interface says so without calling the answer wrong. The cases were replayed after fixes, so these results are diagnostic rather than independent accuracy.
+
+Use `python -B qa/v4_stress_http.py qa/v4-stress-60.json qa/v4-stress-30.json qa/v4-stress-B12.json`. All inputs and category-level outputs are included in the private review evidence. No public update or submission has occurred.
+
+After the coverage and endpoint refinements, the actual local HTTP replay reports:
+- exact: 18/18 matched;
+- correct with spelling mistakes: 18/18 matched;
+- paraphrases: 19/24 matched;
+- incomplete: 0/24 fully matched (10 partial, 14 not enough);
+- incorrect: 0/18 fully matched (1 partial, 17 not enough).
+
+That is 55/60 valid explanations recognized and 0/42 non-valid explanations fully confirmed in the opened 102-case diagnostic replay. The 6 focused B paraphrases matched after broadening ordinary synonyms for the main connector; all six focused incomplete answers remained unconfirmed. These are AI-assisted synthetic tests, not a blinded estimate after the fixes. Five difficult correct paraphrases remain unconfirmed. The checker is designed to explain uncertainty rather than force the student's wording to be identical.

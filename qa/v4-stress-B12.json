@@ -1,0 +1,98 @@
+[
+  {
+    "id": "focusB-ru-01",
+    "spot": "B",
+    "lang": "ru",
+    "category": "paraphrase",
+    "label": "correct",
+    "answer": "От большой дуги через эту деталь протягивается связь к опорной накладке на зубе."
+  },
+  {
+    "id": "focusB-ru-02",
+    "spot": "B",
+    "lang": "ru",
+    "category": "paraphrase",
+    "label": "correct",
+    "answer": "Окклюзионная накладка присоединена к главному соединителю посредством малого соединителя."
+  },
+  {
+    "id": "focusB-ru-03",
+    "spot": "B",
+    "lang": "ru",
+    "category": "paraphrase",
+    "label": "correct",
+    "answer": "С ней упор на жевательной части зуба становится соединён с основной дугой каркаса."
+  },
+  {
+    "id": "focusB-ru-04",
+    "spot": "B",
+    "lang": "ru",
+    "category": "near",
+    "label": "incomplete",
+    "answer": "К большому соединителю прикрепляется какая-то другая часть каркаса."
+  },
+  {
+    "id": "focusB-ru-05",
+    "spot": "B",
+    "lang": "ru",
+    "category": "near",
+    "label": "incomplete",
+    "answer": "Накладку эта деталь связывает с другими элементами протеза."
+  },
+  {
+    "id": "focusB-ru-06",
+    "spot": "B",
+    "lang": "ru",
+    "category": "near",
+    "label": "incomplete",
+    "answer": "Обеспечивает соединение двух деталей каркаса."
+  },
+  {
+    "id": "focusB-en-01",
+    "spot": "B",
+    "lang": "en",
+    "category": "paraphrase",
+    "label": "correct",
+    "answer": "The tooth rest becomes physically joined to the main connecting section of the framework through this part."
+  },
+  {
+    "id": "focusB-en-02",
+    "spot": "B",
+    "lang": "en",
+    "category": "paraphrase",
+    "label": "correct",
+    "answer": "There is a continuous link from the major framework connector to the occlusal rest: that's the smaller connector."
+  },
+  {
+    "id": "focusB-en-03",
+    "spot": "B",
+    "lang": "en",
+    "category": "paraphrase",
+    "label": "correct",
+    "answer": "It attaches the support that sits on the chewing surface of a tooth to the main cross-arch metal bar."
+  },
+  {
+    "id": "focusB-en-04",
+    "spot": "B",
+    "lang": "en",
+    "category": "near",
+    "label": "incomplete",
+    "answer": "It attaches some component to the major connector."
+  },
+  {
+    "id": "focusB-en-05",
+    "spot": "B",
+    "lang": "en",
+    "category": "near",
+    "label": "incomplete",
+    "answer": "It connects a rest to another metal component, which I can't identify."
+  },
+  {
+    "id": "focusB-en-06",
+    "spot": "B",
+    "lang": "en",
+    "category": "near",
+    "label": "incomplete",
+    "answer": "It's a metal bridge joining parts of the denture together."
+  }
+]

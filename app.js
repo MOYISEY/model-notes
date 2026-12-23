@@ -55,6 +55,7 @@ const strings={
       b_rest:'В ответе есть большой соединитель. Уточни, что к нему примыкает окклюзионная накладка.',
       c_support:'Ты упомянул поверхность зуба. Добавь, что накладка обеспечивает вертикальную опору и препятствует проседанию.',
       c_place:'Ты упомянул опору. Уточни, что накладка лежит на жевательной поверхности зуба.',
+      both_terms_unconfirmed:'Ты упомянул ключевые понятия. ИИ не смог подтвердить, что они правильно связаны. Это не означает, что ответ неверен. Сверь формулировку с критерием ниже.',
       secondary_unavailable:'Дополнительная проверка формулировки недоступна. Это не означает, что ответ неверен. Сверь его с критерием ниже или повтори попытку.',
       compare_criterion:'Не удалось подтвердить смысл автоматически. Это не означает, что ответ неверен. Сверь его с критерием ниже.'
     },
@@ -98,6 +99,7 @@ const strings={
       b_rest:'You mentioned the major connector. Specify that the occlusal rest connects to it.',
       c_support:'You mentioned the tooth surface. Add what the highlighted part does: it provides vertical support and resists downward movement.',
       c_place:'You mentioned support. Add where the highlighted part sits: on the chewing surface of a tooth.',
+      both_terms_unconfirmed:'You mentioned the key concepts. The checker could not confirm how they are related. That does not mean your answer is wrong. Compare your explanation with the criterion below.',
       secondary_unavailable:'The additional wording check is unavailable. This does not mean your answer is wrong. Compare it with the criterion below or try again.',
       compare_criterion:'The meaning could not be confirmed automatically. This does not mean your answer is wrong. Compare it with the criterion below.'
     },
@@ -328,7 +330,7 @@ $('review').addEventListener('submit',async e=>{
       Array.isArray(result.missing) && result.missing.length===1 && Object.hasOwn(copy().missing,result.missing[0]) ? result.missing[0] : null;
     const uncheckedClaim=status==='partial' && result.uncheckedClaim===true;
     const allowed={A:['a_link','a_sides'],B:['b_rest','b_main'],C:['c_place','c_support']}[spot];
-    const feedbackCode=!uncheckedClaim&&['partial','not_enough'].includes(status)&&[...allowed,'compare_criterion','secondary_unavailable'].includes(result.feedbackCode)?result.feedbackCode:null;
+    const feedbackCode=!uncheckedClaim&&['partial','not_enough'].includes(status)&&[...allowed,'compare_criterion','secondary_unavailable','both_terms_unconfirmed'].includes(result.feedbackCode)?result.feedbackCode:null;
     feedback={answer,status,missing,uncheckedClaim,feedbackCode};
     updateHistory(spot,status);
     if(status==='unavailable')delete reviews[spot];

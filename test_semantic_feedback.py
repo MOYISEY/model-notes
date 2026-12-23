@@ -16,7 +16,7 @@ class Feedback(unittest.TestCase):
             ("B","It links to the main bar.","b_rest"),
             ("C","Располагается на жевательной поверхности зуба.","c_support"),
             ("C","It provides vertical support.","c_place"),
-            ("C","It sits on the chewing surface and provides vertical support.","compare_criterion"),
+            ("C","It sits on the chewing surface and provides vertical support.","both_terms_unconfirmed"),
         )
         with patch.object(server,"MODEL",Neutral()):
             for spot,answer,code in cases:

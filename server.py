@@ -747,14 +747,105 @@ def _review_v4(spot,answer,initial):
         return {"status":"matched","noteId":NOTES[spot]["id"]}
     return initial
 
+# Specific vocabulary, not a general spell checker: only for locating required
+# concepts. The original learner answer is still supplied to both models.
+_CONCEPT_WORDS=(
+ "opposite","opposing","sides","halves","framework","attaches","connects","connector","connectors","connected",
+ "occlusal","chewing","biting","surface","surfaces","abutment","vertical","support","supports",
+ "major","minor","continuous","supporting","prevent","prevents","movement","downward",
+ "противоположные","противоположных","противоположными","стороны","сторон","сторонах","сторонами",
+ "половины","половин","правую","левую","правой","левой","каркаса","соединитель","соединителем",
+ "соединителя","соединителю","соединительный","соединительным","соединяет","соединяются",
+ "основной","основному","основным","большой","большому","большим","главный","главному",
+ "главной","главным","накладку","накладка","накладки","накладкой","окклюзионную","окклюзионная",
+ "окклюзионной","жевательной","жевательную","поверхности","поверхность","вертикальную",
+ "вертикальной","вертикального","вертикали","опорного","поддерживает","опору","поддержку","проседания"
+)
+def _edit_distance(a,b):
+    """Damerau-Levenshtein with an adjacent transposition."""
+    prevprev=None;prev=list(range(len(b)+1))
+    for i,x in enumerate(a,1):
+        cur=[i]
+        for j,y in enumerate(b,1):
+            val=min(prev[j]+1,cur[j-1]+1,prev[j-1]+(x!=y))
+            if i>1 and j>1 and x==b[j-2] and a[i-2]==y:val=min(val,prevprev[j-2]+1)
+            cur.append(val)
+        prevprev,prev=prev,cur
+    return prev[-1]
+def normalize_concepts(answer):
+    def fix(match):
+        w=match.group(0).lower().replace("ё","е")
+        if len(w)<4 or w in _CONCEPT_WORDS:return w
+        candidates=[]
+        for term in _CONCEPT_WORDS:
+            if bool(re.search('[а-я]',w))!=bool(re.search('[а-я]',term)):continue
+            cap=2 if len(term)>=8 else 1
+            if abs(len(w)-len(term))>cap:continue
+            if len(w)<5 and w[0]!=term[0]:continue
+            dist=_edit_distance(w,term)
+            if dist<=cap:candidates.append((dist,term))
+        if not candidates:return w
+        candidates.sort()
+        # Inflected near-ties of the same stem are equivalent for detection.
+        best=candidates[0]
+        if any(d==best[0] and t[:4]!=best[1][:4] for d,t in candidates[1:]):return w
+        return best[1]
+    return re.sub(r'\b[a-zа-яё]+\b',fix,answer.lower(),flags=re.I)
+
+def _coverage_one(spot,a):
+    en=not _NO_CYRILLIC.search(a)
+    if spot=="A":
+        if en:
+            first=bool(_A_EN_LINK.search(a) or _A_EN_BRIDGE.search(a) or re.search(r"\b(?:continuous|connected|connection|links?|ties?|together|unit(?:e|es|ed)|attach\w*|single\s+(?:framework|structure|assembly)|one\s+(?:framework|structure|assembly|unit))\b",a))
+            second=bool(_EN_BOTH_SIDES.search(a) or re.search(r"\b(?:cross[- ]arch|two\s+outer\s+sides|(?:opposite|opposing)\s+(?:ends|portions|groups|sections|sides|halves)|(?:either|each)\s+sides?|all\s+the\s+way\s+across|across\s+(?:it|the\s+arch))\b",a))
+        else:
+            first=bool(_A_RU_AFFIRM.search(a) or _A_RU_BRIDGE.search(a) or re.search(r"\b(?:сцеп\w*|связ\w*|соедин\w*|скреп\w*|общ\w*\s+(?:каркас\w*|конструкци\w*|связ\w*)|един\w*\s+(?:целое|каркас\w*))\b",a))
+            second=bool(_RU_BOTH_SIDES.search(a) or _A_RU_SIDE_ALT.search(a) or re.search(r"\b(?:по\s+разн\w*\s+сторон\w*|разн\w*\s+(?:кра\w*|конц\w*|участк\w*)|двух\s+противоположн\w*\s+участк\w*|с\s+одн\w*\s+сторон\w*|левой\s+и\s+правой|одн\w*\s+половин\w*\b.{0,70}\bдруг\w*)\b",a))
+        return first,second
+    if spot=="B":
+        if en:
+            first=bool(_EN_B_REST.search(a) or re.search(r"\b(?:occlusal\s+(?:support|stop|pad)|(?:tooth[- ]borne|tooth\s+)support\w*\b.{0,60}\b(?:biting|chewing|lies|resting)|support\w*\b.{0,70}\b(?:on|against)\s+(?:the\s+)?(?:tooth|chewing|biting)|support\w*\b.{0,70}\b(?:chewing|biting)\s+(?:surface|face|area)|(?:tooth|chewing|biting)\b.{0,50}\b(?:rest|pad)\b)\b",a))
+            second=bool(_EN_B_MAIN.search(a) or _B_EN_MAIN_ALT.search(a) or re.search(r"\b(?:main|major|big|primary|principal)\s+(?:(?:cross[- ]arch|framework|connecting|connection|metal)\s+){0,3}(?:part|piece|member|element|section|bar|connector|one|structure)\b",a))
+        else:
+            first=bool(re.search(r"\b(?:наклад\w*|упор\w*|окклюзион\w*|оклюзион\w*)\b|\bопира\w*\s+на\s+зуб\w*|\bопор\w*\b.{0,60}\b(?:зуб\w*|жеватель\w*|каса\w*|леж\w*)\b",a))
+            second=bool(_B_RU_BAR.search(a) or _B_RU_MAIN_ALT.search(a) or re.search(r"\b(?:главн\w*|основн\w*|больш\w*)\s+(?:соединительн\w*\s+)?(?:част\w*|элемент\w*|перемычк\w*)\b",a))
+        return first,second
+    if en:
+        first=bool(_EN_C_PLACE.search(a) or _C_EN_PLACE_ALT.search(a) or re.search(r"\b(?:occlusal|chewing|biting|food[- ]grinding)\s+(?:sides?|part|surface|face|area)|\bocclusal\s+(?:support|rest|pad)\b.{0,30}\b(?:tooth|abutment)\b\b|\b(?:surface|part)\b.{0,55}\b(?:chew\w*|bit\w*)\b|\b(?:tooth|abutment)\b.{0,55}\b(?:chew\w*|bit\w*)\b",a))
+        second=bool(_EN_C_SUPPORT.search(a) or _C_EN_SUPPORT_ALT.search(a) or re.search(r"\bvertical\s+(?:stop|support|load\w*)\b|\bdownward\s+(?:load\w*|movement|force)\b|\b(?:prevent\w*|stop\w*|keep\w*|kept)\b.{0,70}\b(?:moving\s+lower|pressed\s+down|fall\w*|dropp\w*|sink\w*|settling)\b|\b(?:push\w*|mov\w*)\s+(?:vertic\w*\s+)?down\w*|\bbrac\w*\b.{0,45}\bvertical\w*\b\b",a))
+    else:
+        first=bool(_C_PLACE.search(a) or _C_RU_PLACE_ALT.search(a) or re.search(r"\b(?:жеватель\w*|окклюзион\w*|жуют|жевани\w*|пережевыва\w*|куса\w*)\b",a))
+        second=bool((_C_VERTICAL.search(a) and _C_SUPPORT.search(a)) or _C_STOP_DROP.search(a) or re.search(r"\bвертикальн\w*\s+нагруз\w*\b|\b(?:удерж\w*|поддерж\w*|опор\w*|опира\w*)\b.{0,60}\b(?:вниз|по\s+высот\w*|вертикал\w*)\b|\bне\s+(?:провалива\w*|оседа\w*|опуска\w*|(?:долж\w*\s+)?уход\w*\s+(?:вниз|ниже)|да[ею]щ\w*\b.{0,40}\b(?:осест\w*|просес\w*))\b|\bот\s+(?:оседания|проседания|смещения)\s+(?:по\s+вертикали\s+)?вниз\b",a))
+    return first,second
+
+def coverage(spot,answer):
+    raw=_coverage_one(spot,answer.lower().replace("ё","е"))
+    if all(raw):return raw
+    corrected=_coverage_one(spot,normalize_concepts(answer))
+    return tuple(x or y for x,y in zip(raw,corrected))
+
+def coverage_result(spot,answer,result):
+    if result["status"] not in ("matched","partial","not_enough") or result.get("uncheckedClaim") or result.get("feedbackCode")=="secondary_unavailable":return result
+    first,second=coverage(spot,answer)
+    if first and second:
+        # Don't say a required concept was absent when the learner expressed it.
+        if result["status"]!="matched" and not hard_veto({"spot":spot,"answer":answer}):
+            return {**result,"feedbackCode":"both_terms_unconfirmed"}
+        return result
+    if result["status"]!="matched":return result
+    if first!=second:
+        code={"A":("a_sides","a_link"),"B":("b_main","b_rest"),"C":("c_support","c_place")}[spot][0 if first else 1]
+        return {"status":"partial","noteId":result["noteId"],"feedbackCode":code}
+    return {"status":"not_enough","noteId":result["noteId"],"feedbackCode":"compare_criterion"}
+
 def review(spot,answer):
     initial=_review_v3(spot,answer)
     try:
-        return _review_v4(spot,answer,initial)
+        return coverage_result(spot,answer,_review_v4(spot,answer,initial))
     except Exception:
         if initial["status"]=="matched" and hard_veto({"spot":spot,"answer":answer}):
             return {"status":"not_enough","noteId":NOTES[spot]["id"],"feedbackCode":"compare_criterion"}
-        return initial
+        return coverage_result(spot,answer,initial)
 
 class Handler(BaseHTTPRequestHandler):
     timeout = 10
